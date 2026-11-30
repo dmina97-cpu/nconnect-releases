@@ -1,0 +1,448 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NConnect · BMW Motorrad 10.25"</title>
+<meta name="description" content="Hướng dẫn chi tiết dùng NConnect trên màn hình BMW Motorrad 10.25&quot;: ghép đôi, kết nối, núm Wonder Wheel, Android Auto, Apple CarPlay và gỡ rối. Detailed guide · Guide détaillé.">
+<meta property="og:title" content="NConnect · BMW Motorrad 10.25&quot; guide">
+<meta property="og:description" content="Pairing, connecting, Wonder Wheel controls, Android Auto, Apple CarPlay and troubleshooting.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}
+.state b{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="fr"] [data-l="fr"]{display:block}
+</style>
+<script>
+(function(){var q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=["vi","en","fr"].indexOf(q)>=0?q:(n==="vi"||n==="fr"?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="fr">FR</button></div>
+</nav>
+
+<!-- ============================== TIẾNG VIỆT ============================== -->
+<div data-l="vi">
+  <div class="eyebrow">Hướng dẫn · BMW Motorrad 10.25"</div>
+  <h1>Dùng NConnect trên màn hình BMW Motorrad 10.25"</h1>
+  <p class="lead">Từ lần ghép đôi đầu tiên đến từng thao tác trên núm Wonder&nbsp;Wheel, cho cả Android và iPhone. Áp dụng cho xe BMW có màn hình TFT 10.25" <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, C&nbsp;400&nbsp;GT…).</p>
+  <div class="toc"><a href="#vi-1">1. Chuẩn bị</a><a href="#vi-2">2. Lần đầu</a><a href="#vi-3">3. Mỗi lần đi</a><a href="#vi-4">4. Núm Wonder&nbsp;Wheel</a><a href="#vi-5">5. Màn hình xe</a><a href="#vi-6">6. Android&nbsp;Auto · CarPlay</a><a href="#vi-7">7. Gỡ rối</a></div>
+
+  <section class="box" id="vi-1">
+    <h2>1. Cần chuẩn bị</h2>
+    <ul class="dots">
+      <li>Cài NConnect bản mới nhất từ <a href="./">nconnectapp.com</a>. Mở app, chọn xe <b>BMW Motorrad</b> và đúng dòng xe của bạn.</li>
+      <li>Trên điện thoại bật sẵn <b>Bluetooth</b>, <b>Wi-Fi</b> và <b>Vị trí</b>. Cho NConnect các quyền app xin (Bluetooth, Vị trí, Thiết bị lân cận; trên iPhone thêm <b>Mạng cục bộ</b>).</li>
+      <li>Điện thoại vẫn dùng 4G/5G để có Internet trong lúc nối Wi-Fi của xe.</li>
+      <li>Tai nghe mũ bảo hiểm ghép với xe BMW như bình thường để nghe nhạc, cuộc gọi và giọng dẫn đường.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="vi-2">
+    <h2>2. Lần đầu: ghép đôi (làm một lần, khi xe đứng yên)</h2>
+    <ol class="steps">
+      <li>Bật khoá điện. Trên màn hình xe vào <span class="path">Menu › Settings › Connections › Mobile device › Pair new mobile device</span>.</li>
+      <li>Trên điện thoại vào cài đặt Bluetooth, chọn <b>BMW Motorrad …</b> và xác nhận khi hai màn hình hiện cùng một dãy số.</li>
+      <li>Trong NConnect, trên thẻ <b>Kết nối xe BMW</b> ở Trang chủ, bấm <b>Chọn xe / Đổi xe</b> và chọn đúng màn hình xe của bạn.</li>
+      <li><b>Tắt app BMW Motorrad&nbsp;Connected.</b> Màn hình BMW chỉ cho một app giữ kết nối.
+        <br><span class="tag t-and">Android</span> Cài đặt › Ứng dụng › BMW Motorrad&nbsp;Connected › <b>Buộc dừng</b> (thẻ BMW trong NConnect có nút mở thẳng trang này).
+        <br><span class="tag t-ios">iPhone</span> Cài đặt › Cài đặt chung › Dung lượng iPhone › BMW Motorrad › <b>Gỡ bỏ ứng dụng</b> (giữ nguyên dữ liệu, cài lại lúc nào cũng được).</li>
+    </ol>
+  </section>
+
+  <section class="box" id="vi-3">
+    <h2>3. Mỗi lần đi xe</h2>
+    <ol class="steps">
+      <li>Mở NConnect <b>trước</b> hoặc <b>ngay khi</b> bật khoá điện: màn hình BMW chỉ tìm điện thoại trong khoảng <b>60&nbsp;giây đầu</b>.</li>
+      <li>Bấm <b>Kết nối với xe</b> trên thẻ BMW (từ lần sau app thường tự nối).</li>
+      <li>Vào Wi-Fi của xe:
+        <br><span class="tag t-and">Android</span> NConnect tự vào. Nếu Wi-Fi điện thoại đang tắt, app sẽ báo; bật Wi-Fi là app tự nối lại.
+        <br><span class="tag t-ios">iPhone</span> Khi iPhone hỏi vào Wi-Fi đồng hồ, chọn <b>Kết nối</b>. Nếu không thấy hỏi, bấm <b>Chép mật khẩu</b> trên Trang chủ NConnect, vào Cài đặt iPhone › Wi-Fi chọn mạng của xe, rồi quay lại NConnect.</li>
+      <li>Trên màn hình 10.25" chọn mục <b>Navigation</b> (hoặc <span class="path">Connected › Start map mode</span>) rồi chờ khoảng <b>30&nbsp;giây</b>. Bản đồ NConnect hiện lên màn hình xe.</li>
+    </ol>
+    <h3>Thẻ BMW trên Trang chủ cho biết đang ở bước nào <span class="tag t-and">Android</span></h3>
+    <div class="state">
+      <div class="g"><b>Đang chiếu lên màn hình xe · … khung hình</b>Đã xong, bản đồ đang hiện trên xe.</div>
+      <div class="a"><b>Đã nối kênh hình, đồng hồ chưa mở bản đồ</b>Trên màn 10.25" chọn mục Navigation rồi chờ khoảng 30&nbsp;giây. Nếu vẫn đen: Buộc dừng app BMW Motorrad&nbsp;Connected, tắt khoá xe 10&nbsp;giây rồi bật lại.</div>
+      <div class="r"><b>Chưa mở kênh chiếu màn hình</b>Bật khoá xe lại (app chỉ được tìm trong 1 phút đầu) và mở mục Navigation / Connected trên màn 10.25".</div>
+    </div>
+  </section>
+
+  <section class="box" id="vi-4">
+    <h2>4. Núm Wonder&nbsp;Wheel (tay lái trái)</h2>
+    <p>Núm chỉ điều khiển NConnect khi màn hình xe đang hiện màn của NConnect. <b>Lăn</b> = xoay núm lên / xuống. <b>Gạt</b> = đẩy núm sang phải / trái rồi thả. <b>Giữ</b> = gạt và giữ khoảng 1,5&nbsp;giây đến khi màn đổi.</p>
+    <h3>Trên các màn NConnect</h3>
+    <table class="keys"><thead><tr><th>Thao tác</th><th>Tác dụng</th></tr></thead><tbody>
+      <tr><td>Gạt phải / trái</td><td>Màn sau / màn trước: Bản đồ → Xe BMW → Camera hành trình (khi đã lưu camera) → Trung tâm thông tin → Âm nhạc → Trình chiếu ảnh. Chấm dưới đáy màn cho biết đang ở màn nào.</td></tr>
+      <tr><td>Lăn lên / xuống</td><td>Bản đồ: phóng to / thu nhỏ · Xe BMW: lật Trang 1/2 ↔ 2/2 · Âm nhạc: bài trước / bài sau · Thông báo: cuộn danh sách · Ảnh: ảnh trước / ảnh sau.</td></tr>
+      <tr><td>Giữ gạt phải</td><td>Thao tác nhanh của màn đang xem. Bản đồ: menu Đi nhanh (Về nhà, Đi làm, Yêu thích, Cây xăng gần, Dừng dẫn đường) · Camera: quay / dừng quay · Âm nhạc: phát / tạm dừng · Ảnh: tự chuyển / thủ công.</td></tr>
+      <tr><td>Giữ gạt trái</td><td>Menu chính NConnect, mở được từ mọi màn: đổi nền bản đồ, bố cục bản đồ, Yêu thích, Cây xăng gần, quay camera…</td></tr>
+    </tbody></table>
+    <h3>Trong menu</h3>
+    <p>Lăn để chọn dòng, gạt phải để vào, gạt trái để lùi, giữ gạt trái để đóng. Để yên 12&nbsp;giây menu tự đóng.</p>
+    <p>Còn dưới 300&nbsp;m tới chỗ rẽ, màn nào cũng hiện thẻ rẽ. Tin nhắn mới hiện thành băng trên cùng.</p>
+  </section>
+
+  <section class="box" id="vi-5">
+    <h2>5. Tuỳ chỉnh màn hình xe <span class="tag t-and">Android</span></h2>
+    <p>Trên thẻ BMW bấm <b>Màn hình xe</b>:</p>
+    <ul class="dots">
+      <li><b>Bố cục</b> khi bản đồ chiếm cả màn: <b>A · Cột phải</b> (bản đồ 2/3, thẻ rẽ và 4 ô bên phải), <b>B · Ba vùng</b> (thẻ rẽ trái, bản đồ giữa, 6 ô phải), <b>C · Bản đồ trọn</b> (bản đồ cả màn, thẻ rẽ và 3 ô nổi).</li>
+      <li><b>Màn hình khi gạt núm</b>: Bản đồ và Xe BMW luôn có; bật thêm Camera, Thông báo, Âm nhạc, Ảnh tuỳ ý.</li>
+      <li><b>Ô thông số</b>: chạm để chọn theo thứ tự (lốp trước / sau, còn đi được, nhiệt độ ngoài trời, nghiêng, số, chế độ lái, Trip, ODO, bảo dưỡng…). Khi màn chia đôi, chỉ 2 ô đầu được hiện.</li>
+    </ul>
+    <div class="tip"><b>CE&nbsp;04 (xe điện):</b> bỏ chọn các ô <b>Xăng</b> và <b>Xăng · còn đi</b>, thay bằng ô khác (lốp, Trip, ODO, nhiệt độ…). Mức pin đã có sẵn ở phần đồng hồ BMW bên trái màn hình.</div>
+  </section>
+
+  <section class="box" id="vi-6">
+    <h2>6. Android&nbsp;Auto và Apple&nbsp;CarPlay trên màn BMW</h2>
+    <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Trong NConnect, chọn kiểu bản đồ <b>Android&nbsp;Auto</b> ở Cài đặt › Bản đồ trên đồng hồ.</li>
+      <li>Bật <b>Quyền truy cập thông báo</b> cho Android&nbsp;Auto (thiếu quyền này Android&nbsp;Auto sẽ tự ngắt trên xe BMW). Thẻ BMW có nút mở thẳng trang này.</li>
+      <li>Trong app Android&nbsp;Auto, menu 3 chấm, bật <b>Start head unit server</b>.</li>
+    </ol>
+    <table class="keys"><thead><tr><th>Núm</th><th>Trong Android&nbsp;Auto</th></tr></thead><tbody>
+      <tr><td>Lăn lên / xuống</td><td>Di chuyển qua các nút, như núm xoay trên ô tô.</td></tr>
+      <tr><td>Gạt phải</td><td>Chọn mục đang sáng.</td></tr>
+      <tr><td>Gạt trái</td><td>Quay lại; ở màn đầu của một app thì về màn chính Android&nbsp;Auto.</td></tr>
+      <tr><td>Giữ gạt phải</td><td>Bật zoom bản đồ, lăn để phóng to / thu nhỏ; giữ lần nữa để tắt (10&nbsp;giây không bấm tự tắt).</td></tr>
+      <tr><td>Giữ gạt trái</td><td>Menu NConnect: bài đang phát, Trợ lý Google, camera, đổi kiểu bản đồ, chuyển sang màn Xe BMW…</td></tr>
+    </tbody></table>
+    <p>Trên màn rộng có thêm 2 tuỳ chọn ở Cài đặt › Bản đồ trên đồng hồ › Nâng cao: <b>Giao diện Android&nbsp;Auto chữ lớn</b> và <b>Mở thẳng bản đồ toàn màn hình</b>.</p>
+    <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
+    <p>Chọn kiểu bản đồ <b>Apple&nbsp;CarPlay</b> trong NConnect. Hình CarPlay tự khớp tỉ lệ màn siêu rộng, cả khi màn xe chia đôi.</p>
+    <table class="keys"><thead><tr><th>Núm</th><th>Trong CarPlay</th></tr></thead><tbody>
+      <tr><td>Lăn lên / xuống</td><td>Di chuyển qua các mục.</td></tr>
+      <tr><td>Gạt phải / trái</td><td>Chọn / quay lại.</td></tr>
+      <tr><td>Giữ gạt phải</td><td>Về màn chính CarPlay.</td></tr>
+      <tr><td>Giữ gạt trái</td><td>Menu NConnect (tắt hoặc khởi động lại CarPlay, Yêu thích…).</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="box faq" id="vi-7">
+    <h2>7. Gỡ rối</h2>
+    <details><summary>Màn hình xe đứng ở màn mũi tên, không mở bản đồ</summary>
+      <p>Cập nhật NConnect bản mới nhất (từ 0.12.14 đã sửa trên Android). Chọn mục Navigation trên màn 10.25" và chờ khoảng 30&nbsp;giây.</p></details>
+    <details><summary>Màn hình xe đen hoặc không kết nối được</summary>
+      <ul class="dots"><li>Kiểm tra đã Buộc dừng (Android) hoặc Gỡ bỏ ứng dụng (iPhone) BMW Motorrad&nbsp;Connected.</li><li>Tắt khoá điện, chờ đủ <b>10&nbsp;giây</b>, bật lại và mở NConnect ngay.</li><li>iPhone: kiểm tra Cài đặt › NConnect › <b>Mạng cục bộ</b> đang bật.</li></ul></details>
+    <details><summary>Kẹt ghép đôi hoặc bị đẩy kết nối</summary>
+      <p>Xoá điện thoại trên màn hình xe, chọn <b>Quên thiết bị</b> BMW Motorrad … trong Bluetooth điện thoại, rồi ghép lại theo mục 2.</p></details>
+    <details><summary>Điện thoại không tự vào Wi-Fi của xe</summary>
+      <p>Android: bật Wi-Fi điện thoại; nếu app báo điện thoại đang chặn Wi-Fi của màn hình xe, khởi động lại điện thoại một lần rồi bấm Kết nối với xe. iPhone: bấm Chép mật khẩu trên Trang chủ NConnect và chọn mạng của xe trong Cài đặt › Wi-Fi.</p></details>
+    <details><summary>Núm không điều khiển được NConnect</summary>
+      <p>Núm chỉ điều khiển khi màn hình xe đang hiện màn của NConnect (đã chọn Navigation). Ở các mục khác của BMW, núm vẫn điều khiển đồng hồ như bình thường.</p></details>
+    <details><summary>Android&nbsp;Auto bị văng trên xe</summary>
+      <p>Bật Quyền truy cập thông báo cho Android&nbsp;Auto và bật Start head unit server (mục 6).</p></details>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b>, rồi báo mã báo cáo cho nhóm hỗ trợ trên <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> hoặc nhóm Zalo.</p>
+  </section>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+<div data-l="en">
+  <div class="eyebrow">Guide · BMW Motorrad 10.25"</div>
+  <h1>Using NConnect on the BMW Motorrad 10.25" display</h1>
+  <p class="lead">From the first pairing to every move of the Wonder&nbsp;Wheel, on Android and iPhone. For BMW bikes with the 10.25" TFT display <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, C&nbsp;400&nbsp;GT…).</p>
+  <div class="toc"><a href="#en-1">1. Before you start</a><a href="#en-2">2. First time</a><a href="#en-3">3. Every ride</a><a href="#en-4">4. Wonder&nbsp;Wheel</a><a href="#en-5">5. Bike screen</a><a href="#en-6">6. Android&nbsp;Auto · CarPlay</a><a href="#en-7">7. Troubleshooting</a></div>
+
+  <section class="box" id="en-1">
+    <h2>1. Before you start</h2>
+    <ul class="dots">
+      <li>Install the latest NConnect from <a href="./?lang=en">nconnectapp.com</a>. Open it, choose <b>BMW Motorrad</b> and your model.</li>
+      <li>Turn on <b>Bluetooth</b>, <b>Wi-Fi</b> and <b>Location</b> on the phone. Allow the permissions NConnect asks for (Bluetooth, Location, Nearby devices; on iPhone also <b>Local Network</b>).</li>
+      <li>The phone keeps using 4G/5G for Internet while it is on the bike's Wi-Fi.</li>
+      <li>Pair your helmet headset with the BMW as usual for music, calls and voice guidance.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="en-2">
+    <h2>2. First time: pairing (once, bike standing still)</h2>
+    <ol class="steps">
+      <li>Turn the ignition on. On the bike display open <span class="path">Menu › Settings › Connections › Mobile device › Pair new mobile device</span>.</li>
+      <li>In the phone's Bluetooth settings pick <b>BMW Motorrad …</b> and confirm when both screens show the same number.</li>
+      <li>In NConnect, on the <b>BMW connection</b> card on Home, tap <b>Choose / change bike</b> and pick your bike's display.</li>
+      <li><b>Close the BMW Motorrad&nbsp;Connected app.</b> The BMW display lets only one app hold the link.
+        <br><span class="tag t-and">Android</span> Settings › Apps › BMW Motorrad&nbsp;Connected › <b>Force stop</b> (the BMW card in NConnect has a button that opens this page).
+        <br><span class="tag t-ios">iPhone</span> Settings › General › iPhone Storage › BMW Motorrad › <b>Offload App</b> (your data stays; reinstall any time).</li>
+    </ol>
+  </section>
+
+  <section class="box" id="en-3">
+    <h2>3. Every ride</h2>
+    <ol class="steps">
+      <li>Open NConnect <b>before</b> or <b>right when</b> you switch the ignition on: the BMW display looks for the phone only in the <b>first 60&nbsp;seconds</b>.</li>
+      <li>Tap <b>Connect to bike</b> on the BMW card (later it usually connects by itself).</li>
+      <li>Join the bike's Wi-Fi:
+        <br><span class="tag t-and">Android</span> NConnect joins by itself. If the phone's Wi-Fi is off, the app tells you; turn Wi-Fi on and it pairs again.
+        <br><span class="tag t-ios">iPhone</span> When the iPhone asks to join the display's Wi-Fi, choose <b>Join</b>. If it does not ask, tap <b>Copy password</b> on NConnect's Home, pick the bike's network in iPhone Settings › Wi-Fi, then come back to NConnect.</li>
+      <li>On the 10.25" display choose <b>Navigation</b> (or <span class="path">Connected › Start map mode</span>) and wait about <b>30&nbsp;seconds</b>. The NConnect map appears on the bike.</li>
+    </ol>
+    <h3>The BMW card on Home tells you where you are <span class="tag t-and">Android</span></h3>
+    <div class="state">
+      <div class="g"><b>Showing on the bike screen · … frames</b>All done, the map is on the bike.</div>
+      <div class="a"><b>Video link up, the display has not opened the map</b>Choose Navigation on the 10.25" display and wait about 30&nbsp;seconds. Still black: Force stop BMW Motorrad&nbsp;Connected, switch the ignition off for 10&nbsp;seconds and on again.</div>
+      <div class="r"><b>Screen link not open yet</b>Switch the ignition on again (the display searches only in the first minute) and open Navigation / Connected on the 10.25" display.</div>
+    </div>
+  </section>
+
+  <section class="box" id="en-4">
+    <h2>4. Wonder&nbsp;Wheel (left handlebar)</h2>
+    <p>The wheel controls NConnect only while the bike display shows NConnect. <b>Roll</b> = turn the wheel up / down. <b>Tilt</b> = push it right / left and let go. <b>Hold</b> = tilt and hold about 1.5&nbsp;seconds until the screen changes.</p>
+    <h3>On NConnect screens</h3>
+    <table class="keys"><thead><tr><th>Move</th><th>What it does</th></tr></thead><tbody>
+      <tr><td>Tilt right / left</td><td>Next / previous screen: Map → BMW bike → Action camera (once a camera is saved) → Info centre → Music → Photo slideshow. Dots at the bottom show where you are.</td></tr>
+      <tr><td>Roll up / down</td><td>Map: zoom in / out · BMW bike: page 1/2 ↔ 2/2 · Music: previous / next track · Notifications: scroll · Photos: previous / next photo.</td></tr>
+      <tr><td>Hold right</td><td>Quick action for the screen. Map: Quick go menu (Home, Work, Favourites, Nearby fuel, Stop navigation) · Camera: start / stop recording · Music: play / pause · Photos: auto / manual.</td></tr>
+      <tr><td>Hold left</td><td>NConnect main menu from any screen: map style, map layout, Favourites, Nearby fuel, camera…</td></tr>
+    </tbody></table>
+    <h3>In a menu</h3>
+    <p>Roll to move, tilt right to enter, tilt left to go back, hold left to close. The menu closes by itself after 12&nbsp;seconds.</p>
+    <p>Under 300&nbsp;m before a turn, every screen shows the turn card. New messages show as a banner at the top.</p>
+  </section>
+
+  <section class="box" id="en-5">
+    <h2>5. Customise the bike screen <span class="tag t-and">Android</span></h2>
+    <p>On the BMW card tap <b>Bike screen</b>:</p>
+    <ul class="dots">
+      <li><b>Layout</b> when the map fills the screen: <b>A · Right column</b> (map 2/3, turn card and 4 tiles on the right), <b>B · Three panels</b> (turn left, map centre, 6 tiles right), <b>C · Full map</b> (map across, turn card and 3 floating tiles).</li>
+      <li><b>Screens on the wheel</b>: Map and BMW bike are always there; add Camera, Notifications, Music, Photos as you like.</li>
+      <li><b>Figure cells</b>: tap to pick, in order (front / rear tyre, range, outside temperature, lean, gear, riding mode, trips, ODO, service…). In split screen only the first 2 tiles show.</li>
+    </ul>
+    <div class="tip"><b>CE&nbsp;04 (electric):</b> untick the <b>Fuel</b> and <b>Fuel · range</b> tiles and pick others (tyres, trips, ODO, temperature…). The battery level is already shown in the BMW part on the left of the display.</div>
+  </section>
+
+  <section class="box" id="en-6">
+    <h2>6. Android&nbsp;Auto and Apple&nbsp;CarPlay on the BMW display</h2>
+    <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>In NConnect choose the <b>Android&nbsp;Auto</b> map style under Settings › Map on the dash.</li>
+      <li>Turn on <b>Notification access</b> for Android&nbsp;Auto (without it Android&nbsp;Auto drops out on the BMW). The BMW card has a button for it.</li>
+      <li>In the Android&nbsp;Auto app, three-dot menu, turn on <b>Start head unit server</b>.</li>
+    </ol>
+    <table class="keys"><thead><tr><th>Wheel</th><th>In Android&nbsp;Auto</th></tr></thead><tbody>
+      <tr><td>Roll up / down</td><td>Move between buttons, like a car's rotary knob.</td></tr>
+      <tr><td>Tilt right</td><td>Select the highlighted item.</td></tr>
+      <tr><td>Tilt left</td><td>Back; on an app's first screen, back to the Android&nbsp;Auto home.</td></tr>
+      <tr><td>Hold right</td><td>Map zoom on, roll to zoom; hold again to turn off (off by itself after 10&nbsp;seconds).</td></tr>
+      <tr><td>Hold left</td><td>NConnect menu: now playing, Google Assistant, camera, map style, BMW bike screen…</td></tr>
+    </tbody></table>
+    <p>Wide displays also get 2 options under Settings › Map on the dash › Advanced: <b>Large Android&nbsp;Auto UI</b> and <b>Open full-screen map at start</b>.</p>
+    <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
+    <p>Choose the <b>Apple&nbsp;CarPlay</b> map style in NConnect. CarPlay matches the ultra-wide display, split screen included.</p>
+    <table class="keys"><thead><tr><th>Wheel</th><th>In CarPlay</th></tr></thead><tbody>
+      <tr><td>Roll up / down</td><td>Move between items.</td></tr>
+      <tr><td>Tilt right / left</td><td>Select / back.</td></tr>
+      <tr><td>Hold right</td><td>CarPlay home.</td></tr>
+      <tr><td>Hold left</td><td>NConnect menu (stop or restart CarPlay, Favourites…).</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="box faq" id="en-7">
+    <h2>7. Troubleshooting</h2>
+    <details><summary>The display stays on the arrow screen and never opens the map</summary>
+      <p>Update to the latest NConnect (fixed on Android in 0.12.14). Choose Navigation on the 10.25" display and wait about 30&nbsp;seconds.</p></details>
+    <details><summary>Black display, or it will not connect</summary>
+      <ul class="dots"><li>Check BMW Motorrad&nbsp;Connected is force stopped (Android) or offloaded (iPhone).</li><li>Switch the ignition off, wait a full <b>10&nbsp;seconds</b>, switch on and open NConnect right away.</li><li>iPhone: check Settings › NConnect › <b>Local Network</b> is on.</li></ul></details>
+    <details><summary>Stuck pairing, or the link keeps dropping</summary>
+      <p>Delete the phone on the bike display, choose <b>Forget device</b> for BMW Motorrad … in the phone's Bluetooth, then pair again as in step 2.</p></details>
+    <details><summary>The phone does not join the bike's Wi-Fi</summary>
+      <p>Android: turn the phone's Wi-Fi on; if the app says the phone is blocking the display's Wi-Fi, restart the phone once and tap Connect to bike. iPhone: tap Copy password on NConnect's Home and pick the bike's network in Settings › Wi-Fi.</p></details>
+    <details><summary>The wheel does not control NConnect</summary>
+      <p>It does only while the display shows NConnect (Navigation chosen). In BMW's own menus the wheel works the display as usual.</p></details>
+    <details><summary>Android&nbsp;Auto drops out on the bike</summary>
+      <p>Turn on Notification access for Android&nbsp;Auto and Start head unit server (section 6).</p></details>
+    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+<div data-l="fr">
+  <div class="eyebrow">Guide · BMW Motorrad 10,25"</div>
+  <h1>Utiliser NConnect sur l'écran BMW Motorrad 10,25"</h1>
+  <p class="lead">Du premier appairage à chaque geste de la Wonder&nbsp;Wheel, sur Android et iPhone. Pour les BMW équipées de l'écran TFT 10,25" <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, C&nbsp;400&nbsp;GT…).</p>
+  <div class="toc"><a href="#fr-1">1. Avant de commencer</a><a href="#fr-2">2. Première fois</a><a href="#fr-3">3. À chaque trajet</a><a href="#fr-4">4. Wonder&nbsp;Wheel</a><a href="#fr-5">5. Écran de la moto</a><a href="#fr-6">6. Android&nbsp;Auto · CarPlay</a><a href="#fr-7">7. Dépannage</a></div>
+
+  <section class="box" id="fr-1">
+    <h2>1. Avant de commencer</h2>
+    <ul class="dots">
+      <li>Installez la dernière version de NConnect depuis <a href="./?lang=fr">nconnectapp.com</a>. Ouvrez-la, choisissez <b>BMW Motorrad</b> puis votre modèle.</li>
+      <li>Activez le <b>Bluetooth</b>, le <b>Wi-Fi</b> et la <b>Localisation</b> du téléphone. Acceptez les autorisations demandées (Bluetooth, Localisation, Appareils à proximité ; sur iPhone aussi <b>Réseau local</b>).</li>
+      <li>Le téléphone garde la 4G/5G pour Internet pendant qu'il est connecté au Wi-Fi de la moto.</li>
+      <li>Appairez votre intercom de casque avec la BMW comme d'habitude pour la musique, les appels et le guidage vocal.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="fr-2">
+    <h2>2. Première fois : appairage (une seule fois, moto à l'arrêt)</h2>
+    <ol class="steps">
+      <li>Mettez le contact. Sur l'écran de la moto ouvrez <span class="path">Menu › Settings › Connections › Mobile device › Pair new mobile device</span>.</li>
+      <li>Dans les réglages Bluetooth du téléphone choisissez <b>BMW Motorrad …</b> et confirmez quand les deux écrans affichent le même code.</li>
+      <li>Dans NConnect, sur la carte <b>Connexion BMW</b> de l'accueil, touchez <b>Choisir / changer de moto</b> et sélectionnez l'écran de votre moto.</li>
+      <li><b>Fermez l'application BMW Motorrad&nbsp;Connected.</b> L'écran BMW n'accepte qu'une seule application à la fois.
+        <br><span class="tag t-and">Android</span> Paramètres › Applications › BMW Motorrad&nbsp;Connected › <b>Forcer l'arrêt</b> (la carte BMW de NConnect a un bouton qui ouvre cette page).
+        <br><span class="tag t-ios">iPhone</span> Réglages › Général › Stockage iPhone › BMW Motorrad › <b>Décharger l'app</b> (les données sont conservées ; réinstallation possible à tout moment).</li>
+    </ol>
+  </section>
+
+  <section class="box" id="fr-3">
+    <h2>3. À chaque trajet</h2>
+    <ol class="steps">
+      <li>Ouvrez NConnect <b>avant</b> ou <b>au moment</b> de mettre le contact : l'écran BMW ne cherche le téléphone que pendant les <b>60&nbsp;premières secondes</b>.</li>
+      <li>Touchez <b>Connecter à la moto</b> sur la carte BMW (ensuite la connexion se fait en général toute seule).</li>
+      <li>Connexion au Wi-Fi de la moto :
+        <br><span class="tag t-and">Android</span> NConnect s'y connecte tout seul. Si le Wi-Fi du téléphone est coupé, l'application vous prévient ; activez le Wi-Fi et elle se reconnecte.
+        <br><span class="tag t-ios">iPhone</span> Quand l'iPhone propose de rejoindre le Wi-Fi de l'écran, choisissez <b>Rejoindre</b>. Sinon, touchez <b>Copier le mot de passe</b> sur l'accueil de NConnect, choisissez le réseau de la moto dans Réglages › Wi-Fi, puis revenez dans NConnect.</li>
+      <li>Sur l'écran 10,25" choisissez <b>Navigation</b> (ou <span class="path">Connected › Start map mode</span>) et attendez environ <b>30&nbsp;secondes</b>. La carte NConnect s'affiche sur la moto.</li>
+    </ol>
+    <h3>La carte BMW de l'accueil indique l'étape en cours <span class="tag t-and">Android</span></h3>
+    <div class="state">
+      <div class="g"><b>Affichage sur l'écran de la moto · … images</b>C'est bon, la carte est sur la moto.</div>
+      <div class="a"><b>Lien vidéo établi, l'écran n'a pas encore ouvert la carte</b>Choisissez Navigation sur l'écran 10,25" et attendez environ 30&nbsp;secondes. Toujours noir : forcez l'arrêt de BMW Motorrad&nbsp;Connected, coupez le contact 10&nbsp;secondes puis remettez-le.</div>
+      <div class="r"><b>Lien d'affichage pas encore ouvert</b>Remettez le contact (l'écran ne cherche que pendant la première minute) et ouvrez Navigation / Connected sur l'écran 10,25".</div>
+    </div>
+  </section>
+
+  <section class="box" id="fr-4">
+    <h2>4. Wonder&nbsp;Wheel (commodo gauche)</h2>
+    <p>La molette ne pilote NConnect que lorsque l'écran de la moto affiche NConnect. <b>Tourner</b> = faire rouler la molette vers le haut / le bas. <b>Pousser</b> = pousser à droite / à gauche puis relâcher. <b>Maintenir</b> = pousser et tenir environ 1,5&nbsp;seconde jusqu'au changement d'écran.</p>
+    <h3>Sur les écrans NConnect</h3>
+    <table class="keys"><thead><tr><th>Geste</th><th>Effet</th></tr></thead><tbody>
+      <tr><td>Pousser à droite / gauche</td><td>Écran suivant / précédent : Carte → Moto BMW → Caméra embarquée (une fois enregistrée) → Centre d'infos → Musique → Diaporama. Les points en bas indiquent l'écran affiché.</td></tr>
+      <tr><td>Tourner haut / bas</td><td>Carte : zoom avant / arrière · Moto BMW : page 1/2 ↔ 2/2 · Musique : piste précédente / suivante · Notifications : défiler · Photos : précédente / suivante.</td></tr>
+      <tr><td>Maintenir à droite</td><td>Action rapide de l'écran. Carte : menu Aller vite (Domicile, Travail, Favoris, Station la plus proche, Arrêter le guidage) · Caméra : démarrer / arrêter l'enregistrement · Musique : lecture / pause · Photos : auto / manuel.</td></tr>
+      <tr><td>Maintenir à gauche</td><td>Menu principal NConnect depuis n'importe quel écran : style de carte, disposition, Favoris, stations proches, caméra…</td></tr>
+    </tbody></table>
+    <h3>Dans un menu</h3>
+    <p>Tournez pour vous déplacer, poussez à droite pour entrer, à gauche pour revenir, maintenez à gauche pour fermer. Le menu se ferme seul après 12&nbsp;secondes.</p>
+    <p>À moins de 300&nbsp;m d'un virage, chaque écran affiche la carte de direction. Les nouveaux messages apparaissent en bandeau en haut.</p>
+  </section>
+
+  <section class="box" id="fr-5">
+    <h2>5. Personnaliser l'écran de la moto <span class="tag t-and">Android</span></h2>
+    <p>Sur la carte BMW touchez <b>Écran moto</b> :</p>
+    <ul class="dots">
+      <li><b>Disposition</b> quand la carte occupe tout l'écran : <b>A · Colonne droite</b> (carte 2/3, direction et 4 cases à droite), <b>B · Trois panneaux</b> (direction à gauche, carte au centre, 6 cases à droite), <b>C · Carte entière</b> (carte pleine largeur, direction et 3 cases flottantes).</li>
+      <li><b>Écrans de la molette</b> : Carte et Moto BMW toujours présents ; ajoutez Caméra, Notifications, Musique, Photos à votre guise.</li>
+      <li><b>Cases de données</b> : touchez pour choisir, dans l'ordre (pneu avant / arrière, autonomie, température extérieure, inclinaison, rapport, mode de conduite, trips, ODO, entretien…). En écran partagé seules les 2 premières cases s'affichent.</li>
+    </ul>
+    <div class="tip"><b>CE&nbsp;04 (électrique) :</b> décochez les cases <b>Carburant</b> et <b>Carburant · autonomie</b> et choisissez-en d'autres (pneus, trips, ODO, température…). Le niveau de batterie est déjà affiché dans la partie BMW à gauche de l'écran.</div>
+  </section>
+
+  <section class="box" id="fr-6">
+    <h2>6. Android&nbsp;Auto et Apple&nbsp;CarPlay sur l'écran BMW</h2>
+    <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Dans NConnect choisissez le style de carte <b>Android&nbsp;Auto</b> dans Réglages › Carte sur le tableau de bord.</li>
+      <li>Activez l'<b>Accès aux notifications</b> pour Android&nbsp;Auto (sans lui Android&nbsp;Auto se coupe sur la BMW). La carte BMW a un bouton pour cela.</li>
+      <li>Dans l'application Android&nbsp;Auto, menu à trois points, activez <b>Start head unit server</b>.</li>
+    </ol>
+    <table class="keys"><thead><tr><th>Molette</th><th>Dans Android&nbsp;Auto</th></tr></thead><tbody>
+      <tr><td>Tourner haut / bas</td><td>Se déplacer entre les boutons, comme la molette d'une voiture.</td></tr>
+      <tr><td>Pousser à droite</td><td>Valider l'élément en surbrillance.</td></tr>
+      <tr><td>Pousser à gauche</td><td>Retour ; sur le premier écran d'une application, retour à l'accueil Android&nbsp;Auto.</td></tr>
+      <tr><td>Maintenir à droite</td><td>Active le zoom de la carte, tournez pour zoomer ; maintenez à nouveau pour arrêter (arrêt seul après 10&nbsp;secondes).</td></tr>
+      <tr><td>Maintenir à gauche</td><td>Menu NConnect : lecture en cours, Assistant Google, caméra, style de carte, écran Moto BMW…</td></tr>
+    </tbody></table>
+    <p>Les écrans larges ont aussi 2 options dans Réglages › Carte sur le tableau de bord › Avancé : <b>Grande interface Android&nbsp;Auto</b> et <b>Ouvrir la carte en plein écran au démarrage</b>.</p>
+    <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
+    <p>Choisissez le style de carte <b>Apple&nbsp;CarPlay</b> dans NConnect. CarPlay s'adapte à l'écran ultra-large, écran partagé compris.</p>
+    <table class="keys"><thead><tr><th>Molette</th><th>Dans CarPlay</th></tr></thead><tbody>
+      <tr><td>Tourner haut / bas</td><td>Se déplacer entre les éléments.</td></tr>
+      <tr><td>Pousser à droite / gauche</td><td>Valider / retour.</td></tr>
+      <tr><td>Maintenir à droite</td><td>Accueil CarPlay.</td></tr>
+      <tr><td>Maintenir à gauche</td><td>Menu NConnect (arrêter ou relancer CarPlay, Favoris…).</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="box faq" id="fr-7">
+    <h2>7. Dépannage</h2>
+    <details><summary>L'écran reste sur l'écran des flèches et n'ouvre pas la carte</summary>
+      <p>Mettez NConnect à jour (corrigé sur Android dans la 0.12.14). Choisissez Navigation sur l'écran 10,25" et attendez environ 30&nbsp;secondes.</p></details>
+    <details><summary>Écran noir, ou pas de connexion</summary>
+      <ul class="dots"><li>Vérifiez que BMW Motorrad&nbsp;Connected est arrêtée (Android) ou déchargée (iPhone).</li><li>Coupez le contact, attendez <b>10&nbsp;secondes</b>, remettez le contact et ouvrez NConnect tout de suite.</li><li>iPhone : vérifiez que Réglages › NConnect › <b>Réseau local</b> est activé.</li></ul></details>
+    <details><summary>Appairage bloqué ou connexion qui saute</summary>
+      <p>Supprimez le téléphone sur l'écran de la moto, choisissez <b>Oublier cet appareil</b> pour BMW Motorrad … dans le Bluetooth du téléphone, puis refaites l'étape 2.</p></details>
+    <details><summary>Le téléphone ne rejoint pas le Wi-Fi de la moto</summary>
+      <p>Android : activez le Wi-Fi ; si l'application indique que le téléphone bloque le Wi-Fi de l'écran, redémarrez le téléphone une fois puis touchez Connecter à la moto. iPhone : touchez Copier le mot de passe sur l'accueil de NConnect et choisissez le réseau de la moto dans Réglages › Wi-Fi.</p></details>
+    <details><summary>La molette ne pilote pas NConnect</summary>
+      <p>Seulement quand l'écran affiche NConnect (Navigation choisi). Dans les menus BMW la molette pilote l'écran comme d'habitude.</p></details>
+    <details><summary>Android&nbsp;Auto se coupe sur la moto</summary>
+      <p>Activez l'Accès aux notifications pour Android&nbsp;Auto et Start head unit server (section 6).</p></details>
+    <p style="margin-top:12px">Toujours bloqué ? Dans NConnect allez dans Réglages › Assistance › <b>Envoyer un rapport de bug</b> et indiquez le code du rapport sur <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+</div>
+
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll(".langs button");
+  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  set(document.documentElement.dataset.lang);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NConnect · Suzuki, Ducati, Kawasaki (mySPIN)</title>
+<meta name="description" content="Hướng dẫn chi tiết dùng NConnect trên Suzuki GSX-S1000GT / GX, Ducati Multistrada V4, Kawasaki Ninja H2 SX (Bosch mySPIN): ghép Bluetooth, kết nối, phím, gỡ rối. Detailed guide · Guía detallada.">
+<meta property="og:title" content="NConnect · Suzuki, Ducati, Kawasaki (mySPIN)">
+<meta property="og:description" content="Hướng dẫn chi tiết dùng NConnect trên Suzuki GSX-S1000GT / GX, Ducati Multistrada V4, Kawasaki Ninja H2 SX (Bosch mySPIN): ghép Bluetooth, kết nối, phím, gỡ rối. Detailed guide · Guía detallada.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}
+.state>div>b:first-child{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="es"] [data-l="es"],html[data-lang="it"] [data-l="it"],html[data-lang="fr"] [data-l="fr"],html[data-lang="de"] [data-l="de"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
+<script>
+(function(){var L=['vi', 'en', 'es', 'it', 'fr', 'de'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="es">ES</button><button data-set="it">IT</button><button data-set="fr">FR</button><button data-set="de">DE</button></div>
+</nav>
+
+<!-- ============================== VI ============================== -->
+<div data-l="vi">
+  <div class="eyebrow">Hướng dẫn · Đồng hồ mySPIN 6.5"</div>
+  <h1>NConnect trên Suzuki, Ducati, Kawasaki (mySPIN)</h1>
+  <p class="lead">Chiếu bản đồ NConnect lên đồng hồ TFT 6.5" có Bosch mySPIN: Suzuki <span class="nw">GSX-S1000GT</span> / GX, Ducati Multistrada&nbsp;V4, Kawasaki Ninja&nbsp;H2&nbsp;SX. Đang thử nghiệm, hiện chỉ có trên Android.</p>
+  <div class="toc"><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Xe được hỗ trợ</a><a href="#vi-3">3. Ghép Bluetooth</a><a href="#vi-4">4. Kết nối</a><a href="#vi-5">5. Phím trên xe</a><a href="#vi-6">6. Xử lý lỗi</a></div>
+
+  <section class="box" id="vi-1">
+    <h2>1. Cài app</h2>
+    <p>Tải APK ở <a href="./?lang=vi">nconnectapp.com</a>, cho phép <b>Thiết bị ở gần</b>, <b>Vị trí "Luôn cho phép"</b>, <b>Thông báo</b>, tắt tối ưu pin. Chọn xe: Suzuki, Ducati hoặc Kawasaki › đời xe.</p>
+  </section>
+
+  <section class="box" id="vi-2">
+    <h2>2. Xe được hỗ trợ</h2>
+    <ul class="dots">
+      <li><b>Suzuki</b>: <span class="nw">GSX-S1000GT</span>, <span class="nw">GSX-S1000GX</span> (TFT 6.5" với SUZUKI mySPIN).</li>
+      <li><b>Ducati</b>: Multistrada&nbsp;V4 (TFT 6.5", Ducati Connect).</li>
+      <li><b>Kawasaki</b>: Ninja&nbsp;H2&nbsp;SX / SE (TFT 6.5", RIDEOLOGY).</li>
+    </ul>
+    <p>Đồng hồ 800×480 nhận hình qua <span class="nw">Wi-Fi</span> riêng của xe, còn <span class="nw">4G/5G</span> vẫn dùng cho bản đồ. Chế độ này đang thử nghiệm: nếu gặp lỗi, hãy gửi báo cáo lỗi để nhóm sửa.</p>
+  </section>
+
+  <section class="box" id="vi-3">
+    <h2>3. Ghép Bluetooth (một lần)</h2>
+    <ul class="dots">
+      <li>Tắt app chính hãng trước: Cài đặt › Ứng dụng › <b>Buộc dừng</b> SUZUKI mySPIN, Ducati Connect hoặc Kawasaki RIDEOLOGY.</li>
+      <li><b>Suzuki</b>: giữ OK để vào Main Menu › Bluetooth Connection › Smartphone, rồi ghép tên <b><span class="nw">SUZUKI_MYSPIN…</span></b> trong Cài đặt › Bluetooth của điện thoại.</li>
+      <li><b>Ducati</b>: mở mục Bluetooth trên đồng hồ, ghép tên <b>DUCATI…</b>.</li>
+      <li><b>Kawasaki</b>: mở mục kết nối điện thoại trên đồng hồ, ghép tên <b><span class="nw">Kawasaki001…</span></b>.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="vi-4">
+    <h2>4. Kết nối mỗi chuyến đi</h2>
+    <ol class="steps">
+      <li>Bật khóa, trên Trang chủ NConnect bấm <b>Kết nối với xe</b>.</li>
+      <li>Mở mục chiếu điện thoại / mySPIN trên đồng hồ.</li>
+      <li>Nếu điện thoại hỏi về <span class="nw">Wi-Fi</span> của đồng hồ (không có Internet): chọn <b>Kết nối / Luôn giữ</b>. <span class="nw">4G/5G</span> vẫn chạy bình thường.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/sz_vi_card.webp" width="600" height="501" alt="Thẻ kết nối Suzuki trên Trang chủ NConnect" loading="lazy"><figcaption>Thẻ kết nối Suzuki trên Trang chủ.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/sz_vi_guide.webp" width="600" height="1518" alt="Hướng dẫn kết nối mySPIN trong NConnect" loading="lazy"><figcaption>Bảng hướng dẫn kết nối mySPIN trong app.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="vi-5">
+    <h2>5. Phím trên xe</h2>
+    <p>Phím 4 hướng, OK và Back trên cùm trái điều khiển NConnect: lên / xuống đổi màn, OK chọn, Back quay lại. Nút <b>Thao tác</b> trên thẻ kết nối hiện đúng phím của xe bạn.</p>
+    <figure class="shot"><img src="assets/guides/sz_vi_keys.webp" width="600" height="1518" alt="Bảng phím Suzuki trong NConnect" loading="lazy"><figcaption>Bảng Thao tác trong app (Suzuki).</figcaption></figure>
+  </section>
+
+  <section class="box faq" id="vi-6">
+    <h2>6. Xử lý lỗi</h2>
+    <ol class="steps">
+      <li><b>Buộc dừng</b> app chính hãng (SUZUKI mySPIN, Ducati Connect, RIDEOLOGY).</li>
+      <li>Tắt khóa điện, chờ đủ 10&nbsp;giây rồi bật lại.</li>
+      <li>Xóa ghép đôi ở cả điện thoại và đồng hồ, rồi ghép lại (mục 3).</li>
+    </ol>
+    <p style="margin-top:12px"><b>Tài liệu của hãng:</b> <a href="https://suzuki.pl/pdf/moto/gsxs1000/myspin_instruction.pdf" target="_blank" rel="noopener">Hướng dẫn SUZUKI mySPIN (PDF)</a> · <a href="https://www.ducati.com/gb/en/app-ducati/ducati-connect-and-mirroring" target="_blank" rel="noopener">Ducati Connect &amp; mirroring</a> · <a href="https://www.kawasaki.co.uk/en/Motorcycles/Sport_Tourer/ninja_h2_sx_2025.html" target="_blank" rel="noopener">Kawasaki Ninja&nbsp;H2&nbsp;SX</a></p>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b> rồi gửi mã vào <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> của nhóm.</p>
+  </section>
+
+</div>
+<!-- ============================== EN ============================== -->
+<div data-l="en">
+  <div class="eyebrow">Guide · mySPIN 6.5" dashes</div>
+  <h1>NConnect on Suzuki, Ducati, Kawasaki (mySPIN)</h1>
+  <p class="lead">Project the NConnect map onto 6.5" TFT dashes with Bosch mySPIN: Suzuki <span class="nw">GSX-S1000GT</span> / GX, Ducati Multistrada&nbsp;V4, Kawasaki Ninja&nbsp;H2&nbsp;SX. A trial, Android only for now.</p>
+  <div class="toc"><a href="#en-1">1. Install</a><a href="#en-2">2. Supported bikes</a><a href="#en-3">3. Bluetooth pairing</a><a href="#en-4">4. Connect</a><a href="#en-5">5. Bike keys</a><a href="#en-6">6. Troubleshooting</a></div>
+
+  <section class="box" id="en-1">
+    <h2>1. Install the app</h2>
+    <p>Download the APK from <a href="./?lang=en">nconnectapp.com</a>, allow <b>Nearby devices</b>, <b>Location "Allow all the time"</b>, <b>Notifications</b> and turn off battery optimisation. Choose your bike: Suzuki, Ducati or Kawasaki › model.</p>
+  </section>
+
+  <section class="box" id="en-2">
+    <h2>2. Supported bikes</h2>
+    <ul class="dots">
+      <li><b>Suzuki</b>: <span class="nw">GSX-S1000GT</span>, <span class="nw">GSX-S1000GX</span> (6.5" TFT with SUZUKI mySPIN).</li>
+      <li><b>Ducati</b>: Multistrada&nbsp;V4 (6.5" TFT, Ducati Connect).</li>
+      <li><b>Kawasaki</b>: Ninja&nbsp;H2&nbsp;SX / SE (6.5" TFT, RIDEOLOGY).</li>
+    </ul>
+    <p>The 800×480 dash takes the picture over the bike's own <span class="nw">Wi-Fi</span> while <span class="nw">4G/5G</span> keeps serving the map. This mode is a trial: if something goes wrong, send a bug report so we can fix it.</p>
+  </section>
+
+  <section class="box" id="en-3">
+    <h2>3. Pair Bluetooth (once)</h2>
+    <ul class="dots">
+      <li>Close the maker's app first: Settings › Apps › <b>Force stop</b> SUZUKI mySPIN, Ducati Connect or Kawasaki RIDEOLOGY.</li>
+      <li><b>Suzuki</b>: hold OK for Main Menu › Bluetooth Connection › Smartphone, then pair <b><span class="nw">SUZUKI_MYSPIN…</span></b> in the phone's Settings › Bluetooth.</li>
+      <li><b>Ducati</b>: open the Bluetooth item on the dash and pair <b>DUCATI…</b>.</li>
+      <li><b>Kawasaki</b>: open the phone connection item on the dash and pair <b><span class="nw">Kawasaki001…</span></b>.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="en-4">
+    <h2>4. Connect on every ride</h2>
+    <ol class="steps">
+      <li>Switch on and tap <b>Connect to bike</b> on the NConnect Home screen.</li>
+      <li>Open the phone projection / mySPIN item on the dash.</li>
+      <li>If the phone asks about the dash's <span class="nw">Wi-Fi</span> (no Internet): choose <b>Connect / Keep</b>. <span class="nw">4G/5G</span> keeps working.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/sz_en_card.webp" width="600" height="506" alt="Suzuki connection card on the NConnect home screen" loading="lazy"><figcaption>The Suzuki connection card on Home.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/sz_en_guide.webp" width="600" height="1518" alt="mySPIN connection guide in NConnect" loading="lazy"><figcaption>The mySPIN connection guide in the app.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="en-5">
+    <h2>5. Bike keys</h2>
+    <p>The 4-way, OK and Back keys on the left switch drive NConnect: up / down change screen, OK selects, Back goes back. The <b>Controls</b> button on the connection card shows your bike's keys.</p>
+    <figure class="shot"><img src="assets/guides/sz_en_keys.webp" width="600" height="1518" alt="Suzuki keys sheet in NConnect" loading="lazy"><figcaption>The Controls sheet in the app (Suzuki).</figcaption></figure>
+  </section>
+
+  <section class="box faq" id="en-6">
+    <h2>6. Troubleshooting</h2>
+    <ol class="steps">
+      <li><b>Force stop</b> the maker's app (SUZUKI mySPIN, Ducati Connect, RIDEOLOGY).</li>
+      <li>Switch off, wait a full 10&nbsp;seconds, switch on again.</li>
+      <li>Delete the pairing on both phone and dash, then pair again (section 3).</li>
+    </ol>
+    <p style="margin-top:12px"><b>Maker documents:</b> <a href="https://suzuki.pl/pdf/moto/gsxs1000/myspin_instruction.pdf" target="_blank" rel="noopener">SUZUKI mySPIN instructions (PDF)</a> · <a href="https://www.ducati.com/gb/en/app-ducati/ducati-connect-and-mirroring" target="_blank" rel="noopener">Ducati Connect &amp; mirroring</a> · <a href="https://www.kawasaki.co.uk/en/Motorcycles/Sport_Tourer/ninja_h2_sx_2025.html" target="_blank" rel="noopener">Kawasaki Ninja&nbsp;H2&nbsp;SX</a></p>
+    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== ES ============================== -->
+<div data-l="es">
+  <div class="eyebrow">Guía · Tableros mySPIN de 6,5"</div>
+  <h1>NConnect en Suzuki, Ducati, Kawasaki (mySPIN)</h1>
+  <p class="lead">Proyecta el mapa de NConnect en tableros TFT de 6,5" con Bosch mySPIN: Suzuki <span class="nw">GSX-S1000GT</span> / GX, Ducati Multistrada&nbsp;V4, Kawasaki Ninja&nbsp;H2&nbsp;SX. En prueba, de momento solo en Android.</p>
+  <div class="toc"><a href="#es-1">1. Instalar</a><a href="#es-2">2. Motos compatibles</a><a href="#es-3">3. Bluetooth</a><a href="#es-4">4. Conectar</a><a href="#es-5">5. Teclas</a><a href="#es-6">6. Problemas</a></div>
+
+  <section class="box" id="es-1">
+    <h2>1. Instalar la app</h2>
+    <p>Descarga el APK en <a href="./?lang=es">nconnectapp.com</a>, permite <b>Dispositivos cercanos</b>, <b>Ubicación "Permitir siempre"</b>, <b>Notificaciones</b> y desactiva la optimización de batería. Elige tu moto: Suzuki, Ducati o Kawasaki › modelo.</p>
+  </section>
+
+  <section class="box" id="es-2">
+    <h2>2. Motos compatibles</h2>
+    <ul class="dots">
+      <li><b>Suzuki</b>: <span class="nw">GSX-S1000GT</span>, <span class="nw">GSX-S1000GX</span> (TFT de 6,5" con SUZUKI mySPIN).</li>
+      <li><b>Ducati</b>: Multistrada&nbsp;V4 (TFT de 6,5", Ducati Connect).</li>
+      <li><b>Kawasaki</b>: Ninja&nbsp;H2&nbsp;SX / SE (TFT de 6,5", RIDEOLOGY).</li>
+    </ul>
+    <p>El tablero de 800×480 recibe la imagen por el <span class="nw">Wi-Fi</span> propio de la moto mientras el <span class="nw">4G/5G</span> sigue sirviendo el mapa. Este modo está en prueba: si algo falla, envía un informe de errores para que lo arreglemos.</p>
+  </section>
+
+  <section class="box" id="es-3">
+    <h2>3. Emparejar Bluetooth (una vez)</h2>
+    <ul class="dots">
+      <li>Cierra antes la app del fabricante: Ajustes › Aplicaciones › <b>Forzar detención</b> de SUZUKI mySPIN, Ducati Connect o Kawasaki RIDEOLOGY.</li>
+      <li><b>Suzuki</b>: mantén OK para Main Menu › Bluetooth Connection › Smartphone y empareja <b><span class="nw">SUZUKI_MYSPIN…</span></b> en Ajustes › Bluetooth del móvil.</li>
+      <li><b>Ducati</b>: abre el apartado Bluetooth del tablero y empareja <b>DUCATI…</b>.</li>
+      <li><b>Kawasaki</b>: abre la conexión del teléfono en el tablero y empareja <b><span class="nw">Kawasaki001…</span></b>.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="es-4">
+    <h2>4. Conectar en cada viaje</h2>
+    <ol class="steps">
+      <li>Da el contacto y toca <b>Conectar a la moto</b> en Inicio de NConnect.</li>
+      <li>Abre el apartado de proyección / mySPIN en el tablero.</li>
+      <li>Si el móvil pregunta por el <span class="nw">Wi-Fi</span> del tablero (sin Internet): elige <b>Conectar / Mantener</b>. El <span class="nw">4G/5G</span> sigue funcionando.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/sz_es_card.webp" width="600" height="506" alt="Tarjeta de conexión Suzuki en el inicio de NConnect" loading="lazy"><figcaption>La tarjeta de conexión Suzuki en Inicio.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/sz_es_guide.webp" width="600" height="1518" alt="Guía de conexión mySPIN en NConnect" loading="lazy"><figcaption>La guía de conexión mySPIN en la app.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="es-5">
+    <h2>5. Teclas de la moto</h2>
+    <p>Las teclas de 4 direcciones, OK y Back de la piña izquierda controlan NConnect: arriba / abajo cambian de pantalla, OK selecciona, Back vuelve. El botón <b>Controles</b> de la tarjeta de conexión muestra las teclas de tu moto.</p>
+    <figure class="shot"><img src="assets/guides/sz_es_keys.webp" width="600" height="1518" alt="Hoja de teclas Suzuki en NConnect" loading="lazy"><figcaption>La hoja Controles en la app (Suzuki).</figcaption></figure>
+  </section>
+
+  <section class="box faq" id="es-6">
+    <h2>6. Solución de problemas</h2>
+    <ol class="steps">
+      <li><b>Forzar detención</b> de la app del fabricante (SUZUKI mySPIN, Ducati Connect, RIDEOLOGY).</li>
+      <li>Quita el contacto, espera 10&nbsp;segundos completos y vuelve a darlo.</li>
+      <li>Borra el emparejamiento en el móvil y en el tablero y vuelve a emparejar (sección 3).</li>
+    </ol>
+    <p style="margin-top:12px"><b>Documentos del fabricante:</b> <a href="https://suzuki.pl/pdf/moto/gsxs1000/myspin_instruction.pdf" target="_blank" rel="noopener">Instrucciones SUZUKI mySPIN (PDF)</a> · <a href="https://www.ducati.com/es/es/motocicletas/multistrada/multistrada-v4/ducati-connect-and-mirroring" target="_blank" rel="noopener">Ducati Connect y mirroring</a> · <a href="https://www.kawasaki.co.uk/en/Motorcycles/Sport_Tourer/ninja_h2_sx_2025.html" target="_blank" rel="noopener">Kawasaki Ninja&nbsp;H2&nbsp;SX</a></p>
+    <p style="margin-top:12px">¿Sigues atascado? En NConnect ve a Ajustes › Soporte › <b>Enviar informe de errores</b> y publica el código en nuestro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== IT ============================== -->
+<div data-l="it">
+  <div class="eyebrow">Guida · Cruscotti mySPIN 6,5"</div>
+  <h1>NConnect su Suzuki, Ducati, Kawasaki (mySPIN)</h1>
+  <p class="lead">Proietta la mappa di NConnect sui cruscotti TFT da 6,5" con Bosch mySPIN: Suzuki <span class="nw">GSX-S1000GT</span> / GX, Ducati Multistrada&nbsp;V4, Kawasaki Ninja&nbsp;H2&nbsp;SX. In prova, per ora solo su Android.</p>
+  <div class="toc"><a href="#it-1">1. Installa</a><a href="#it-2">2. Moto supportate</a><a href="#it-3">3. Bluetooth</a><a href="#it-4">4. Collega</a><a href="#it-5">5. Tasti</a><a href="#it-6">6. Problemi</a></div>
+
+  <section class="box" id="it-1">
+    <h2>1. Installa l'app</h2>
+    <p>Scarica l'APK da <a href="./?lang=it">nconnectapp.com</a>, consenti <b>Dispositivi nelle vicinanze</b>, <b>Posizione "Consenti sempre"</b>, <b>Notifiche</b> e disattiva l'ottimizzazione batteria. Scegli la moto: Suzuki, Ducati o Kawasaki › modello.</p>
+  </section>
+
+  <section class="box" id="it-2">
+    <h2>2. Moto supportate</h2>
+    <ul class="dots">
+      <li><b>Suzuki</b>: <span class="nw">GSX-S1000GT</span>, <span class="nw">GSX-S1000GX</span> (TFT 6,5" con SUZUKI mySPIN).</li>
+      <li><b>Ducati</b>: Multistrada&nbsp;V4 (TFT 6,5", Ducati Connect).</li>
+      <li><b>Kawasaki</b>: Ninja&nbsp;H2&nbsp;SX / SE (TFT 6,5", RIDEOLOGY).</li>
+    </ul>
+    <p>Il cruscotto 800×480 riceve l'immagine dal <span class="nw">Wi-Fi</span> della moto mentre il <span class="nw">4G/5G</span> continua a servire la mappa. Questa modalità è in prova: se qualcosa non va, invia una segnalazione così la sistemiamo.</p>
+  </section>
+
+  <section class="box" id="it-3">
+    <h2>3. Abbina il Bluetooth (una volta)</h2>
+    <ul class="dots">
+      <li>Chiudi prima l'app del costruttore: Impostazioni › App › <b>Forza interruzione</b> di SUZUKI mySPIN, Ducati Connect o Kawasaki RIDEOLOGY.</li>
+      <li><b>Suzuki</b>: tieni premuto OK per Main Menu › Bluetooth Connection › Smartphone, poi abbina <b><span class="nw">SUZUKI_MYSPIN…</span></b> in Impostazioni › Bluetooth del telefono.</li>
+      <li><b>Ducati</b>: apri la voce Bluetooth sul cruscotto e abbina <b>DUCATI…</b>.</li>
+      <li><b>Kawasaki</b>: apri il collegamento telefono sul cruscotto e abbina <b><span class="nw">Kawasaki001…</span></b>.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="it-4">
+    <h2>4. Collega a ogni viaggio</h2>
+    <ol class="steps">
+      <li>Accendi e tocca <b>Connetti alla moto</b> nella Home di NConnect.</li>
+      <li>Apri la voce proiezione / mySPIN sul cruscotto.</li>
+      <li>Se il telefono chiede del <span class="nw">Wi-Fi</span> del cruscotto (senza Internet): scegli <b>Connetti / Mantieni</b>. Il <span class="nw">4G/5G</span> continua a funzionare.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/sz_it_card.webp" width="600" height="506" alt="Scheda di collegamento Suzuki nella Home di NConnect" loading="lazy"><figcaption>La scheda di collegamento Suzuki nella Home.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/sz_it_guide.webp" width="600" height="1518" alt="Guida al collegamento mySPIN in NConnect" loading="lazy"><figcaption>La guida al collegamento mySPIN nell'app.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="it-5">
+    <h2>5. Tasti della moto</h2>
+    <p>I tasti a 4 vie, OK e Back sul blocchetto sinistro comandano NConnect: su / giù cambiano schermata, OK seleziona, Back torna indietro. Il pulsante <b>Comandi</b> nella scheda di collegamento mostra i tasti della tua moto.</p>
+    <figure class="shot"><img src="assets/guides/sz_it_keys.webp" width="600" height="1518" alt="Schermata tasti Suzuki in NConnect" loading="lazy"><figcaption>La schermata Comandi nell'app (Suzuki).</figcaption></figure>
+  </section>
+
+  <section class="box faq" id="it-6">
+    <h2>6. Risoluzione dei problemi</h2>
+    <ol class="steps">
+      <li><b>Forza interruzione</b> dell'app del costruttore (SUZUKI mySPIN, Ducati Connect, RIDEOLOGY).</li>
+      <li>Spegni, aspetta 10&nbsp;secondi e riaccendi.</li>
+      <li>Elimina l'abbinamento su telefono e cruscotto, poi abbina di nuovo (sezione 3).</li>
+    </ol>
+    <p style="margin-top:12px"><b>Documenti del costruttore:</b> <a href="https://suzuki.pl/pdf/moto/gsxs1000/myspin_instruction.pdf" target="_blank" rel="noopener">Istruzioni SUZUKI mySPIN (PDF)</a> · <a href="https://www.ducati.com/it/it/app-ducati/ducati-connect-and-mirroring" target="_blank" rel="noopener">Ducati Connect e mirroring</a> · <a href="https://www.kawasaki.co.uk/en/Motorcycles/Sport_Tourer/ninja_h2_sx_2025.html" target="_blank" rel="noopener">Kawasaki Ninja&nbsp;H2&nbsp;SX</a></p>
+    <p style="margin-top:12px">Ancora bloccato? In NConnect vai in Impostazioni › Supporto › <b>Invia segnalazione</b> e pubblica il codice nel nostro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== FR ============================== -->
+<div data-l="fr">
+  <div class="eyebrow">Guide · Compteurs mySPIN 6,5"</div>
+  <h1>NConnect sur Suzuki, Ducati, Kawasaki (mySPIN)</h1>
+  <p class="lead">Projetez la carte NConnect sur les compteurs TFT 6,5" avec Bosch mySPIN : Suzuki <span class="nw">GSX-S1000GT</span> / GX, Ducati Multistrada&nbsp;V4, Kawasaki Ninja&nbsp;H2&nbsp;SX. En essai, sur Android seulement pour l'instant.</p>
+  <div class="toc"><a href="#fr-1">1. Installer</a><a href="#fr-2">2. Motos compatibles</a><a href="#fr-3">3. Bluetooth</a><a href="#fr-4">4. Connecter</a><a href="#fr-5">5. Touches</a><a href="#fr-6">6. Dépannage</a></div>
+
+  <section class="box" id="fr-1">
+    <h2>1. Installer l'app</h2>
+    <p>Téléchargez l'APK sur <a href="./?lang=fr">nconnectapp.com</a>, autorisez <b>Appareils à proximité</b>, <b>Position « Toujours autoriser »</b>, <b>Notifications</b> et désactivez l'optimisation de batterie. Choisissez votre moto : Suzuki, Ducati ou Kawasaki › modèle.</p>
+  </section>
+
+  <section class="box" id="fr-2">
+    <h2>2. Motos compatibles</h2>
+    <ul class="dots">
+      <li><b>Suzuki</b> : <span class="nw">GSX-S1000GT</span>, <span class="nw">GSX-S1000GX</span> (TFT 6,5" avec SUZUKI mySPIN).</li>
+      <li><b>Ducati</b> : Multistrada&nbsp;V4 (TFT 6,5", Ducati Connect).</li>
+      <li><b>Kawasaki</b> : Ninja&nbsp;H2&nbsp;SX / SE (TFT 6,5", RIDEOLOGY).</li>
+    </ul>
+    <p>Le compteur 800×480 reçoit l'image par le <span class="nw">Wi-Fi</span> de la moto, tandis que la <span class="nw">4G/5G</span> continue de servir la carte. Ce mode est en essai : en cas de souci, envoyez un rapport de bug pour que nous le corrigions.</p>
+  </section>
+
+  <section class="box" id="fr-3">
+    <h2>3. Appairer le Bluetooth (une fois)</h2>
+    <ul class="dots">
+      <li>Fermez d'abord l'app du constructeur : Réglages › Applications › <b>Forcer l'arrêt</b> de SUZUKI mySPIN, Ducati Connect ou Kawasaki RIDEOLOGY.</li>
+      <li><b>Suzuki</b> : maintenez OK pour Main Menu › Bluetooth Connection › Smartphone, puis appairez <b><span class="nw">SUZUKI_MYSPIN…</span></b> dans Réglages › Bluetooth du téléphone.</li>
+      <li><b>Ducati</b> : ouvrez la rubrique Bluetooth du compteur et appairez <b>DUCATI…</b>.</li>
+      <li><b>Kawasaki</b> : ouvrez la connexion téléphone du compteur et appairez <b><span class="nw">Kawasaki001…</span></b>.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="fr-4">
+    <h2>4. Se connecter à chaque trajet</h2>
+    <ol class="steps">
+      <li>Mettez le contact et touchez <b>Connecter à la moto</b> sur l'Accueil de NConnect.</li>
+      <li>Ouvrez la rubrique projection / mySPIN sur le compteur.</li>
+      <li>Si le téléphone pose une question sur le <span class="nw">Wi-Fi</span> du compteur (sans Internet) : choisissez <b>Se connecter / Conserver</b>. La <span class="nw">4G/5G</span> continue de fonctionner.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/sz_fr_card.webp" width="600" height="473" alt="Carte de connexion Suzuki sur l'accueil de NConnect" loading="lazy"><figcaption>La carte de connexion Suzuki sur l'Accueil.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/sz_fr_guide.webp" width="600" height="1518" alt="Guide de connexion mySPIN dans NConnect" loading="lazy"><figcaption>Le guide de connexion mySPIN dans l'app.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="fr-5">
+    <h2>5. Touches de la moto</h2>
+    <p>Les touches 4 directions, OK et Back du commodo gauche pilotent NConnect : haut / bas changent d'écran, OK choisit, Back revient. Le bouton <b>Commandes</b> de la carte de connexion affiche les touches de votre moto.</p>
+    <figure class="shot"><img src="assets/guides/sz_fr_keys.webp" width="600" height="1518" alt="Fiche des touches Suzuki dans NConnect" loading="lazy"><figcaption>La fiche Commandes dans l'app (Suzuki).</figcaption></figure>
+  </section>
+
+  <section class="box faq" id="fr-6">
+    <h2>6. Dépannage</h2>
+    <ol class="steps">
+      <li><b>Forcer l'arrêt</b> de l'app du constructeur (SUZUKI mySPIN, Ducati Connect, RIDEOLOGY).</li>
+      <li>Coupez le contact, attendez 10&nbsp;secondes et remettez-le.</li>
+      <li>Supprimez l'appairage sur le téléphone et le compteur, puis appairez à nouveau (section 3).</li>
+    </ol>
+    <p style="margin-top:12px"><b>Documents du constructeur:</b> <a href="https://suzuki.pl/pdf/moto/gsxs1000/myspin_instruction.pdf" target="_blank" rel="noopener">Instructions SUZUKI mySPIN (PDF)</a> · <a href="https://www.ducati.com/ca/fr/app-ducati/ducati-connect-and-mirroring" target="_blank" rel="noopener">Ducati Connect et mirroring</a> · <a href="https://www.kawasaki.co.uk/en/Motorcycles/Sport_Tourer/ninja_h2_sx_2025.html" target="_blank" rel="noopener">Kawasaki Ninja&nbsp;H2&nbsp;SX</a></p>
+    <p style="margin-top:12px">Toujours bloqué ? Dans NConnect, allez dans Réglages › Assistance › <b>Envoyer un rapport de bug</b> et publiez le code sur notre <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== DE ============================== -->
+<div data-l="de">
+  <div class="eyebrow">Anleitung · mySPIN-Displays 6,5"</div>
+  <h1>NConnect auf Suzuki, Ducati, Kawasaki (mySPIN)</h1>
+  <p class="lead">Die NConnect-Karte auf 6,5"-TFT-Displays mit Bosch mySPIN projizieren: Suzuki <span class="nw">GSX-S1000GT</span> / GX, Ducati Multistrada&nbsp;V4, Kawasaki Ninja&nbsp;H2&nbsp;SX. Testphase, vorerst nur auf Android.</p>
+  <div class="toc"><a href="#de-1">1. Installieren</a><a href="#de-2">2. Unterstützte Modelle</a><a href="#de-3">3. Bluetooth</a><a href="#de-4">4. Verbinden</a><a href="#de-5">5. Tasten</a><a href="#de-6">6. Probleme</a></div>
+
+  <section class="box" id="de-1">
+    <h2>1. App installieren</h2>
+    <p>Lade die APK von <a href="./?lang=de">nconnectapp.com</a>, erlaube <b>Geräte in der Nähe</b>, <b>Standort „Immer zulassen“</b>, <b>Benachrichtigungen</b> und schalte die Akku-Optimierung aus. Motorrad wählen: Suzuki, Ducati oder Kawasaki › Modell.</p>
+  </section>
+
+  <section class="box" id="de-2">
+    <h2>2. Unterstützte Modelle</h2>
+    <ul class="dots">
+      <li><b>Suzuki</b>: <span class="nw">GSX-S1000GT</span>, <span class="nw">GSX-S1000GX</span> (6,5"-TFT mit SUZUKI mySPIN).</li>
+      <li><b>Ducati</b>: Multistrada&nbsp;V4 (6,5"-TFT, Ducati Connect).</li>
+      <li><b>Kawasaki</b>: Ninja&nbsp;H2&nbsp;SX / SE (6,5"-TFT, RIDEOLOGY).</li>
+    </ul>
+    <p>Das 800×480-Display empfängt das Bild über das eigene WLAN des Motorrads, während <span class="nw">4G/5G</span> weiter die Karte liefert. Dieser Modus ist in der Testphase: Wenn etwas nicht klappt, sende einen Fehlerbericht, damit wir es beheben.</p>
+  </section>
+
+  <section class="box" id="de-3">
+    <h2>3. Bluetooth koppeln (einmal)</h2>
+    <ul class="dots">
+      <li>Zuerst die Hersteller-App schließen: Einstellungen › Apps › <b>Beenden erzwingen</b> für SUZUKI mySPIN, Ducati Connect oder Kawasaki RIDEOLOGY.</li>
+      <li><b>Suzuki</b>: OK halten für Main Menu › Bluetooth Connection › Smartphone, dann <b><span class="nw">SUZUKI_MYSPIN…</span></b> unter Einstellungen › Bluetooth des Handys koppeln.</li>
+      <li><b>Ducati</b>: den Bluetooth-Punkt am Display öffnen und <b>DUCATI…</b> koppeln.</li>
+      <li><b>Kawasaki</b>: die Handy-Verbindung am Display öffnen und <b><span class="nw">Kawasaki001…</span></b> koppeln.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="de-4">
+    <h2>4. Bei jeder Fahrt verbinden</h2>
+    <ol class="steps">
+      <li>Zündung an und auf dem NConnect-Startbildschirm <b>Mit Motorrad verbinden</b> tippen.</li>
+      <li>Den Projektions- / mySPIN-Punkt am Display öffnen.</li>
+      <li>Fragt das Handy nach dem Display-WLAN (kein Internet): <b>Verbinden / Beibehalten</b> wählen. <span class="nw">4G/5G</span> läuft weiter.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/sz_de_card.webp" width="600" height="473" alt="Suzuki-Verbindungskarte auf dem NConnect-Startbildschirm" loading="lazy"><figcaption>Die Suzuki-Verbindungskarte auf dem Startbildschirm.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/sz_de_guide.webp" width="600" height="1518" alt="mySPIN-Verbindungsanleitung in NConnect" loading="lazy"><figcaption>Die mySPIN-Verbindungsanleitung in der App.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="de-5">
+    <h2>5. Tasten am Motorrad</h2>
+    <p>Die 4-Wege-, OK- und Back-Tasten an der linken Armatur steuern NConnect: Auf / Ab wechseln den Bildschirm, OK wählt, Back geht zurück. Der Button <b>Bedienung</b> auf der Verbindungskarte zeigt die Tasten deines Motorrads.</p>
+    <figure class="shot"><img src="assets/guides/sz_de_keys.webp" width="600" height="1518" alt="Suzuki-Tastenübersicht in NConnect" loading="lazy"><figcaption>Der Bildschirm Bedienung in der App (Suzuki).</figcaption></figure>
+  </section>
+
+  <section class="box faq" id="de-6">
+    <h2>6. Fehlerbehebung</h2>
+    <ol class="steps">
+      <li>Für die Hersteller-App <b>Beenden erzwingen</b> (SUZUKI mySPIN, Ducati Connect, RIDEOLOGY).</li>
+      <li>Zündung aus, volle 10 Sekunden warten, wieder an.</li>
+      <li>Kopplung auf Handy und Display löschen und neu koppeln (Abschnitt 3).</li>
+    </ol>
+    <p style="margin-top:12px"><b>Unterlagen des Herstellers:</b> <a href="https://suzuki.pl/pdf/moto/gsxs1000/myspin_instruction.pdf" target="_blank" rel="noopener">SUZUKI-mySPIN-Anleitung (PDF)</a> · <a href="https://www.ducati.com/de/de/app-ducati/ducati-connect-und-mirroring" target="_blank" rel="noopener">Ducati Connect und Mirroring</a> · <a href="https://www.kawasaki.co.uk/en/Motorcycles/Sport_Tourer/ninja_h2_sx_2025.html" target="_blank" rel="noopener">Kawasaki Ninja&nbsp;H2&nbsp;SX</a></p>
+    <p style="margin-top:12px">Kommst du nicht weiter? In NConnect unter Einstellungen › Support › <b>Fehlerbericht senden</b> und den Code in unserem <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> posten.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="ios-install.html">iPhone</a>
+  <a href="bmw.html">BMW</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="nvx-aerox.html">NVX / Aerox</a>
+  <a href="tmax-tracer.html">TMAX / Tracer</a>
+  <a href="zontes.html">Zontes</a>
+  <a href="cfmoto.html">CFMOTO</a>
+  <a href="carbit.html">QJMotor / Benelli / KOVE…</a>
+  <a href="myspin.html">Suzuki / Ducati / Kawasaki</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll(".langs button");
+  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  set(document.documentElement.dataset.lang);
+})();
+</script>
+</body>
+</html>

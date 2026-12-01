@@ -1,0 +1,743 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NConnect · QJMotor, Benelli, Morbidelli, Moto Morini, KOVE, VOGE</title>
+<meta name="description" content="Hướng dẫn chi tiết dùng NConnect trên QJMotor, Benelli, Brixton, Morbidelli, Moto Morini, KOVE, VOGE, WMoto: ghép Bluetooth, quét mã QR đồng hồ, phím, gỡ rối. Detailed guide · Guía detallada.">
+<meta property="og:title" content="NConnect · QJMotor, Benelli, Morbidelli, Moto Morini, KOVE, VOGE">
+<meta property="og:description" content="Hướng dẫn chi tiết dùng NConnect trên QJMotor, Benelli, Brixton, Morbidelli, Moto Morini, KOVE, VOGE, WMoto: ghép Bluetooth, quét mã QR đồng hồ, phím, gỡ rối. Detailed guide · Guía detallada.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}
+.state>div>b:first-child{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="es"] [data-l="es"],html[data-lang="it"] [data-l="it"],html[data-lang="fr"] [data-l="fr"],html[data-lang="de"] [data-l="de"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
+<script>
+(function(){var L=['vi', 'en', 'es', 'it', 'fr', 'de'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="es">ES</button><button data-set="it">IT</button><button data-set="fr">FR</button><button data-set="de">DE</button></div>
+</nav>
+
+<!-- ============================== VI ============================== -->
+<div data-l="vi">
+  <div class="eyebrow">Hướng dẫn · Đồng hồ chiếu <span class="nw">Wi-Fi</span></div>
+  <h1>NConnect trên QJMotor, Benelli, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE…</h1>
+  <p class="lead">Từ cài app tới bản đồ trên đồng hồ: ghép Bluetooth, quét mã QR của đồng hồ, mỗi chuyến đi, phím tay lái và cách xử lý lỗi. Dành cho các xe có màn TFT chiếu điện thoại qua <span class="nw">Wi-Fi</span>: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE và WMoto.</p>
+  <div class="toc"><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Xe được hỗ trợ</a><a href="#vi-3">3. Ghép Bluetooth</a><a href="#vi-4">4. Quét mã QR</a><a href="#vi-5">5. Mỗi chuyến đi</a><a href="#vi-6">6. Phím trên xe</a><a href="#vi-7">7. Cần biết</a><a href="#vi-8">8. Xử lý lỗi</a></div>
+
+  <section class="box" id="vi-1">
+    <h2>1. Cài app</h2>
+    <ol class="steps">
+      <li>Tải APK ở <a href="./?lang=vi">nconnectapp.com</a>. Nếu bị chặn: Play Store › ảnh đại diện › Play Protect › ⚙ › tạm tắt quét ứng dụng (bật lại sau khi cài). Mở tệp và cho phép cài từ nguồn này.</li>
+      <li>Mở NConnect và cho phép: <b>Thiết bị ở gần</b> (Bluetooth, <span class="nw">Wi-Fi</span>), <b>Máy ảnh</b> (quét mã QR), <b>Vị trí "Luôn cho phép"</b>, <b>Thông báo</b>. Tắt tối ưu pin cho NConnect.</li>
+      <li>Chọn xe: hãng › đời xe của bạn. Thẻ kết nối trên Trang chủ sẽ có nút <b>Hướng dẫn kết nối</b> riêng cho hãng đó.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="vi-2">
+    <h2>2. Xe được hỗ trợ</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b>: SRV&nbsp;600&nbsp;V (màn tròn 4"), SRT&nbsp;800X / 700X / 600, SRK 921 RR / 800RR / 450RR / 250RD, ATX 250.</li>
+      <li><b>Benelli</b>: TRK&nbsp;702 / 702X, TRK&nbsp;502 / 502X (màn ngang 5").</li>
+      <li><b>Brixton</b>: Storr&nbsp;500 (màn dọc 7", chia đôi bản đồ và thông số).</li>
+      <li><b>Morbidelli</b>: T352X, T502X (màn dọc 7"), <span class="nw">T1002VX</span> (màn ngang 7").</li>
+      <li><b>Moto&nbsp;Morini</b>: X-Cape&nbsp;650 / 700 / 1200, Seiemmezzo.</li>
+      <li><b>KOVE</b>: 450&nbsp;Rally, 800X, 625X, 350RR. <b>VOGE</b>: DS800X, 800&nbsp;Rally, 900DSX, DS525X.</li>
+      <li><b>WMoto</b>: Gobi 300, Touch 300.</li>
+    </ul>
+    <p>Đồng hồ tự phát <span class="nw">Wi-Fi</span>; điện thoại vào <span class="nw">Wi-Fi</span> đó để chiếu bản đồ, còn <span class="nw">4G/5G</span> vẫn dùng cho bản đồ và tìm đường. Đồng hồ chỉ nhận một điện thoại mỗi lần, nên hãy tắt app chính hãng (Carbit Ride, MotoFun, Ride Mo…) khi dùng NConnect.</p>
+  </section>
+
+  <section class="box" id="vi-3">
+    <h2>3. Ghép Bluetooth với xe (một lần)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: bật Bluetooth, <span class="nw">Wi-Fi</span> và Vị trí; ghép điện thoại với Bluetooth của đồng hồ trong Cài đặt › Bluetooth. Nhờ đó xe tự đánh thức NConnect khi bật khóa.</li>
+      <li><b>Moto&nbsp;Morini X-Cape&nbsp;650 / 700</b>: trên màn TFT bấm SET › Device Connection › Bluetooth để ghép. <b>X-Cape&nbsp;1200</b>: Settings › Device Connection › Bluetooth, chọn <b><span class="nw">X-CAPE-XXXXX</span></b>.</li>
+      <li><b>VOGE</b>: ghép trong Cài đặt › Bluetooth để phím lên / xuống của xe đi qua Bluetooth.</li>
+      <li><b>KOVE 450&nbsp;Rally / 800X, WMoto</b>: chỉ cần bật Bluetooth, app tự tìm và chào đồng hồ, không cần ghép.</li>
+    </ul>
+    <p>Nếu máy có cài app chính hãng (Carbit Ride, Qianjiang Zhixing, Morbidelli Connect, MotoFun, Ride Mo), vào Cài đặt › Ứng dụng › <b>Buộc dừng</b> app đó trước khi nối NConnect.</p>
+  </section>
+
+  <section class="box" id="vi-4">
+    <h2>4. Quét mã QR của đồng hồ (một lần)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli</b>: xe đứng yên, giữ phím <b>ENTER</b> trên cùm trái 3&nbsp;giây (hoặc Menu › Phone Interconnection / Projection) › chọn Android: đồng hồ hiện mã QR.</li>
+      <li><b>Brixton, Morbidelli</b>: mở Navigation Projection / Screen Mirroring trên màn TFT.</li>
+      <li><b>Moto&nbsp;Morini</b>: mở Connectivity / Navigation (MotoFun); X-Cape&nbsp;1200: Settings › Device Connection › Phone / Navigation.</li>
+      <li><b>KOVE, VOGE, WMoto</b>: mở màn kết nối điện thoại trên đồng hồ.</li>
+    </ul>
+    <p>Trong NConnect bấm <b>Hướng dẫn kết nối</b> trên thẻ đầu Trang chủ › <b>Quét mã QR</b> và đưa máy ảnh vào mã. Mã chứa tên và mật khẩu <span class="nw">Wi-Fi</span> của đồng hồ, chỉ lưu trên điện thoại này; bạn chỉ quét một lần.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/qj_vi_card.webp" width="600" height="361" alt="Thẻ kết nối QJMotor trên Trang chủ NConnect" loading="lazy"><figcaption>Thẻ kết nối trên Trang chủ với nút hướng dẫn kết nối.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/qj_vi_guide.webp" width="600" height="1518" alt="Bảng Kết nối QJMotor trong NConnect" loading="lazy"><figcaption>Bảng Kết nối QJMotor: Bluetooth, mã QR, mỗi chuyến đi.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="vi-5">
+    <h2>5. Mỗi chuyến đi</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: chỉ cần bật khóa điện. Bluetooth của xe đánh thức NConnect, app vào <span class="nw">Wi-Fi</span> của đồng hồ và chiếu bản đồ. Tắt khóa 3&nbsp;phút app tự nghỉ.</li>
+      <li><b>Moto&nbsp;Morini, KOVE, VOGE</b>: bật xe, mở màn chiếu trên đồng hồ rồi bấm <b>Kết nối với xe</b>.</li>
+      <li><b>WMoto</b>: bấm Kết nối với xe, app mở điểm phát <span class="nw">Wi-Fi</span> của điện thoại cho đồng hồ vào. Tắt điểm phát bạn tự bật trước đó.</li>
+      <li>Lần đầu Android hỏi vào <span class="nw">Wi-Fi</span> của đồng hồ (báo không có Internet): chọn <b>Kết nối / Luôn giữ</b>.</li>
+    </ul>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/mm_vi_card.webp" width="600" height="361" alt="Thẻ kết nối Moto Morini trên Trang chủ NConnect" loading="lazy"><figcaption>Moto&nbsp;Morini X-Cape: thẻ kết nối trên Trang chủ.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/mm_vi_guide.webp" width="600" height="1518" alt="Bảng Kết nối Moto Morini trong NConnect" loading="lazy"><figcaption>Bảng Kết nối Moto&nbsp;Morini.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="vi-6">
+    <h2>6. Phím trên xe</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b> (đời gửi phím qua Bluetooth): bấm ENTER một lần để qua màn sau, bấm nhanh hai lần là OK / mở menu.</li>
+      <li><b>KOVE</b>: Trái / Phải đổi màn, bấm giữa để chọn. Lần đầu, nếu 10&nbsp;giây chưa lên hình: giữ nút LÊN trên tay lái.</li>
+      <li><b>WMoto</b>: HOME về bản đồ, BACK lùi một bước, MENU / SELECT để chọn.</li>
+      <li>Xe chưa gửi phím về app (Benelli, Moto&nbsp;Morini, Morbidelli <span class="nw">T1002VX</span>, một số đời QJMotor): NConnect tự bật <b>phím ảo</b> trên màn hình và nhận remote Bluetooth gắn tay lái (loại điều khiển nhạc).</li>
+    </ul>
+    <p>Nút <b>Thao tác</b> trên thẻ kết nối luôn hiện đúng phím của xe bạn chọn.</p>
+    <figure class="shot"><img src="assets/guides/qj_vi_keys.webp" width="600" height="1418" alt="Bảng phím QJMotor trong NConnect" loading="lazy"><figcaption>Bảng Thao tác trong app (QJMotor).</figcaption></figure>
+  </section>
+
+  <section class="box" id="vi-7">
+    <h2>7. Cần biết</h2>
+    <ul class="dots">
+      <li>Màn tròn (QJMotor SRV&nbsp;600&nbsp;V) và màn dọc (Morbidelli T352X / T502X, Brixton Storr&nbsp;500, KOVE 800X) có bố cục riêng, tự chọn theo xe.</li>
+      <li>Trên iPhone: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini và WMoto. KOVE và VOGE hiện chỉ có trên Android.</li>
+      <li>Morbidelli <span class="nw">T1002VX</span>: chỉ bản có mục mã QR chiếu bản đồ trên đồng hồ mới kết nối được.</li>
+      <li>KOVE 450&nbsp;Rally / 800X báo chưa kích hoạt: nối app chính hãng một lần để kích hoạt đồng hồ, rồi dùng NConnect.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="vi-8">
+    <h2>8. Xử lý lỗi</h2>
+    <details><summary>Đồng hồ không có mục chiếu / không hiện mã QR</summary>
+      <p>Hỏi đại lý xem đời xe của bạn có chiếu điện thoại không và phần mềm đồng hồ đã cập nhật chưa.</p></details>
+    <details><summary>Bấm Kết nối với xe mà không lên bản đồ</summary>
+      <p>Kiểm tra màn chiếu đang mở trên đồng hồ và app chính hãng đã Buộc dừng. Tắt khóa điện, chờ đủ 10&nbsp;giây rồi bật lại. Nếu mật khẩu <span class="nw">Wi-Fi</span> của đồng hồ đã đổi (sau cập nhật hoặc reset), quét lại mã QR (mục 4).</p></details>
+    <details><summary>Xe không tự kết nối khi bật khóa</summary>
+      <p>Điện thoại phải được ghép Bluetooth với xe (mục 3) và cấp quyền Thiết bị ở gần. Tắt tối ưu pin cho NConnect.</p></details>
+    <details><summary>Phím tay lái không điều khiển NConnect</summary>
+      <p>Mở nút Thao tác trên thẻ kết nối để xem xe bạn dùng phím nào. Xe không gửi phím thì dùng phím ảo hoặc remote Bluetooth.</p></details>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b> rồi gửi mã báo cáo vào <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> của nhóm.</p>
+  </section>
+
+</div>
+<!-- ============================== EN ============================== -->
+<div data-l="en">
+  <div class="eyebrow">Guide · <span class="nw">Wi-Fi</span> projection dashes</div>
+  <h1>NConnect on QJMotor, Benelli, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE…</h1>
+  <p class="lead">From installing the app to the map on the dash: Bluetooth pairing, scanning the dash QR code, every ride, handlebar keys and troubleshooting. For bikes whose TFT projects a phone over <span class="nw">Wi-Fi</span>: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE and WMoto.</p>
+  <div class="toc"><a href="#en-1">1. Install</a><a href="#en-2">2. Supported bikes</a><a href="#en-3">3. Bluetooth pairing</a><a href="#en-4">4. Scan the QR</a><a href="#en-5">5. Every ride</a><a href="#en-6">6. Bike keys</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
+
+  <section class="box" id="en-1">
+    <h2>1. Install the app</h2>
+    <ol class="steps">
+      <li>Download the APK from <a href="./?lang=en">nconnectapp.com</a>. If it is blocked: Play Store › your picture › Play Protect › ⚙ › pause app scanning for a moment (turn it back on afterwards). Open the file and allow installing from this source.</li>
+      <li>Open NConnect and allow: <b>Nearby devices</b> (Bluetooth, <span class="nw">Wi-Fi</span>), <b>Camera</b> (QR scan), <b>Location "Allow all the time"</b>, <b>Notifications</b>. Turn off battery optimisation for NConnect.</li>
+      <li>Choose your bike: brand › model. The connection card on Home then shows a <b>connection guide</b> button for that brand.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="en-2">
+    <h2>2. Supported bikes</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b>: SRV&nbsp;600&nbsp;V (4" round dash), SRT&nbsp;800X / 700X / 600, SRK 921 RR / 800RR / 450RR / 250RD, ATX 250.</li>
+      <li><b>Benelli</b>: TRK&nbsp;702 / 702X, TRK&nbsp;502 / 502X (5" landscape).</li>
+      <li><b>Brixton</b>: Storr&nbsp;500 (7" portrait, split map and gauges).</li>
+      <li><b>Morbidelli</b>: T352X, T502X (7" portrait), <span class="nw">T1002VX</span> (7" landscape).</li>
+      <li><b>Moto&nbsp;Morini</b>: X-Cape&nbsp;650 / 700 / 1200, Seiemmezzo.</li>
+      <li><b>KOVE</b>: 450&nbsp;Rally, 800X, 625X, 350RR. <b>VOGE</b>: DS800X, 800&nbsp;Rally, 900DSX, DS525X.</li>
+      <li><b>WMoto</b>: Gobi 300, Touch 300.</li>
+    </ul>
+    <p>The dash makes its own <span class="nw">Wi-Fi</span>; the phone joins it to project the map while <span class="nw">4G/5G</span> keeps serving the map and routing. The dash takes one phone at a time, so close the maker's app (Carbit Ride, MotoFun, Ride Mo…) while using NConnect.</p>
+  </section>
+
+  <section class="box" id="en-3">
+    <h2>3. Pair Bluetooth with the bike (once)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: turn on Bluetooth, <span class="nw">Wi-Fi</span> and Location; pair the phone with the dash in Settings › Bluetooth. The bike then wakes NConnect when you switch on.</li>
+      <li><b>Moto&nbsp;Morini X-Cape&nbsp;650 / 700</b>: on the TFT press SET › Device Connection › Bluetooth to pair. <b>X-Cape&nbsp;1200</b>: Settings › Device Connection › Bluetooth, choose <b><span class="nw">X-CAPE-XXXXX</span></b>.</li>
+      <li><b>VOGE</b>: pair in Settings › Bluetooth so the bike's up / down keys reach the phone.</li>
+      <li><b>KOVE 450&nbsp;Rally / 800X, WMoto</b>: just turn Bluetooth on; the app finds and greets the dash, no pairing needed.</li>
+    </ul>
+    <p>If the maker's app is installed (Carbit Ride, Qianjiang Zhixing, Morbidelli Connect, MotoFun, Ride Mo), go to Settings › Apps and <b>Force stop</b> it before connecting NConnect.</p>
+  </section>
+
+  <section class="box" id="en-4">
+    <h2>4. Scan the QR code on the dash (once)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli</b>: with the bike stopped, hold <b>ENTER</b> on the left switch for 3&nbsp;seconds (or Menu › Phone Interconnection / Projection) › choose Android: the dash shows a QR code.</li>
+      <li><b>Brixton, Morbidelli</b>: open Navigation Projection / Screen Mirroring on the TFT.</li>
+      <li><b>Moto&nbsp;Morini</b>: open Connectivity / Navigation (MotoFun); X-Cape&nbsp;1200: Settings › Device Connection › Phone / Navigation.</li>
+      <li><b>KOVE, VOGE, WMoto</b>: open the phone connection screen on the dash.</li>
+    </ul>
+    <p>In NConnect tap the <b>connection guide</b> on the top card on Home › <b>Scan QR code</b> and point the camera at it. The code holds the dash's <span class="nw">Wi-Fi</span> name and password, kept only on this phone. You scan it once.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/qj_en_card.webp" width="600" height="361" alt="QJMotor connection card on the NConnect home screen" loading="lazy"><figcaption>The connection card on Home with the connection guide button.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/qj_en_guide.webp" width="600" height="1518" alt="Connect QJMotor sheet in NConnect" loading="lazy"><figcaption>The Connect QJMotor sheet: Bluetooth, QR code, every ride.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="en-5">
+    <h2>5. Every ride</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: just switch on. The bike's Bluetooth wakes NConnect, which joins the dash's <span class="nw">Wi-Fi</span> and projects the map. 3&nbsp;minutes after you switch off, the app rests.</li>
+      <li><b>Moto&nbsp;Morini, KOVE, VOGE</b>: switch on, open projection on the dash and tap <b>Connect to bike</b>.</li>
+      <li><b>WMoto</b>: tap Connect to bike; the app opens the phone's hotspot for the dash. Turn off any hotspot you started yourself first.</li>
+      <li>The first time Android asks to join the dash's <span class="nw">Wi-Fi</span> (it says no Internet): choose <b>Connect / Keep</b>.</li>
+    </ul>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/mm_en_card.webp" width="600" height="361" alt="Moto Morini connection card on the NConnect home screen" loading="lazy"><figcaption>Moto&nbsp;Morini X-Cape: the connection card on Home.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/mm_en_guide.webp" width="600" height="1518" alt="Connect Moto Morini sheet in NConnect" loading="lazy"><figcaption>The Connect Moto&nbsp;Morini sheet.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="en-6">
+    <h2>6. Bike keys</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b> (models that send keys over Bluetooth): press ENTER once for the next screen, double-press for OK / menu.</li>
+      <li><b>KOVE</b>: Left / Right change screen, centre press selects. The first time, if no picture after 10&nbsp;seconds: hold UP on the handlebar.</li>
+      <li><b>WMoto</b>: HOME back to the map, BACK one step back, MENU / SELECT to choose.</li>
+      <li>Bikes that do not send keys to the app (Benelli, Moto&nbsp;Morini, Morbidelli <span class="nw">T1002VX</span>, some QJMotor models): NConnect turns on <b>on-screen keys</b> and accepts a handlebar Bluetooth remote (music-control type).</li>
+    </ul>
+    <p>The <b>Controls</b> button on the connection card always shows the keys of the bike you chose.</p>
+    <figure class="shot"><img src="assets/guides/qj_en_keys.webp" width="600" height="1410" alt="QJMotor keys sheet in NConnect" loading="lazy"><figcaption>The Controls sheet in the app (QJMotor).</figcaption></figure>
+  </section>
+
+  <section class="box" id="en-7">
+    <h2>7. Good to know</h2>
+    <ul class="dots">
+      <li>The round dash (QJMotor SRV&nbsp;600&nbsp;V) and portrait screens (Morbidelli T352X / T502X, Brixton Storr&nbsp;500, KOVE 800X) have their own layouts, picked from your bike.</li>
+      <li>On iPhone: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini and WMoto. KOVE and VOGE are Android only for now.</li>
+      <li>Morbidelli <span class="nw">T1002VX</span>: only versions with a map projection QR code on the dash can connect.</li>
+      <li>KOVE 450&nbsp;Rally / 800X says not activated: connect the maker's app once to activate the dash, then use NConnect.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="en-8">
+    <h2>8. Troubleshooting</h2>
+    <details><summary>No projection item on the dash / no QR code</summary>
+      <p>Ask your dealer whether your model supports phone projection and whether the dash software is up to date.</p></details>
+    <details><summary>Connect to bike shows no map</summary>
+      <p>Check projection is open on the dash and the maker's app is Force stopped. Switch off, wait a full 10&nbsp;seconds and switch on again. If the dash's <span class="nw">Wi-Fi</span> password changed (after an update or reset), scan the QR again (section 4).</p></details>
+    <details><summary>The bike does not connect by itself when switched on</summary>
+      <p>The phone must be paired with the bike over Bluetooth (section 3) with Nearby devices allowed. Turn off battery optimisation for NConnect.</p></details>
+    <details><summary>The handlebar keys do not drive NConnect</summary>
+      <p>Open Controls on the connection card to see which keys your bike uses. If the bike sends no keys, use the on-screen keys or a Bluetooth remote.</p></details>
+    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== ES ============================== -->
+<div data-l="es">
+  <div class="eyebrow">Guía · Tableros con proyección <span class="nw">Wi-Fi</span></div>
+  <h1>NConnect en QJMotor, Benelli, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE…</h1>
+  <p class="lead">De instalar la app al mapa en el tablero: emparejar Bluetooth, escanear el código QR del tablero, cada viaje, teclas del manillar y solución de problemas. Para motos cuya pantalla TFT proyecta el móvil por <span class="nw">Wi-Fi</span>: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE y WMoto.</p>
+  <div class="toc"><a href="#es-1">1. Instalar</a><a href="#es-2">2. Motos compatibles</a><a href="#es-3">3. Bluetooth</a><a href="#es-4">4. Escanear el QR</a><a href="#es-5">5. Cada viaje</a><a href="#es-6">6. Teclas</a><a href="#es-7">7. Conviene saber</a><a href="#es-8">8. Problemas</a></div>
+
+  <section class="box" id="es-1">
+    <h2>1. Instalar la app</h2>
+    <ol class="steps">
+      <li>Descarga el APK en <a href="./?lang=es">nconnectapp.com</a>. Si se bloquea: Play Store › tu foto › Play Protect › ⚙ › pausa el análisis de apps un momento (vuelve a activarlo después). Abre el archivo y permite instalar desde esta fuente.</li>
+      <li>Abre NConnect y permite: <b>Dispositivos cercanos</b> (Bluetooth, <span class="nw">Wi-Fi</span>), <b>Cámara</b> (escanear QR), <b>Ubicación "Permitir siempre"</b>, <b>Notificaciones</b>. Desactiva la optimización de batería para NConnect.</li>
+      <li>Elige tu moto: marca › modelo. La tarjeta de conexión en Inicio mostrará un botón de <b>guía de conexión</b> para esa marca.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="es-2">
+    <h2>2. Motos compatibles</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b>: SRV&nbsp;600&nbsp;V (tablero redondo de 4"), SRT&nbsp;800X / 700X / 600, SRK 921 RR / 800RR / 450RR / 250RD, ATX 250.</li>
+      <li><b>Benelli</b>: TRK&nbsp;702 / 702X, TRK&nbsp;502 / 502X (5" horizontal).</li>
+      <li><b>Brixton</b>: Storr&nbsp;500 (7" vertical, mapa y datos divididos).</li>
+      <li><b>Morbidelli</b>: T352X, T502X (7" vertical), <span class="nw">T1002VX</span> (7" horizontal).</li>
+      <li><b>Moto&nbsp;Morini</b>: X-Cape&nbsp;650 / 700 / 1200, Seiemmezzo.</li>
+      <li><b>KOVE</b>: 450&nbsp;Rally, 800X, 625X, 350RR. <b>VOGE</b>: DS800X, 800&nbsp;Rally, 900DSX, DS525X.</li>
+      <li><b>WMoto</b>: Gobi 300, Touch 300.</li>
+    </ul>
+    <p>El tablero crea su propio <span class="nw">Wi-Fi</span>; el móvil se une para proyectar el mapa mientras el <span class="nw">4G/5G</span> sigue sirviendo el mapa y las rutas. El tablero acepta un solo móvil a la vez: cierra la app del fabricante (Carbit Ride, MotoFun, Ride Mo…) al usar NConnect.</p>
+  </section>
+
+  <section class="box" id="es-3">
+    <h2>3. Emparejar Bluetooth con la moto (una vez)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: activa Bluetooth, <span class="nw">Wi-Fi</span> y Ubicación; empareja el móvil con el tablero en Ajustes › Bluetooth. Así la moto despierta NConnect al dar el contacto.</li>
+      <li><b>Moto&nbsp;Morini X-Cape&nbsp;650 / 700</b>: en la TFT pulsa SET › Device Connection › Bluetooth para emparejar. <b>X-Cape&nbsp;1200</b>: Settings › Device Connection › Bluetooth, elige <b><span class="nw">X-CAPE-XXXXX</span></b>.</li>
+      <li><b>VOGE</b>: empareja en Ajustes › Bluetooth para que las teclas arriba / abajo lleguen al móvil.</li>
+      <li><b>KOVE 450&nbsp;Rally / 800X, WMoto</b>: basta con activar Bluetooth; la app encuentra el tablero, sin emparejar.</li>
+    </ul>
+    <p>Si tienes instalada la app del fabricante (Carbit Ride, Qianjiang Zhixing, Morbidelli Connect, MotoFun, Ride Mo), ve a Ajustes › Aplicaciones y pulsa <b>Forzar detención</b> antes de conectar NConnect.</p>
+  </section>
+
+  <section class="box" id="es-4">
+    <h2>4. Escanear el código QR del tablero (una vez)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli</b>: con la moto parada, mantén <b>ENTER</b> en la piña izquierda 3&nbsp;segundos (o Menu › Phone Interconnection / Projection) › elige Android: el tablero muestra un código QR.</li>
+      <li><b>Brixton, Morbidelli</b>: abre Navigation Projection / Screen Mirroring en la TFT.</li>
+      <li><b>Moto&nbsp;Morini</b>: abre Connectivity / Navigation (MotoFun); X-Cape&nbsp;1200: Settings › Device Connection › Phone / Navigation.</li>
+      <li><b>KOVE, VOGE, WMoto</b>: abre la pantalla de conexión del teléfono en el tablero.</li>
+    </ul>
+    <p>En NConnect toca la <b>guía de conexión</b> en la tarjeta superior de Inicio › <b>Escanear código QR</b> y apunta la cámara. El código guarda el nombre y la contraseña del <span class="nw">Wi-Fi</span> del tablero, solo en este móvil. Se escanea una vez.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/qj_es_card.webp" width="600" height="361" alt="Tarjeta de conexión QJMotor en el inicio de NConnect" loading="lazy"><figcaption>La tarjeta de conexión en Inicio con el botón de guía.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/qj_es_guide.webp" width="600" height="1518" alt="Hoja Conectar QJMotor en NConnect" loading="lazy"><figcaption>La hoja Conectar QJMotor: Bluetooth, código QR, cada viaje.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="es-5">
+    <h2>5. Cada viaje</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: basta con dar el contacto. El Bluetooth de la moto despierta NConnect, que entra en el <span class="nw">Wi-Fi</span> del tablero y proyecta el mapa. 3&nbsp;minutos después de apagar, la app descansa.</li>
+      <li><b>Moto&nbsp;Morini, KOVE, VOGE</b>: enciende, abre la proyección en el tablero y toca <b>Conectar a la moto</b>.</li>
+      <li><b>WMoto</b>: toca Conectar a la moto; la app abre el punto de acceso del móvil para el tablero. Apaga antes cualquier punto de acceso que hayas activado tú.</li>
+      <li>La primera vez Android pide unirse al <span class="nw">Wi-Fi</span> del tablero (dice sin Internet): elige <b>Conectar / Mantener</b>.</li>
+    </ul>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/mm_es_card.webp" width="600" height="361" alt="Tarjeta de conexión Moto Morini en el inicio de NConnect" loading="lazy"><figcaption>Moto&nbsp;Morini X-Cape: la tarjeta de conexión en Inicio.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/mm_es_guide.webp" width="600" height="1518" alt="Hoja Conectar Moto Morini en NConnect" loading="lazy"><figcaption>La hoja Conectar Moto&nbsp;Morini.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="es-6">
+    <h2>6. Teclas de la moto</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b> (modelos que envían teclas por Bluetooth): ENTER una vez para la pantalla siguiente, dos veces rápido para OK / menú.</li>
+      <li><b>KOVE</b>: Izquierda / Derecha cambian de pantalla, el centro selecciona. La primera vez, si no hay imagen a los 10&nbsp;segundos: mantén ARRIBA en el manillar.</li>
+      <li><b>WMoto</b>: HOME vuelve al mapa, BACK un paso atrás, MENU / SELECT para elegir.</li>
+      <li>Motos que no envían teclas a la app (Benelli, Moto&nbsp;Morini, Morbidelli <span class="nw">T1002VX</span>, algunos QJMotor): NConnect activa las <b>teclas en pantalla</b> y acepta un mando Bluetooth de manillar (tipo control de música).</li>
+    </ul>
+    <p>El botón <b>Controles</b> de la tarjeta de conexión muestra siempre las teclas de la moto elegida.</p>
+    <figure class="shot"><img src="assets/guides/qj_es_keys.webp" width="600" height="1518" alt="Hoja de teclas QJMotor en NConnect" loading="lazy"><figcaption>La hoja Controles en la app (QJMotor).</figcaption></figure>
+  </section>
+
+  <section class="box" id="es-7">
+    <h2>7. Conviene saber</h2>
+    <ul class="dots">
+      <li>El tablero redondo (QJMotor SRV&nbsp;600&nbsp;V) y las pantallas verticales (Morbidelli T352X / T502X, Brixton Storr&nbsp;500, KOVE 800X) tienen su propio diseño, según tu moto.</li>
+      <li>En iPhone: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini y WMoto. KOVE y VOGE, de momento solo en Android.</li>
+      <li>Morbidelli <span class="nw">T1002VX</span>: solo se conectan las versiones con código QR de proyección del mapa en el tablero.</li>
+      <li>KOVE 450&nbsp;Rally / 800X dice no activado: conecta una vez la app del fabricante para activar el tablero y luego usa NConnect.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="es-8">
+    <h2>8. Solución de problemas</h2>
+    <details><summary>El tablero no tiene proyección / no muestra QR</summary>
+      <p>Pregunta a tu concesionario si tu modelo admite proyección del móvil y si el software del tablero está actualizado.</p></details>
+    <details><summary>Conectar a la moto no muestra el mapa</summary>
+      <p>Comprueba que la proyección está abierta en el tablero y que la app del fabricante está detenida. Quita el contacto, espera 10&nbsp;segundos completos y vuelve a darlo. Si la contraseña <span class="nw">Wi-Fi</span> del tablero cambió (tras una actualización o reinicio), escanea el QR de nuevo (sección 4).</p></details>
+    <details><summary>La moto no se conecta sola al dar el contacto</summary>
+      <p>El móvil debe estar emparejado con la moto por Bluetooth (sección 3) con Dispositivos cercanos permitido. Desactiva la optimización de batería para NConnect.</p></details>
+    <details><summary>Las teclas del manillar no controlan NConnect</summary>
+      <p>Abre Controles en la tarjeta de conexión para ver qué teclas usa tu moto. Si la moto no envía teclas, usa las teclas en pantalla o un mando Bluetooth.</p></details>
+    <p style="margin-top:12px">¿Sigues atascado? En NConnect ve a Ajustes › Soporte › <b>Enviar informe de errores</b> y publica el código en nuestro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== IT ============================== -->
+<div data-l="it">
+  <div class="eyebrow">Guida · Cruscotti con proiezione <span class="nw">Wi-Fi</span></div>
+  <h1>NConnect su QJMotor, Benelli, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE…</h1>
+  <p class="lead">Dall'installazione dell'app alla mappa sul cruscotto: abbinamento Bluetooth, scansione del QR code del cruscotto, ogni viaggio, tasti al manubrio e risoluzione dei problemi. Per le moto il cui TFT proietta il telefono via <span class="nw">Wi-Fi</span>: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE e WMoto.</p>
+  <div class="toc"><a href="#it-1">1. Installa</a><a href="#it-2">2. Moto supportate</a><a href="#it-3">3. Bluetooth</a><a href="#it-4">4. Scansiona il QR</a><a href="#it-5">5. Ogni viaggio</a><a href="#it-6">6. Tasti</a><a href="#it-7">7. Da sapere</a><a href="#it-8">8. Problemi</a></div>
+
+  <section class="box" id="it-1">
+    <h2>1. Installa l'app</h2>
+    <ol class="steps">
+      <li>Scarica l'APK da <a href="./?lang=it">nconnectapp.com</a>. Se viene bloccato: Play Store › la tua foto › Play Protect › ⚙ › sospendi per un attimo la scansione delle app (riattivala dopo). Apri il file e consenti l'installazione da questa fonte.</li>
+      <li>Apri NConnect e consenti: <b>Dispositivi nelle vicinanze</b> (Bluetooth, <span class="nw">Wi-Fi</span>), <b>Fotocamera</b> (scansione QR), <b>Posizione "Consenti sempre"</b>, <b>Notifiche</b>. Disattiva l'ottimizzazione batteria per NConnect.</li>
+      <li>Scegli la moto: marca › modello. La scheda di collegamento nella Home mostrerà il pulsante <b>guida al collegamento</b> per quella marca.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="it-2">
+    <h2>2. Moto supportate</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b>: SRV&nbsp;600&nbsp;V (cruscotto rotondo 4"), SRT&nbsp;800X / 700X / 600, SRK 921 RR / 800RR / 450RR / 250RD, ATX 250.</li>
+      <li><b>Benelli</b>: TRK&nbsp;702 / 702X, TRK&nbsp;502 / 502X (5" orizzontale).</li>
+      <li><b>Brixton</b>: Storr&nbsp;500 (7" verticale, mappa e strumenti divisi).</li>
+      <li><b>Morbidelli</b>: T352X, T502X (7" verticale), <span class="nw">T1002VX</span> (7" orizzontale).</li>
+      <li><b>Moto&nbsp;Morini</b>: X-Cape&nbsp;650 / 700 / 1200, Seiemmezzo.</li>
+      <li><b>KOVE</b>: 450&nbsp;Rally, 800X, 625X, 350RR. <b>VOGE</b>: DS800X, 800&nbsp;Rally, 900DSX, DS525X.</li>
+      <li><b>WMoto</b>: Gobi 300, Touch 300.</li>
+    </ul>
+    <p>Il cruscotto crea il proprio <span class="nw">Wi-Fi</span>; il telefono vi entra per proiettare la mappa mentre il <span class="nw">4G/5G</span> continua a servire mappa e percorsi. Il cruscotto accetta un telefono alla volta: chiudi l'app del costruttore (Carbit Ride, MotoFun, Ride Mo…) quando usi NConnect.</p>
+  </section>
+
+  <section class="box" id="it-3">
+    <h2>3. Abbina il Bluetooth alla moto (una volta)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: attiva Bluetooth, <span class="nw">Wi-Fi</span> e Posizione; abbina il telefono al cruscotto in Impostazioni › Bluetooth. Così la moto sveglia NConnect all'accensione.</li>
+      <li><b>Moto&nbsp;Morini X-Cape&nbsp;650 / 700</b>: sul TFT premi SET › Device Connection › Bluetooth per abbinare. <b>X-Cape&nbsp;1200</b>: Settings › Device Connection › Bluetooth, scegli <b><span class="nw">X-CAPE-XXXXX</span></b>.</li>
+      <li><b>VOGE</b>: abbina in Impostazioni › Bluetooth perché i tasti su / giù arrivino al telefono.</li>
+      <li><b>KOVE 450&nbsp;Rally / 800X, WMoto</b>: basta attivare il Bluetooth; l'app trova il cruscotto, senza abbinamento.</li>
+    </ul>
+    <p>Se hai installato l'app del costruttore (Carbit Ride, Qianjiang Zhixing, Morbidelli Connect, MotoFun, Ride Mo), vai in Impostazioni › App e fai <b>Forza interruzione</b> prima di collegare NConnect.</p>
+  </section>
+
+  <section class="box" id="it-4">
+    <h2>4. Scansiona il QR code del cruscotto (una volta)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli</b>: a moto ferma, tieni premuto <b>ENTER</b> sul blocchetto sinistro per 3&nbsp;secondi (o Menu › Phone Interconnection / Projection) › scegli Android: il cruscotto mostra un QR code.</li>
+      <li><b>Brixton, Morbidelli</b>: apri Navigation Projection / Screen Mirroring sul TFT.</li>
+      <li><b>Moto&nbsp;Morini</b>: apri Connectivity / Navigation (MotoFun); X-Cape&nbsp;1200: Settings › Device Connection › Phone / Navigation.</li>
+      <li><b>KOVE, VOGE, WMoto</b>: apri la schermata di collegamento del telefono sul cruscotto.</li>
+    </ul>
+    <p>In NConnect tocca la <b>guida al collegamento</b> nella scheda in alto nella Home › <b>Scansiona codice QR</b> e inquadra il codice. Contiene nome e password del <span class="nw">Wi-Fi</span> del cruscotto, salvati solo su questo telefono. Si scansiona una volta.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/qj_it_card.webp" width="600" height="361" alt="Scheda di collegamento QJMotor nella Home di NConnect" loading="lazy"><figcaption>La scheda di collegamento nella Home con il pulsante della guida.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/qj_it_guide.webp" width="600" height="1518" alt="Schermata Collegare QJMotor in NConnect" loading="lazy"><figcaption>La schermata Collegare QJMotor: Bluetooth, QR code, ogni viaggio.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="it-5">
+    <h2>5. Ogni viaggio</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: basta accendere il quadro. Il Bluetooth della moto sveglia NConnect, che entra nel <span class="nw">Wi-Fi</span> del cruscotto e proietta la mappa. 3&nbsp;minuti dopo lo spegnimento l'app si riposa.</li>
+      <li><b>Moto&nbsp;Morini, KOVE, VOGE</b>: accendi, apri la proiezione sul cruscotto e tocca <b>Connetti alla moto</b>.</li>
+      <li><b>WMoto</b>: tocca Connetti alla moto; l'app apre l'hotspot del telefono per il cruscotto. Spegni prima eventuali hotspot attivati da te.</li>
+      <li>La prima volta Android chiede di entrare nel <span class="nw">Wi-Fi</span> del cruscotto (segnala assenza di Internet): scegli <b>Connetti / Mantieni</b>.</li>
+    </ul>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/mm_it_card.webp" width="600" height="361" alt="Scheda di collegamento Moto Morini nella Home di NConnect" loading="lazy"><figcaption>Moto&nbsp;Morini X-Cape: la scheda di collegamento nella Home.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/mm_it_guide.webp" width="600" height="1518" alt="Schermata Collegare Moto Morini in NConnect" loading="lazy"><figcaption>La schermata Collegare Moto&nbsp;Morini.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="it-6">
+    <h2>6. Tasti della moto</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b> (modelli che inviano i tasti via Bluetooth): ENTER una volta per la schermata successiva, due volte rapidamente per OK / menu.</li>
+      <li><b>KOVE</b>: Sinistra / Destra cambiano schermata, il centro seleziona. La prima volta, se dopo 10&nbsp;secondi non c'è immagine: tieni premuto SU al manubrio.</li>
+      <li><b>WMoto</b>: HOME torna alla mappa, BACK indietro di un passo, MENU / SELECT per scegliere.</li>
+      <li>Moto che non inviano i tasti all'app (Benelli, Moto&nbsp;Morini, Morbidelli <span class="nw">T1002VX</span>, alcuni QJMotor): NConnect attiva i <b>tasti a schermo</b> e accetta un telecomando Bluetooth da manubrio (tipo controllo musica).</li>
+    </ul>
+    <p>Il pulsante <b>Comandi</b> nella scheda di collegamento mostra sempre i tasti della moto scelta.</p>
+    <figure class="shot"><img src="assets/guides/qj_it_keys.webp" width="600" height="1518" alt="Schermata tasti QJMotor in NConnect" loading="lazy"><figcaption>La schermata Comandi nell'app (QJMotor).</figcaption></figure>
+  </section>
+
+  <section class="box" id="it-7">
+    <h2>7. Da sapere</h2>
+    <ul class="dots">
+      <li>Il cruscotto rotondo (QJMotor SRV&nbsp;600&nbsp;V) e gli schermi verticali (Morbidelli T352X / T502X, Brixton Storr&nbsp;500, KOVE 800X) hanno un layout proprio, scelto in base alla moto.</li>
+      <li>Su iPhone: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini e WMoto. KOVE e VOGE per ora solo su Android.</li>
+      <li>Morbidelli <span class="nw">T1002VX</span>: si collegano solo le versioni con il QR code di proiezione mappa sul cruscotto.</li>
+      <li>KOVE 450&nbsp;Rally / 800X dice non attivato: collega una volta l'app del costruttore per attivare il cruscotto, poi usa NConnect.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="it-8">
+    <h2>8. Risoluzione dei problemi</h2>
+    <details><summary>Nessuna proiezione sul cruscotto / nessun QR code</summary>
+      <p>Chiedi al concessionario se il tuo modello supporta la proiezione del telefono e se il software del cruscotto è aggiornato.</p></details>
+    <details><summary>Connetti alla moto non mostra la mappa</summary>
+      <p>Controlla che la proiezione sia aperta sul cruscotto e che l'app del costruttore sia interrotta. Spegni, aspetta 10&nbsp;secondi e riaccendi. Se la password <span class="nw">Wi-Fi</span> del cruscotto è cambiata (dopo un aggiornamento o reset), scansiona di nuovo il QR (sezione 4).</p></details>
+    <details><summary>La moto non si collega da sola all'accensione</summary>
+      <p>Il telefono deve essere abbinato alla moto via Bluetooth (sezione 3) con Dispositivi nelle vicinanze consentiti. Disattiva l'ottimizzazione batteria per NConnect.</p></details>
+    <details><summary>I tasti al manubrio non comandano NConnect</summary>
+      <p>Apri Comandi nella scheda di collegamento per vedere quali tasti usa la tua moto. Se la moto non invia tasti, usa i tasti a schermo o un telecomando Bluetooth.</p></details>
+    <p style="margin-top:12px">Ancora bloccato? In NConnect vai in Impostazioni › Supporto › <b>Invia segnalazione</b> e pubblica il codice nel nostro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== FR ============================== -->
+<div data-l="fr">
+  <div class="eyebrow">Guide · Compteurs à projection <span class="nw">Wi-Fi</span></div>
+  <h1>NConnect sur QJMotor, Benelli, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE…</h1>
+  <p class="lead">De l'installation de l'app à la carte sur le compteur : appairage Bluetooth, scan du QR code du compteur, chaque trajet, touches au guidon et dépannage. Pour les motos dont l'écran TFT projette le téléphone en <span class="nw">Wi-Fi</span> : QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE et WMoto.</p>
+  <div class="toc"><a href="#fr-1">1. Installer</a><a href="#fr-2">2. Motos compatibles</a><a href="#fr-3">3. Bluetooth</a><a href="#fr-4">4. Scanner le QR</a><a href="#fr-5">5. Chaque trajet</a><a href="#fr-6">6. Touches</a><a href="#fr-7">7. Bon à savoir</a><a href="#fr-8">8. Dépannage</a></div>
+
+  <section class="box" id="fr-1">
+    <h2>1. Installer l'app</h2>
+    <ol class="steps">
+      <li>Téléchargez l'APK sur <a href="./?lang=fr">nconnectapp.com</a>. S'il est bloqué : Play Store › votre photo › Play Protect › ⚙ › suspendez un instant l'analyse des apps (réactivez-la ensuite). Ouvrez le fichier et autorisez l'installation depuis cette source.</li>
+      <li>Ouvrez NConnect et autorisez : <b>Appareils à proximité</b> (Bluetooth, <span class="nw">Wi-Fi</span>), <b>Appareil photo</b> (scan QR), <b>Position « Toujours autoriser »</b>, <b>Notifications</b>. Désactivez l'optimisation de batterie pour NConnect.</li>
+      <li>Choisissez votre moto : marque › modèle. La carte de connexion de l'Accueil affiche alors un bouton <b>guide de connexion</b> pour cette marque.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="fr-2">
+    <h2>2. Motos compatibles</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b> : SRV&nbsp;600&nbsp;V (compteur rond 4"), SRT&nbsp;800X / 700X / 600, SRK 921 RR / 800RR / 450RR / 250RD, ATX 250.</li>
+      <li><b>Benelli</b> : TRK&nbsp;702 / 702X, TRK&nbsp;502 / 502X (5" paysage).</li>
+      <li><b>Brixton</b> : Storr&nbsp;500 (7" portrait, carte et jauges côte à côte).</li>
+      <li><b>Morbidelli</b> : T352X, T502X (7" portrait), <span class="nw">T1002VX</span> (7" paysage).</li>
+      <li><b>Moto&nbsp;Morini</b> : X-Cape&nbsp;650 / 700 / 1200, Seiemmezzo.</li>
+      <li><b>KOVE</b> : 450&nbsp;Rally, 800X, 625X, 350RR. <b>VOGE</b> : DS800X, 800&nbsp;Rally, 900DSX, DS525X.</li>
+      <li><b>WMoto</b> : Gobi 300, Touch 300.</li>
+    </ul>
+    <p>Le compteur crée son propre <span class="nw">Wi-Fi</span> ; le téléphone s'y connecte pour projeter la carte, tandis que la <span class="nw">4G/5G</span> continue de servir la carte et l'itinéraire. Le compteur n'accepte qu'un téléphone à la fois : fermez l'app du constructeur (Carbit Ride, MotoFun, Ride Mo…) quand vous utilisez NConnect.</p>
+  </section>
+
+  <section class="box" id="fr-3">
+    <h2>3. Appairer le Bluetooth avec la moto (une fois)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b> : activez Bluetooth, <span class="nw">Wi-Fi</span> et Position ; appairez le téléphone avec le compteur dans Réglages › Bluetooth. La moto réveille alors NConnect au contact.</li>
+      <li><b>Moto&nbsp;Morini X-Cape&nbsp;650 / 700</b> : sur le TFT, appuyez sur SET › Device Connection › Bluetooth pour appairer. <b>X-Cape&nbsp;1200</b> : Settings › Device Connection › Bluetooth, choisissez <b><span class="nw">X-CAPE-XXXXX</span></b>.</li>
+      <li><b>VOGE</b> : appairez dans Réglages › Bluetooth pour que les touches haut / bas arrivent au téléphone.</li>
+      <li><b>KOVE 450&nbsp;Rally / 800X, WMoto</b> : activez simplement le Bluetooth ; l'app trouve le compteur, sans appairage.</li>
+    </ul>
+    <p>Si l'app du constructeur est installée (Carbit Ride, Qianjiang Zhixing, Morbidelli Connect, MotoFun, Ride Mo), allez dans Réglages › Applications et faites <b>Forcer l'arrêt</b> avant de connecter NConnect.</p>
+  </section>
+
+  <section class="box" id="fr-4">
+    <h2>4. Scanner le QR code du compteur (une fois)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli</b> : moto à l'arrêt, maintenez <b>ENTER</b> sur le commodo gauche 3&nbsp;secondes (ou Menu › Phone Interconnection / Projection) › choisissez Android : le compteur affiche un QR code.</li>
+      <li><b>Brixton, Morbidelli</b> : ouvrez Navigation Projection / Screen Mirroring sur le TFT.</li>
+      <li><b>Moto&nbsp;Morini</b> : ouvrez Connectivity / Navigation (MotoFun) ; X-Cape&nbsp;1200 : Settings › Device Connection › Phone / Navigation.</li>
+      <li><b>KOVE, VOGE, WMoto</b> : ouvrez l'écran de connexion du téléphone sur le compteur.</li>
+    </ul>
+    <p>Dans NConnect, touchez le <b>guide de connexion</b> sur la carte en haut de l'Accueil › <b>Scanner le QR code</b> et visez le code. Il contient le nom et le mot de passe du <span class="nw">Wi-Fi</span> du compteur, gardés uniquement sur ce téléphone. On le scanne une seule fois.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/qj_fr_card.webp" width="600" height="361" alt="Carte de connexion QJMotor sur l'accueil de NConnect" loading="lazy"><figcaption>La carte de connexion de l'Accueil avec le bouton du guide.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/qj_fr_guide.webp" width="600" height="1518" alt="Fiche Connecter QJMotor dans NConnect" loading="lazy"><figcaption>La fiche Connecter QJMotor : Bluetooth, QR code, chaque trajet.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="fr-5">
+    <h2>5. Chaque trajet</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b> : mettez simplement le contact. Le Bluetooth de la moto réveille NConnect, qui rejoint le <span class="nw">Wi-Fi</span> du compteur et projette la carte. 3&nbsp;minutes après la coupure du contact, l'app se met en veille.</li>
+      <li><b>Moto&nbsp;Morini, KOVE, VOGE</b> : mettez le contact, ouvrez la projection sur le compteur et touchez <b>Connecter à la moto</b>.</li>
+      <li><b>WMoto</b> : touchez Connecter à la moto ; l'app ouvre le point d'accès du téléphone pour le compteur. Coupez d'abord tout point d'accès que vous avez lancé vous-même.</li>
+      <li>La première fois, Android demande de rejoindre le <span class="nw">Wi-Fi</span> du compteur (il signale l'absence d'Internet) : choisissez <b>Se connecter / Conserver</b>.</li>
+    </ul>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/mm_fr_card.webp" width="600" height="361" alt="Carte de connexion Moto Morini sur l'accueil de NConnect" loading="lazy"><figcaption>Moto&nbsp;Morini X-Cape : la carte de connexion de l'Accueil.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/mm_fr_guide.webp" width="600" height="1518" alt="Fiche Connecter Moto Morini dans NConnect" loading="lazy"><figcaption>La fiche Connecter Moto&nbsp;Morini.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="fr-6">
+    <h2>6. Touches de la moto</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b> (modèles qui envoient les touches en Bluetooth) : ENTER une fois pour l'écran suivant, deux fois rapidement pour OK / menu.</li>
+      <li><b>KOVE</b> : Gauche / Droite changent d'écran, appui au centre pour choisir. La première fois, sans image après 10&nbsp;secondes : maintenez HAUT au guidon.</li>
+      <li><b>WMoto</b> : HOME revient à la carte, BACK recule d'un pas, MENU / SELECT pour choisir.</li>
+      <li>Motos qui n'envoient pas de touches à l'app (Benelli, Moto&nbsp;Morini, Morbidelli <span class="nw">T1002VX</span>, certaines QJMotor) : NConnect active les <b>touches à l'écran</b> et accepte une télécommande Bluetooth au guidon (type commande musique).</li>
+    </ul>
+    <p>Le bouton <b>Commandes</b> de la carte de connexion affiche toujours les touches de la moto choisie.</p>
+    <figure class="shot"><img src="assets/guides/qj_fr_keys.webp" width="600" height="1518" alt="Fiche des touches QJMotor dans NConnect" loading="lazy"><figcaption>La fiche Commandes dans l'app (QJMotor).</figcaption></figure>
+  </section>
+
+  <section class="box" id="fr-7">
+    <h2>7. Bon à savoir</h2>
+    <ul class="dots">
+      <li>Le compteur rond (QJMotor SRV&nbsp;600&nbsp;V) et les écrans portrait (Morbidelli T352X / T502X, Brixton Storr&nbsp;500, KOVE 800X) ont leur propre mise en page, choisie selon votre moto.</li>
+      <li>Sur iPhone : QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini et WMoto. KOVE et VOGE pour l'instant sur Android seulement.</li>
+      <li>Morbidelli <span class="nw">T1002VX</span> : seules les versions avec le QR code de projection de carte sur le compteur peuvent se connecter.</li>
+      <li>KOVE 450&nbsp;Rally / 800X indique non activé : connectez une fois l'app du constructeur pour activer le compteur, puis utilisez NConnect.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="fr-8">
+    <h2>8. Dépannage</h2>
+    <details><summary>Pas de projection sur le compteur / pas de QR code</summary>
+      <p>Demandez à votre concessionnaire si votre modèle prend en charge la projection du téléphone et si le logiciel du compteur est à jour.</p></details>
+    <details><summary>Connecter à la moto n'affiche pas la carte</summary>
+      <p>Vérifiez que la projection est ouverte sur le compteur et que l'app du constructeur est arrêtée. Coupez le contact, attendez 10&nbsp;secondes et remettez-le. Si le mot de passe <span class="nw">Wi-Fi</span> du compteur a changé (après une mise à jour ou une réinitialisation), scannez à nouveau le QR (section 4).</p></details>
+    <details><summary>La moto ne se connecte pas seule au contact</summary>
+      <p>Le téléphone doit être appairé à la moto en Bluetooth (section 3) avec Appareils à proximité autorisés. Désactivez l'optimisation de batterie pour NConnect.</p></details>
+    <details><summary>Les touches au guidon ne pilotent pas NConnect</summary>
+      <p>Ouvrez Commandes sur la carte de connexion pour voir quelles touches utilise votre moto. Si la moto n'envoie pas de touches, utilisez les touches à l'écran ou une télécommande Bluetooth.</p></details>
+    <p style="margin-top:12px">Toujours bloqué ? Dans NConnect, allez dans Réglages › Assistance › <b>Envoyer un rapport de bug</b> et publiez le code sur notre <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== DE ============================== -->
+<div data-l="de">
+  <div class="eyebrow">Anleitung · Displays mit WLAN-Projektion</div>
+  <h1>NConnect auf QJMotor, Benelli, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE…</h1>
+  <p class="lead">Von der Installation bis zur Karte im Display: Bluetooth-Kopplung, QR-Code des Displays scannen, jede Fahrt, Lenkertasten und Fehlerbehebung. Für Motorräder, deren TFT das Handy per WLAN projiziert: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini, KOVE, VOGE und WMoto.</p>
+  <div class="toc"><a href="#de-1">1. Installieren</a><a href="#de-2">2. Unterstützte Modelle</a><a href="#de-3">3. Bluetooth</a><a href="#de-4">4. QR scannen</a><a href="#de-5">5. Jede Fahrt</a><a href="#de-6">6. Tasten</a><a href="#de-7">7. Gut zu wissen</a><a href="#de-8">8. Probleme</a></div>
+
+  <section class="box" id="de-1">
+    <h2>1. App installieren</h2>
+    <ol class="steps">
+      <li>Lade die APK von <a href="./?lang=de">nconnectapp.com</a>. Wird sie blockiert: Play Store › dein Profilbild › Play Protect › ⚙ › App-Scan kurz pausieren (danach wieder einschalten). Datei öffnen und Installation aus dieser Quelle erlauben.</li>
+      <li>NConnect öffnen und erlauben: <b>Geräte in der Nähe</b> (Bluetooth, WLAN), <b>Kamera</b> (QR-Scan), <b>Standort „Immer zulassen“</b>, <b>Benachrichtigungen</b>. Akku-Optimierung für NConnect ausschalten.</li>
+      <li>Motorrad wählen: Marke › Modell. Die Verbindungskarte auf dem Startbildschirm zeigt dann eine <b>Verbindungsanleitung</b> für diese Marke.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="de-2">
+    <h2>2. Unterstützte Modelle</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b>: SRV&nbsp;600&nbsp;V (rundes 4"-Display), SRT&nbsp;800X / 700X / 600, SRK 921 RR / 800RR / 450RR / 250RD, ATX 250.</li>
+      <li><b>Benelli</b>: TRK&nbsp;702 / 702X, TRK&nbsp;502 / 502X (5" quer).</li>
+      <li><b>Brixton</b>: Storr&nbsp;500 (7" hochkant, Karte und Anzeigen geteilt).</li>
+      <li><b>Morbidelli</b>: T352X, T502X (7" hochkant), <span class="nw">T1002VX</span> (7" quer).</li>
+      <li><b>Moto&nbsp;Morini</b>: X-Cape&nbsp;650 / 700 / 1200, Seiemmezzo.</li>
+      <li><b>KOVE</b>: 450&nbsp;Rally, 800X, 625X, 350RR. <b>VOGE</b>: DS800X, 800&nbsp;Rally, 900DSX, DS525X.</li>
+      <li><b>WMoto</b>: Gobi 300, Touch 300.</li>
+    </ul>
+    <p>Das Display öffnet ein eigenes WLAN; das Handy verbindet sich damit, um die Karte zu projizieren, während <span class="nw">4G/5G</span> weiter Karte und Route liefert. Das Display nimmt immer nur ein Handy an: Schließe die Hersteller-App (Carbit Ride, MotoFun, Ride Mo…), solange du NConnect nutzt.</p>
+  </section>
+
+  <section class="box" id="de-3">
+    <h2>3. Bluetooth mit dem Motorrad koppeln (einmal)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: Bluetooth, WLAN und Standort einschalten; Handy unter Einstellungen › Bluetooth mit dem Display koppeln. Dann weckt das Motorrad NConnect beim Einschalten der Zündung.</li>
+      <li><b>Moto&nbsp;Morini X-Cape&nbsp;650 / 700</b>: am TFT SET › Device Connection › Bluetooth drücken und koppeln. <b>X-Cape&nbsp;1200</b>: Settings › Device Connection › Bluetooth, <b><span class="nw">X-CAPE-XXXXX</span></b> wählen.</li>
+      <li><b>VOGE</b>: unter Einstellungen › Bluetooth koppeln, damit die Tasten Auf / Ab beim Handy ankommen.</li>
+      <li><b>KOVE 450&nbsp;Rally / 800X, WMoto</b>: einfach Bluetooth einschalten; die App findet das Display ohne Kopplung.</li>
+    </ul>
+    <p>Ist die Hersteller-App installiert (Carbit Ride, Qianjiang Zhixing, Morbidelli Connect, MotoFun, Ride Mo), unter Einstellungen › Apps <b>Beenden erzwingen</b>, bevor du NConnect verbindest.</p>
+  </section>
+
+  <section class="box" id="de-4">
+    <h2>4. QR-Code am Display scannen (einmal)</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli</b>: im Stand <b>ENTER</b> an der linken Armatur 3 Sekunden halten (oder Menu › Phone Interconnection / Projection) › Android wählen: Das Display zeigt einen QR-Code.</li>
+      <li><b>Brixton, Morbidelli</b>: Navigation Projection / Screen Mirroring am TFT öffnen.</li>
+      <li><b>Moto&nbsp;Morini</b>: Connectivity / Navigation (MotoFun) öffnen; X-Cape&nbsp;1200: Settings › Device Connection › Phone / Navigation.</li>
+      <li><b>KOVE, VOGE, WMoto</b>: den Handy-Verbindungsbildschirm am Display öffnen.</li>
+    </ul>
+    <p>In NConnect auf der obersten Karte des Startbildschirms die <b>Verbindungsanleitung</b> › <b>QR-Code scannen</b> tippen und die Kamera auf den Code richten. Er enthält Name und Passwort des Display-WLANs, gespeichert nur auf diesem Handy. Du scannst ihn nur einmal.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/qj_de_card.webp" width="600" height="361" alt="QJMotor-Verbindungskarte auf dem NConnect-Startbildschirm" loading="lazy"><figcaption>Die Verbindungskarte auf dem Startbildschirm mit dem Anleitungs-Button.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/qj_de_guide.webp" width="600" height="1518" alt="Bildschirm QJMotor verbinden in NConnect" loading="lazy"><figcaption>Der Bildschirm QJMotor verbinden: Bluetooth, QR-Code, jede Fahrt.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="de-5">
+    <h2>5. Jede Fahrt</h2>
+    <ul class="dots">
+      <li><b>QJMotor, Benelli, Brixton, Morbidelli</b>: einfach Zündung an. Das Bluetooth des Motorrads weckt NConnect, das sich mit dem Display-WLAN verbindet und die Karte projiziert. 3 Minuten nach dem Ausschalten ruht die App.</li>
+      <li><b>Moto&nbsp;Morini, KOVE, VOGE</b>: Zündung an, Projektion am Display öffnen und <b>Mit Motorrad verbinden</b> tippen.</li>
+      <li><b>WMoto</b>: Mit Motorrad verbinden tippen; die App öffnet den Hotspot des Handys für das Display. Einen selbst gestarteten Hotspot vorher ausschalten.</li>
+      <li>Beim ersten Mal fragt Android, ob es dem Display-WLAN beitreten soll (meldet kein Internet): <b>Verbinden / Beibehalten</b> wählen.</li>
+    </ul>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/mm_de_card.webp" width="600" height="361" alt="Moto-Morini-Verbindungskarte auf dem NConnect-Startbildschirm" loading="lazy"><figcaption>Moto&nbsp;Morini X-Cape: die Verbindungskarte auf dem Startbildschirm.</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/mm_de_guide.webp" width="600" height="1518" alt="Bildschirm Moto Morini verbinden in NConnect" loading="lazy"><figcaption>Der Bildschirm Moto&nbsp;Morini verbinden.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="de-6">
+    <h2>6. Tasten am Motorrad</h2>
+    <ul class="dots">
+      <li><b>QJMotor</b> (Modelle, die Tasten per Bluetooth senden): ENTER einmal für den nächsten Bildschirm, zweimal schnell für OK / Menü.</li>
+      <li><b>KOVE</b>: Links / Rechts wechseln den Bildschirm, Mitte wählt aus. Beim ersten Mal, wenn nach 10 Sekunden kein Bild kommt: AUF am Lenker halten.</li>
+      <li><b>WMoto</b>: HOME zurück zur Karte, BACK einen Schritt zurück, MENU / SELECT zum Auswählen.</li>
+      <li>Motorräder, die keine Tasten an die App senden (Benelli, Moto&nbsp;Morini, Morbidelli <span class="nw">T1002VX</span>, manche QJMotor): NConnect schaltet <b>Bildschirmtasten</b> ein und nimmt eine Bluetooth-Lenkerfernbedienung (Musiksteuerungs-Typ) an.</li>
+    </ul>
+    <p>Der Button <b>Bedienung</b> auf der Verbindungskarte zeigt immer die Tasten des gewählten Motorrads.</p>
+    <figure class="shot"><img src="assets/guides/qj_de_keys.webp" width="600" height="1518" alt="QJMotor-Tastenübersicht in NConnect" loading="lazy"><figcaption>Der Bildschirm Bedienung in der App (QJMotor).</figcaption></figure>
+  </section>
+
+  <section class="box" id="de-7">
+    <h2>7. Gut zu wissen</h2>
+    <ul class="dots">
+      <li>Das runde Display (QJMotor SRV&nbsp;600&nbsp;V) und die Hochkant-Displays (Morbidelli T352X / T502X, Brixton Storr&nbsp;500, KOVE 800X) haben ein eigenes Layout, passend zum gewählten Motorrad.</li>
+      <li>Auf dem iPhone: QJMotor, Benelli, Brixton, Morbidelli, Moto&nbsp;Morini und WMoto. KOVE und VOGE vorerst nur auf Android.</li>
+      <li>Morbidelli <span class="nw">T1002VX</span>: Nur Versionen mit QR-Code für die Kartenprojektion am Display können sich verbinden.</li>
+      <li>KOVE 450&nbsp;Rally / 800X meldet nicht aktiviert: Einmal die Hersteller-App verbinden, um das Display zu aktivieren, dann NConnect nutzen.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="de-8">
+    <h2>8. Fehlerbehebung</h2>
+    <details><summary>Keine Projektion am Display / kein QR-Code</summary>
+      <p>Frag deinen Händler, ob dein Modell Handy-Projektion unterstützt und ob die Display-Software aktuell ist.</p></details>
+    <details><summary>Mit Motorrad verbinden zeigt keine Karte</summary>
+      <p>Prüfe, ob die Projektion am Display offen und die Hersteller-App beendet ist. Zündung aus, volle 10 Sekunden warten, wieder an. Hat sich das WLAN-Passwort des Displays geändert (nach Update oder Reset), den QR-Code erneut scannen (Abschnitt 4).</p></details>
+    <details><summary>Das Motorrad verbindet sich beim Einschalten nicht von selbst</summary>
+      <p>Das Handy muss per Bluetooth mit dem Motorrad gekoppelt sein (Abschnitt 3), mit erlaubten Geräten in der Nähe. Akku-Optimierung für NConnect ausschalten.</p></details>
+    <details><summary>Die Lenkertasten steuern NConnect nicht</summary>
+      <p>Öffne Bedienung auf der Verbindungskarte, um zu sehen, welche Tasten dein Motorrad nutzt. Sendet es keine Tasten, nutze die Bildschirmtasten oder eine Bluetooth-Fernbedienung.</p></details>
+    <p style="margin-top:12px">Kommst du nicht weiter? In NConnect unter Einstellungen › Support › <b>Fehlerbericht senden</b> und den Code in unserem <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> posten.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="ios-install.html">iPhone</a>
+  <a href="bmw.html">BMW</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="nvx-aerox.html">NVX / Aerox</a>
+  <a href="tmax-tracer.html">TMAX / Tracer</a>
+  <a href="zontes.html">Zontes</a>
+  <a href="cfmoto.html">CFMOTO</a>
+  <a href="carbit.html">QJMotor / Benelli / KOVE…</a>
+  <a href="myspin.html">Suzuki / Ducati / Kawasaki</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll(".langs button");
+  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  set(document.documentElement.dataset.lang);
+})();
+</script>
+</body>
+</html>

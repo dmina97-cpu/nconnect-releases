@@ -1,0 +1,846 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Auto & Apple CarPlay · NConnect</title>
+<meta name="description" content="How to turn on Android Auto and Apple CarPlay on your motorcycle dash with NConnect: supported bikes, steps, bike keys and troubleshooting.">
+<meta property="og:title" content="Android Auto & Apple CarPlay · NConnect">
+<meta property="og:description" content="How to turn on Android Auto and Apple CarPlay on your motorcycle dash with NConnect: supported bikes, steps, bike keys and troubleshooting.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}
+.state>div>b:first-child{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="es"] [data-l="es"],html[data-lang="it"] [data-l="it"],html[data-lang="pt"] [data-l="pt"],html[data-lang="fr"] [data-l="fr"],html[data-lang="th"] [data-l="th"],html[data-lang="id"] [data-l="id"],html[data-lang="de"] [data-l="de"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}.langs{flex-wrap:wrap;justify-content:flex-end}@media(max-width:560px){table.keys td[data-c]::before{content:attr(data-c) ': ';color:var(--sub,#9aa3b5);font-weight:600}}</style>
+<script>
+(function(){var L=['vi', 'en', 'es', 'it', 'pt', 'fr', 'th', 'id', 'de'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="es">ES</button><button data-set="it">IT</button><button data-set="pt">PT</button><button data-set="fr">FR</button><button data-set="th">TH</button><button data-set="id">ID</button><button data-set="de">DE</button></div>
+</nav>
+
+<!-- ============================== VI ============================== -->
+<div data-l="vi">
+  <div class="eyebrow">Hướng dẫn · Android&nbsp;Auto &amp; Apple&nbsp;CarPlay</div>
+  <h1>Bật Android&nbsp;Auto và Apple&nbsp;CarPlay trên đồng hồ xe</h1>
+  <p class="lead">NConnect đưa Android&nbsp;Auto (điện thoại Android) và Apple&nbsp;CarPlay (iPhone) lên màn TFT zin, không cần hộp ngoài. Trang này chỉ cách bật từng thứ, dòng xe nào dùng được, phím trên xe và cách gỡ rối.</p>
+  <div class="toc"><a href="#vi-1">1. Xe nào dùng được</a><a href="#vi-2">2. Bật Android&nbsp;Auto</a><a href="#vi-3">3. Phím trên xe</a><a href="#vi-4">4. Bật CarPlay</a><a href="#vi-5">5. <span class="nw">Wi-Fi</span> 5&nbsp;GHz</a><a href="#vi-6">6. Gỡ rối</a></div>
+
+  <section class="box" id="vi-1">
+    <h2>1. Dòng xe nào dùng được</h2>
+    <table class="keys">
+      <thead><tr><th>Dòng xe</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Có</td><td data-c="Apple CarPlay">Có, qua <span class="nw">Wi-Fi</span> đồng hồ</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Có</td><td data-c="Apple CarPlay">Dùng thử, cần <span class="nw">Wi-Fi</span> 5&nbsp;GHz mang theo xe</td></tr>
+      <tr><td>BMW màn 10.25"</td><td data-c="Android Auto">Có</td><td data-c="Apple CarPlay">Có, qua <span class="nw">Wi-Fi</span> đồng hồ</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Có</td><td data-c="Apple CarPlay">Có, qua <span class="nw">Wi-Fi</span> đồng hồ</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Có</td><td data-c="Apple CarPlay">Có, qua <span class="nw">Wi-Fi</span> đồng hồ</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Có</td><td data-c="Apple CarPlay">Dùng thử, cần <span class="nw">Wi-Fi</span> 5&nbsp;GHz mang theo xe</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Có</td><td data-c="Apple CarPlay">Chưa</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Chưa</td><td data-c="Apple CarPlay">Chưa</td></tr>
+    </table>
+    <p>Trước hết xe phải kết nối được với NConnect như bình thường: xem trang hướng dẫn của dòng xe ở cuối trang.</p>
+  </section>
+
+  <section class="box" id="vi-2">
+    <h2>2. Bật Android&nbsp;Auto (điện thoại Android)</h2>
+    <p>Ở Trang chủ NConnect, bấm ô <b>Android&nbsp;Auto</b> để bật. App mở bảng <b>Cách mở Android&nbsp;Auto</b>; làm các bước sau một lần:</p>
+    <ol class="steps">
+      <li>Cài hoặc cập nhật <b>Android&nbsp;Auto</b> từ Google Play (bản 17.9 trở lên). Nhiều máy có sẵn bản rỗng: vẫn phải bấm Cập nhật.</li>
+      <li>Mở Android&nbsp;Auto (nút <b>Mở Android&nbsp;Auto</b> trong bảng), kéo xuống cuối, bấm <b>Phiên bản</b> 10 lần và đồng ý bật chế độ nhà phát triển.</li>
+      <li>Bấm <b>⋮</b> ở góc trên bên phải › <b>Bắt đầu máy chủ đầu thu</b> (Start head unit server).</li>
+      <li>Quay lại NConnect, bấm <b>Kết nối với xe</b>. Đồng hồ hiện chữ "Android&nbsp;Auto", vài giây sau mở bản đồ.</li>
+    </ol>
+    <p>Sau khi khởi động lại điện thoại hoặc kết nối lỗi, Android&nbsp;Auto tự tắt máy chủ đầu thu: làm lại bước 3. Thẻ ở Trang chủ cho biết còn thiếu bước nào. Muốn tắt, bấm lại ô Android&nbsp;Auto.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_vi_tiles.webp" width="600" height="257" alt="Ô Android Auto ở Trang chủ NConnect" loading="lazy"><figcaption>Ô Android&nbsp;Auto ở Trang chủ (đang bật).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_vi_guide.webp" width="600" height="1278" alt="Bảng Cách mở Android Auto trong NConnect" loading="lazy"><figcaption>Bảng Cách mở Android&nbsp;Auto: 4 bước và phím trên xe.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="vi-3">
+    <h2>3. Phím trên xe khi chạy Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: Lên / Xuống di chuyển giữa các mục · bấm đúp Xuống: chọn · bấm đúp Lên: quay lại. Bản đồ, màn chính, nhạc, zoom bản đồ: nút OK › Điều hướng › Yêu thích.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: trên đồng hồ giữ HOME 1&nbsp;giây. Lên / Xuống di chuyển · OK chọn · giữ Lên quay lại · giữ Xuống mở menu (zoom bản đồ, bài đang phát, trợ lý, bản đồ, nhạc, màn hình chính).</li>
+      <li><b>Các hãng khác</b>: dùng phím giống khi xem bản đồ NConnect. Nút <b>Thao tác</b> trên thẻ kết nối ở Trang chủ luôn hiện đúng phím của xe bạn chọn.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="vi-4">
+    <h2>4. Bật Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>Bật <b>Siri</b> (Cài đặt › Siri), không chặn CarPlay trong Thời gian sử dụng, cho phép NConnect dùng <b>Mạng cục bộ</b> và <span class="nw">4G/5G</span>.</li>
+      <li>Kết nối xe với NConnect một lần như bình thường.</li>
+      <li>Ở Trang chủ NConnect, bấm ô <b>CarPlay</b> › <b>Kích hoạt MFi trực tuyến</b>.</li>
+      <li>Xe có <span class="nw">Wi-Fi</span> đồng hồ: chờ iPhone vào <span class="nw">Wi-Fi</span> của đồng hồ, bấm <b>Lấy từ mã QR của xe</b> (hoặc nhập một lần) rồi bấm <b>Kích hoạt CarPlay</b>.</li>
+      <li>Khi iOS hỏi cho phép CarPlay lúc khoá máy, bấm <b>Cho phép</b>. Sắp xếp ứng dụng trong Cài đặt iPhone › Cài đặt chung › CarPlay.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="vi-5">
+    <h2>5. Xe không có <span class="nw">Wi-Fi</span> 5&nbsp;GHz</h2>
+    <p>iOS bắt buộc CarPlay chạy liên tục trên <span class="nw">Wi-Fi</span> 5&nbsp;GHz. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 và WMoto chỉ có Bluetooth hoặc <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz, nên CarPlay ở chế độ dùng thử: mang theo xe một router <span class="nw">Wi-Fi</span> 5&nbsp;GHz di động hoặc một điện thoại phụ phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz.</p>
+    <ul class="dots">
+      <li>Router không SIM: đặt IP tĩnh trên iPhone và để trống mục Bộ định tuyến (Router) để iPhone vẫn dùng <span class="nw">4G/5G</span>.</li>
+      <li>Android&nbsp;Auto trên các xe này không cần thiết bị phụ.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="vi-6">
+    <h2>6. Gỡ rối</h2>
+    <details><summary>Đồng hồ hiện "Android&nbsp;Auto" nhưng không lên bản đồ</summary>
+      <p>Mở Android&nbsp;Auto › ⋮ › Bắt đầu máy chủ đầu thu (bước 3), rồi bấm Kết nối với xe lại. Kiểm tra Android&nbsp;Auto đã được cập nhật qua Google Play.</p></details>
+    <details><summary>Không thấy mục Bắt đầu máy chủ đầu thu</summary>
+      <p>Chế độ nhà phát triển chưa bật: trong Android&nbsp;Auto kéo xuống cuối, bấm Phiên bản 10 lần.</p></details>
+    <details><summary>Ô CarPlay báo chưa nối <span class="nw">Wi-Fi</span> 5&nbsp;GHz</summary>
+      <p>Xem iPhone đang ở <span class="nw">Wi-Fi</span> của đồng hồ (hoặc router 5&nbsp;GHz mang theo), không phải <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz. Tắt rồi bật lại <span class="nw">Wi-Fi</span> iPhone khi xe đang bật.</p></details>
+    <details><summary>CarPlay mất kết nối khi chạy</summary>
+      <p>Giữ NConnect mở trong nền, không bật Chế độ nguồn điện thấp. Với router mang theo, đặt router gần điện thoại và dùng băng 5&nbsp;GHz.</p></details>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b> rồi gửi mã báo cáo vào <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> của nhóm.</p>
+  </section>
+
+</div>
+<!-- ============================== EN ============================== -->
+<div data-l="en">
+  <div class="eyebrow">Guide · Android&nbsp;Auto &amp; Apple&nbsp;CarPlay</div>
+  <h1>Turn on Android&nbsp;Auto and Apple&nbsp;CarPlay on your dash</h1>
+  <p class="lead">NConnect brings Android&nbsp;Auto (Android phones) and Apple&nbsp;CarPlay (iPhone) to the original TFT, with no extra box. This page shows how to turn each one on, which bikes support it, the bike keys and troubleshooting.</p>
+  <div class="toc"><a href="#en-1">1. Supported bikes</a><a href="#en-2">2. Android&nbsp;Auto</a><a href="#en-3">3. Bike keys</a><a href="#en-4">4. CarPlay</a><a href="#en-5">5. 5&nbsp;GHz <span class="nw">Wi-Fi</span></a><a href="#en-6">6. Troubleshooting</a></div>
+
+  <section class="box" id="en-1">
+    <h2>1. Which bikes support it</h2>
+    <table class="keys">
+      <thead><tr><th>Bikes</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Yes</td><td data-c="Apple CarPlay">Yes, over the dash <span class="nw">Wi-Fi</span></td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Yes</td><td data-c="Apple CarPlay">Trial, needs 5&nbsp;GHz <span class="nw">Wi-Fi</span> carried on the bike</td></tr>
+      <tr><td>BMW 10.25" screen</td><td data-c="Android Auto">Yes</td><td data-c="Apple CarPlay">Yes, over the dash <span class="nw">Wi-Fi</span></td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Yes</td><td data-c="Apple CarPlay">Yes, over the dash <span class="nw">Wi-Fi</span></td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Yes</td><td data-c="Apple CarPlay">Yes, over the dash <span class="nw">Wi-Fi</span></td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Yes</td><td data-c="Apple CarPlay">Trial, needs 5&nbsp;GHz <span class="nw">Wi-Fi</span> carried on the bike</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Yes</td><td data-c="Apple CarPlay">Not yet</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Not yet</td><td data-c="Apple CarPlay">Not yet</td></tr>
+    </table>
+    <p>First the bike must connect to NConnect as usual: see your bike's guide in the links at the bottom of this page.</p>
+  </section>
+
+  <section class="box" id="en-2">
+    <h2>2. Turn on Android&nbsp;Auto (Android phone)</h2>
+    <p>On the NConnect Home screen, tap the <b>Android&nbsp;Auto</b> tile to turn it on. The app opens <b>How to open Android&nbsp;Auto</b>; do these steps once:</p>
+    <ol class="steps">
+      <li>Install or update <b>Android&nbsp;Auto</b> from Google Play (17.9 or later). Many phones ship a stub version: you still have to tap Update.</li>
+      <li>Open Android&nbsp;Auto (the <b>Open Android&nbsp;Auto</b> button), scroll to the bottom, tap <b>Version</b> 10 times and accept developer mode.</li>
+      <li>Tap <b>⋮</b> at the top right › <b>Start head unit server</b>.</li>
+      <li>Go back to NConnect and tap <b>Connect to bike</b>. The dash shows "Android&nbsp;Auto", then opens the map after a few seconds.</li>
+    </ol>
+    <p>After the phone restarts or a connection fails, Android&nbsp;Auto turns off the head unit server: do step 3 again. The card on Home shows which step is still missing. To turn it off, tap the Android&nbsp;Auto tile again.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_en_tiles.webp" width="600" height="257" alt="Android Auto tile on the NConnect Home screen" loading="lazy"><figcaption>The Android&nbsp;Auto tile on Home (on).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_en_guide.webp" width="600" height="1338" alt="How to open Android Auto dialog in NConnect" loading="lazy"><figcaption>How to open Android&nbsp;Auto: 4 steps and the bike keys.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="en-3">
+    <h2>3. Bike keys in Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: Up / Down move between items · double-press Down: select · double-press Up: back. Map, home screen, music, map zoom: OK button › Navigation › Favourites.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: hold HOME on the dash for 1&nbsp;second. Up / Down move · OK selects · hold Up: back · hold Down: menu (map zoom, now playing, assistant, map, music, home screen).</li>
+      <li><b>Other brands</b>: the same keys as for the NConnect map. The <b>Controls</b> button on the Home connection card always shows the keys of the bike you picked.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="en-4">
+    <h2>4. Turn on Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>Turn on <b>Siri</b> (Settings › Siri), don't block CarPlay in Screen Time, and allow NConnect <b>Local Network</b> and mobile data.</li>
+      <li>Connect the bike to NConnect once as usual.</li>
+      <li>On the NConnect Home screen, tap the <b>CarPlay</b> tile › <b>Online MFi Activation</b>.</li>
+      <li>Bikes with dash <span class="nw">Wi-Fi</span>: wait until the iPhone joins the dash <span class="nw">Wi-Fi</span>, tap <b>Fill from bike QR</b> (or type it once), then tap <b>Activate CarPlay</b>.</li>
+      <li>When iOS asks to allow CarPlay while locked, tap <b>Allow</b>. Arrange the apps in iPhone Settings › General › CarPlay.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="en-5">
+    <h2>5. Bikes without 5&nbsp;GHz <span class="nw">Wi-Fi</span></h2>
+    <p>iOS requires CarPlay to run on 5&nbsp;GHz <span class="nw">Wi-Fi</span> all the time. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 and WMoto only have Bluetooth or 2.4&nbsp;GHz <span class="nw">Wi-Fi</span>, so CarPlay is a trial there: carry a portable 5&nbsp;GHz <span class="nw">Wi-Fi</span> router, or a second phone sharing a 5&nbsp;GHz hotspot.</p>
+    <ul class="dots">
+      <li>Router without a SIM: set a static IP on the iPhone and leave Router empty so the iPhone keeps using <span class="nw">4G/5G</span>.</li>
+      <li>Android&nbsp;Auto on these bikes needs no extra device.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="en-6">
+    <h2>6. Troubleshooting</h2>
+    <details><summary>The dash shows "Android&nbsp;Auto" but no map</summary>
+      <p>Open Android&nbsp;Auto › ⋮ › Start head unit server (step 3), then tap Connect to bike again. Check that Android&nbsp;Auto is updated through Google Play.</p></details>
+    <details><summary>No Start head unit server item</summary>
+      <p>Developer mode is off: in Android&nbsp;Auto scroll to the bottom and tap Version 10 times.</p></details>
+    <details><summary>The CarPlay tile says there is no 5&nbsp;GHz <span class="nw">Wi-Fi</span></summary>
+      <p>Check that the iPhone is on the dash <span class="nw">Wi-Fi</span> (or the 5&nbsp;GHz router you carry), not a 2.4&nbsp;GHz network. Turn iPhone <span class="nw">Wi-Fi</span> off and on with the bike on.</p></details>
+    <details><summary>CarPlay drops while riding</summary>
+      <p>Keep NConnect running in the background and Low Power Mode off. With a carried router, keep it close to the phone and on the 5&nbsp;GHz band.</p></details>
+    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== ES ============================== -->
+<div data-l="es">
+  <div class="eyebrow">Guía · Android&nbsp;Auto y Apple&nbsp;CarPlay</div>
+  <h1>Activa Android&nbsp;Auto y Apple&nbsp;CarPlay en el tablero</h1>
+  <p class="lead">NConnect lleva Android&nbsp;Auto (teléfonos Android) y Apple&nbsp;CarPlay (iPhone) a la pantalla TFT original, sin caja externa. Aquí ves cómo activar cada uno, qué motos son compatibles, las teclas de la moto y la solución de problemas.</p>
+  <div class="toc"><a href="#es-1">1. Motos compatibles</a><a href="#es-2">2. Android&nbsp;Auto</a><a href="#es-3">3. Teclas</a><a href="#es-4">4. CarPlay</a><a href="#es-5">5. <span class="nw">Wi-Fi</span> 5&nbsp;GHz</a><a href="#es-6">6. Problemas</a></div>
+
+  <section class="box" id="es-1">
+    <h2>1. Qué motos son compatibles</h2>
+    <table class="keys">
+      <thead><tr><th>Motos</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Sí</td><td data-c="Apple CarPlay">Sí, por el <span class="nw">Wi-Fi</span> del tablero</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Sí</td><td data-c="Apple CarPlay">Prueba, necesita <span class="nw">Wi-Fi</span> 5&nbsp;GHz en la moto</td></tr>
+      <tr><td>BMW pantalla 10.25"</td><td data-c="Android Auto">Sí</td><td data-c="Apple CarPlay">Sí, por el <span class="nw">Wi-Fi</span> del tablero</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Sí</td><td data-c="Apple CarPlay">Sí, por el <span class="nw">Wi-Fi</span> del tablero</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Sí</td><td data-c="Apple CarPlay">Sí, por el <span class="nw">Wi-Fi</span> del tablero</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Sí</td><td data-c="Apple CarPlay">Prueba, necesita <span class="nw">Wi-Fi</span> 5&nbsp;GHz en la moto</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Sí</td><td data-c="Apple CarPlay">Aún no</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Aún no</td><td data-c="Apple CarPlay">Aún no</td></tr>
+    </table>
+    <p>Primero la moto debe conectarse a NConnect como siempre: mira la guía de tu moto en los enlaces al final de esta página.</p>
+  </section>
+
+  <section class="box" id="es-2">
+    <h2>2. Activar Android&nbsp;Auto (teléfono Android)</h2>
+    <p>En Inicio de NConnect, toca el recuadro <b>Android&nbsp;Auto</b> para activarlo. La app abre <b>Cómo abrir Android&nbsp;Auto</b>; haz estos pasos una vez:</p>
+    <ol class="steps">
+      <li>Instala o actualiza <b>Android&nbsp;Auto</b> desde Google Play (17.9 o posterior). Muchos teléfonos traen una versión mínima: aun así debes tocar Actualizar.</li>
+      <li>Abre Android&nbsp;Auto (botón <b>Abrir Android&nbsp;Auto</b>), baja hasta el final, toca <b>Versión</b> 10 veces y acepta el modo desarrollador.</li>
+      <li>Toca <b>⋮</b> arriba a la derecha › <b>Iniciar servidor de la unidad principal</b>.</li>
+      <li>Vuelve a NConnect y toca <b>Conectar a la moto</b>. El tablero muestra "Android&nbsp;Auto" y abre el mapa tras unos segundos.</li>
+    </ol>
+    <p>Tras reiniciar el teléfono o fallar una conexión, Android&nbsp;Auto apaga el servidor de la unidad principal: repite el paso 3. La tarjeta de Inicio muestra qué paso falta. Para desactivarlo, toca otra vez el recuadro Android&nbsp;Auto.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_es_tiles.webp" width="600" height="257" alt="Recuadro Android Auto en Inicio de NConnect" loading="lazy"><figcaption>El recuadro Android&nbsp;Auto en Inicio (activado).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_es_guide.webp" width="600" height="1442" alt="Diálogo Cómo abrir Android Auto en NConnect" loading="lazy"><figcaption>Cómo abrir Android&nbsp;Auto: 4 pasos y las teclas de la moto.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="es-3">
+    <h2>3. Teclas de la moto en Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: Arriba / Abajo para moverse entre elementos · doble pulsación Abajo: seleccionar · doble pulsación Arriba: atrás. Mapa, pantalla de inicio, música, zoom del mapa: botón OK › Navegación › Favoritos.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: mantén HOME en el tablero 1&nbsp;segundo. Arriba / Abajo mover · OK seleccionar · mantener Arriba: atrás · mantener Abajo: menú (zoom, reproducción, asistente, mapa, música, inicio).</li>
+      <li><b>Otras marcas</b>: las mismas teclas que con el mapa de NConnect. El botón <b>Controles</b> de la tarjeta de conexión en Inicio muestra siempre las teclas de tu moto.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="es-4">
+    <h2>4. Activar Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>Activa <b>Siri</b> (Ajustes › Siri), no bloquees CarPlay en Tiempo de uso y permite a NConnect la <b>Red local</b> y los datos móviles.</li>
+      <li>Conecta la moto a NConnect una vez como siempre.</li>
+      <li>En Inicio de NConnect, toca el recuadro <b>CarPlay</b> › <b>Activación MFi en línea</b>.</li>
+      <li>Motos con <span class="nw">Wi-Fi</span> en el tablero: espera a que el iPhone entre en ese <span class="nw">Wi-Fi</span>, toca <b>Rellenar desde el QR de la moto</b> (o escríbelo una vez) y luego <b>Activar CarPlay</b>.</li>
+      <li>Cuando iOS pida permitir CarPlay con el teléfono bloqueado, toca <b>Permitir</b>. Ordena las apps en Ajustes del iPhone › General › CarPlay.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="es-5">
+    <h2>5. Motos sin <span class="nw">Wi-Fi</span> 5&nbsp;GHz</h2>
+    <p>iOS exige que CarPlay funcione siempre sobre <span class="nw">Wi-Fi</span> 5&nbsp;GHz. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 y WMoto solo tienen Bluetooth o <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz, así que ahí CarPlay está en prueba: lleva en la moto un router <span class="nw">Wi-Fi</span> 5&nbsp;GHz portátil o un segundo teléfono compartiendo un punto de acceso 5&nbsp;GHz.</p>
+    <ul class="dots">
+      <li>Router sin SIM: pon una IP estática en el iPhone y deja vacío el campo Router para que el iPhone siga usando <span class="nw">4G/5G</span>.</li>
+      <li>Android&nbsp;Auto en estas motos no necesita ningún dispositivo extra.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="es-6">
+    <h2>6. Solución de problemas</h2>
+    <details><summary>El tablero muestra "Android&nbsp;Auto" pero no el mapa</summary>
+      <p>Abre Android&nbsp;Auto › ⋮ › Iniciar servidor de la unidad principal (paso 3) y toca otra vez Conectar a la moto. Comprueba que Android&nbsp;Auto esté actualizado en Google Play.</p></details>
+    <details><summary>No aparece Iniciar servidor de la unidad principal</summary>
+      <p>El modo desarrollador está desactivado: en Android&nbsp;Auto baja hasta el final y toca Versión 10 veces.</p></details>
+    <details><summary>El recuadro CarPlay dice que no hay <span class="nw">Wi-Fi</span> 5&nbsp;GHz</summary>
+      <p>Comprueba que el iPhone esté en el <span class="nw">Wi-Fi</span> del tablero (o del router 5&nbsp;GHz que llevas), no en una red 2.4&nbsp;GHz. Apaga y enciende el <span class="nw">Wi-Fi</span> del iPhone con la moto encendida.</p></details>
+    <details><summary>CarPlay se corta en marcha</summary>
+      <p>Deja NConnect abierto en segundo plano y el Modo de bajo consumo apagado. Con router, llévalo cerca del teléfono y en la banda de 5&nbsp;GHz.</p></details>
+    <p style="margin-top:12px">¿Sigues atascado? En NConnect ve a Ajustes › Soporte › <b>Enviar informe de errores</b> y publica el código en nuestro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== IT ============================== -->
+<div data-l="it">
+  <div class="eyebrow">Guida · Android&nbsp;Auto e Apple&nbsp;CarPlay</div>
+  <h1>Attiva Android&nbsp;Auto e Apple&nbsp;CarPlay sul cruscotto</h1>
+  <p class="lead">NConnect porta Android&nbsp;Auto (telefoni Android) e Apple&nbsp;CarPlay (iPhone) sul TFT originale, senza box esterni. Qui trovi come attivarli, quali moto sono compatibili, i tasti della moto e la risoluzione dei problemi.</p>
+  <div class="toc"><a href="#it-1">1. Moto compatibili</a><a href="#it-2">2. Android&nbsp;Auto</a><a href="#it-3">3. Tasti</a><a href="#it-4">4. CarPlay</a><a href="#it-5">5. <span class="nw">Wi-Fi</span> 5&nbsp;GHz</a><a href="#it-6">6. Problemi</a></div>
+
+  <section class="box" id="it-1">
+    <h2>1. Quali moto sono compatibili</h2>
+    <table class="keys">
+      <thead><tr><th>Moto</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Sì</td><td data-c="Apple CarPlay">Sì, tramite il <span class="nw">Wi-Fi</span> del cruscotto</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Sì</td><td data-c="Apple CarPlay">Prova, serve <span class="nw">Wi-Fi</span> 5&nbsp;GHz sulla moto</td></tr>
+      <tr><td>BMW schermo 10.25"</td><td data-c="Android Auto">Sì</td><td data-c="Apple CarPlay">Sì, tramite il <span class="nw">Wi-Fi</span> del cruscotto</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Sì</td><td data-c="Apple CarPlay">Sì, tramite il <span class="nw">Wi-Fi</span> del cruscotto</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Sì</td><td data-c="Apple CarPlay">Sì, tramite il <span class="nw">Wi-Fi</span> del cruscotto</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Sì</td><td data-c="Apple CarPlay">Prova, serve <span class="nw">Wi-Fi</span> 5&nbsp;GHz sulla moto</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Sì</td><td data-c="Apple CarPlay">Non ancora</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Non ancora</td><td data-c="Apple CarPlay">Non ancora</td></tr>
+    </table>
+    <p>Prima la moto deve collegarsi a NConnect come sempre: vedi la guida della tua moto nei link in fondo alla pagina.</p>
+  </section>
+
+  <section class="box" id="it-2">
+    <h2>2. Attiva Android&nbsp;Auto (telefono Android)</h2>
+    <p>Nella Home di NConnect tocca il riquadro <b>Android&nbsp;Auto</b> per attivarlo. L'app apre <b>Come aprire Android&nbsp;Auto</b>; esegui questi passi una volta:</p>
+    <ol class="steps">
+      <li>Installa o aggiorna <b>Android&nbsp;Auto</b> da Google Play (17.9 o successiva). Molti telefoni hanno una versione segnaposto: devi comunque toccare Aggiorna.</li>
+      <li>Apri Android&nbsp;Auto (pulsante <b>Apri Android&nbsp;Auto</b>), scorri in fondo, tocca <b>Versione</b> 10 volte e accetta la modalità sviluppatore.</li>
+      <li>Tocca <b>⋮</b> in alto a destra › <b>Avvia server unità principale</b>.</li>
+      <li>Torna a NConnect e tocca <b>Connetti alla moto</b>. Il cruscotto mostra "Android&nbsp;Auto", poi apre la mappa dopo qualche secondo.</li>
+    </ol>
+    <p>Dopo un riavvio del telefono o una connessione fallita, Android&nbsp;Auto spegne il server unità principale: ripeti il passo 3. La scheda nella Home mostra quale passo manca. Per disattivarlo, tocca di nuovo il riquadro Android&nbsp;Auto.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_it_tiles.webp" width="600" height="257" alt="Riquadro Android Auto nella Home di NConnect" loading="lazy"><figcaption>Il riquadro Android&nbsp;Auto nella Home (attivo).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_it_guide.webp" width="600" height="1479" alt="Finestra Come aprire Android Auto in NConnect" loading="lazy"><figcaption>Come aprire Android&nbsp;Auto: 4 passi e i tasti della moto.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="it-3">
+    <h2>3. Tasti della moto in Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: Su / Giù per spostarsi tra le voci · doppia pressione Giù: seleziona · doppia pressione Su: indietro. Mappa, schermata home, musica, zoom mappa: pulsante OK › Navigazione › Preferiti.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: tieni premuto HOME sul cruscotto per 1&nbsp;secondo. Su / Giù spostano · OK seleziona · tieni Su: indietro · tieni Giù: menu (zoom mappa, in riproduzione, assistente, mappa, musica, home).</li>
+      <li><b>Altre marche</b>: gli stessi tasti della mappa NConnect. Il pulsante <b>Comandi</b> nella scheda di collegamento in Home mostra sempre i tasti della tua moto.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="it-4">
+    <h2>4. Attiva Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>Attiva <b>Siri</b> (Impostazioni › Siri), non bloccare CarPlay in Tempo di utilizzo e consenti a NConnect la <b>Rete locale</b> e i dati cellulare.</li>
+      <li>Collega una volta la moto a NConnect come sempre.</li>
+      <li>Nella Home di NConnect tocca il riquadro <b>CarPlay</b> › <b>Attivazione MFi online</b>.</li>
+      <li>Moto con <span class="nw">Wi-Fi</span> nel cruscotto: aspetta che l'iPhone entri in quel <span class="nw">Wi-Fi</span>, tocca <b>Compila dal QR della moto</b> (o inseriscilo una volta), poi <b>Attiva CarPlay</b>.</li>
+      <li>Quando iOS chiede di consentire CarPlay a telefono bloccato, tocca <b>Consenti</b>. Ordina le app in Impostazioni iPhone › Generali › CarPlay.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="it-5">
+    <h2>5. Moto senza <span class="nw">Wi-Fi</span> 5&nbsp;GHz</h2>
+    <p>iOS richiede che CarPlay funzioni sempre su <span class="nw">Wi-Fi</span> 5&nbsp;GHz. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 e WMoto hanno solo Bluetooth o <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz, quindi lì CarPlay è in prova: porta sulla moto un router <span class="nw">Wi-Fi</span> 5&nbsp;GHz portatile o un secondo telefono con hotspot 5&nbsp;GHz.</p>
+    <ul class="dots">
+      <li>Router senza SIM: imposta un IP statico sull'iPhone e lascia vuoto il campo Router, così l'iPhone continua a usare il <span class="nw">4G/5G</span>.</li>
+      <li>Android&nbsp;Auto su queste moto non richiede dispositivi extra.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="it-6">
+    <h2>6. Risoluzione dei problemi</h2>
+    <details><summary>Il cruscotto mostra "Android&nbsp;Auto" ma niente mappa</summary>
+      <p>Apri Android&nbsp;Auto › ⋮ › Avvia server unità principale (passo 3), poi tocca di nuovo Connetti alla moto. Controlla che Android&nbsp;Auto sia aggiornato da Google Play.</p></details>
+    <details><summary>Manca la voce Avvia server unità principale</summary>
+      <p>La modalità sviluppatore è spenta: in Android&nbsp;Auto scorri in fondo e tocca Versione 10 volte.</p></details>
+    <details><summary>Il riquadro CarPlay dice che manca il <span class="nw">Wi-Fi</span> 5&nbsp;GHz</summary>
+      <p>Controlla che l'iPhone sia sul <span class="nw">Wi-Fi</span> del cruscotto (o del router 5&nbsp;GHz che porti), non su una rete 2.4&nbsp;GHz. Spegni e riaccendi il <span class="nw">Wi-Fi</span> dell'iPhone con la moto accesa.</p></details>
+    <details><summary>CarPlay si interrompe in marcia</summary>
+      <p>Lascia NConnect aperto in background e la modalità Risparmio energetico spenta. Con un router, tienilo vicino al telefono e sulla banda 5&nbsp;GHz.</p></details>
+    <p style="margin-top:12px">Ancora bloccato? In NConnect vai in Impostazioni › Supporto › <b>Invia segnalazione</b> e pubblica il codice nel nostro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== PT ============================== -->
+<div data-l="pt">
+  <div class="eyebrow">Guia · Android&nbsp;Auto e Apple&nbsp;CarPlay</div>
+  <h1>Ative o Android&nbsp;Auto e o Apple&nbsp;CarPlay no painel</h1>
+  <p class="lead">O NConnect leva o Android&nbsp;Auto (celulares Android) e o Apple&nbsp;CarPlay (iPhone) para a tela TFT original, sem caixa externa. Aqui você vê como ativar cada um, quais motos são compatíveis, os botões da moto e a solução de problemas.</p>
+  <div class="toc"><a href="#pt-1">1. Motos compatíveis</a><a href="#pt-2">2. Android&nbsp;Auto</a><a href="#pt-3">3. Botões</a><a href="#pt-4">4. CarPlay</a><a href="#pt-5">5. <span class="nw">Wi-Fi</span> 5&nbsp;GHz</a><a href="#pt-6">6. Problemas</a></div>
+
+  <section class="box" id="pt-1">
+    <h2>1. Quais motos são compatíveis</h2>
+    <table class="keys">
+      <thead><tr><th>Motos</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Sim</td><td data-c="Apple CarPlay">Sim, pelo <span class="nw">Wi-Fi</span> do painel</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Sim</td><td data-c="Apple CarPlay">Teste, precisa de <span class="nw">Wi-Fi</span> 5&nbsp;GHz na moto</td></tr>
+      <tr><td>BMW tela 10.25"</td><td data-c="Android Auto">Sim</td><td data-c="Apple CarPlay">Sim, pelo <span class="nw">Wi-Fi</span> do painel</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Sim</td><td data-c="Apple CarPlay">Sim, pelo <span class="nw">Wi-Fi</span> do painel</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Sim</td><td data-c="Apple CarPlay">Sim, pelo <span class="nw">Wi-Fi</span> do painel</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Sim</td><td data-c="Apple CarPlay">Teste, precisa de <span class="nw">Wi-Fi</span> 5&nbsp;GHz na moto</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Sim</td><td data-c="Apple CarPlay">Ainda não</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Ainda não</td><td data-c="Apple CarPlay">Ainda não</td></tr>
+    </table>
+    <p>Primeiro a moto precisa conectar ao NConnect como sempre: veja o guia da sua moto nos links no fim desta página.</p>
+  </section>
+
+  <section class="box" id="pt-2">
+    <h2>2. Ativar o Android&nbsp;Auto (celular Android)</h2>
+    <p>No Início do NConnect, toque no bloco <b>Android&nbsp;Auto</b> para ativá-lo. O app abre <b>Como abrir o Android&nbsp;Auto</b>; faça estes passos uma vez:</p>
+    <ol class="steps">
+      <li>Instale ou atualize o <b>Android&nbsp;Auto</b> pelo Google Play (17.9 ou mais recente). Muitos celulares vêm com uma versão mínima: mesmo assim é preciso tocar em Atualizar.</li>
+      <li>Abra o Android&nbsp;Auto (botão <b>Abrir o Android&nbsp;Auto</b>), role até o fim, toque em <b>Versão</b> 10 vezes e aceite o modo desenvolvedor.</li>
+      <li>Toque em <b>⋮</b> no canto superior direito › <b>Iniciar servidor da unidade principal</b>.</li>
+      <li>Volte ao NConnect e toque em <b>Conectar à moto</b>. O painel mostra "Android&nbsp;Auto" e abre o mapa após alguns segundos.</li>
+    </ol>
+    <p>Depois de reiniciar o celular ou de uma conexão falhar, o Android&nbsp;Auto desliga o servidor da unidade principal: repita o passo 3. O cartão no Início mostra qual passo falta. Para desativar, toque de novo no bloco Android&nbsp;Auto.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_pt_tiles.webp" width="600" height="253" alt="Bloco Android Auto no Início do NConnect" loading="lazy"><figcaption>O bloco Android&nbsp;Auto no Início (ativado).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_pt_guide.webp" width="600" height="1405" alt="Janela Como abrir o Android Auto no NConnect" loading="lazy"><figcaption>Como abrir o Android&nbsp;Auto: 4 passos e os botões da moto.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="pt-3">
+    <h2>3. Botões da moto no Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: Cima / Baixo para mover entre itens · toque duplo Baixo: selecionar · toque duplo Cima: voltar. Mapa, tela inicial, música, zoom do mapa: botão OK › Navegação › Favoritos.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: segure HOME no painel por 1&nbsp;segundo. Cima / Baixo movem · OK seleciona · segurar Cima: voltar · segurar Baixo: menu (zoom do mapa, tocando agora, assistente, mapa, música, tela inicial).</li>
+      <li><b>Outras marcas</b>: os mesmos botões do mapa do NConnect. O botão <b>Controles</b> no cartão de conexão do Início sempre mostra os botões da sua moto.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="pt-4">
+    <h2>4. Ativar o Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>Ative a <b>Siri</b> (Ajustes › Siri), não bloqueie o CarPlay no Tempo de Uso e permita ao NConnect a <b>Rede Local</b> e os dados celulares.</li>
+      <li>Conecte a moto ao NConnect uma vez como sempre.</li>
+      <li>No Início do NConnect, toque no bloco <b>CarPlay</b> › <b>Ativação MFi online</b>.</li>
+      <li>Motos com <span class="nw">Wi-Fi</span> no painel: espere o iPhone entrar nesse <span class="nw">Wi-Fi</span>, toque em <b>Preencher pelo QR da moto</b> (ou digite uma vez) e depois em <b>Ativar CarPlay</b>.</li>
+      <li>Quando o iOS pedir para permitir o CarPlay com o celular bloqueado, toque em <b>Permitir</b>. Organize os apps em Ajustes do iPhone › Geral › CarPlay.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="pt-5">
+    <h2>5. Motos sem <span class="nw">Wi-Fi</span> 5&nbsp;GHz</h2>
+    <p>O iOS exige que o CarPlay rode sempre em <span class="nw">Wi-Fi</span> 5&nbsp;GHz. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 e WMoto só têm Bluetooth ou <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz, então nelas o CarPlay está em teste: leve na moto um roteador <span class="nw">Wi-Fi</span> 5&nbsp;GHz portátil ou um segundo celular compartilhando um hotspot 5&nbsp;GHz.</p>
+    <ul class="dots">
+      <li>Roteador sem chip: defina um IP estático no iPhone e deixe o campo Roteador vazio para o iPhone continuar usando <span class="nw">4G/5G</span>.</li>
+      <li>O Android&nbsp;Auto nessas motos não precisa de nenhum aparelho extra.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="pt-6">
+    <h2>6. Solução de problemas</h2>
+    <details><summary>O painel mostra "Android&nbsp;Auto" mas não o mapa</summary>
+      <p>Abra o Android&nbsp;Auto › ⋮ › Iniciar servidor da unidade principal (passo 3) e toque de novo em Conectar à moto. Verifique se o Android&nbsp;Auto está atualizado no Google Play.</p></details>
+    <details><summary>Não aparece Iniciar servidor da unidade principal</summary>
+      <p>O modo desenvolvedor está desligado: no Android&nbsp;Auto role até o fim e toque em Versão 10 vezes.</p></details>
+    <details><summary>O bloco CarPlay diz que não há <span class="nw">Wi-Fi</span> 5&nbsp;GHz</summary>
+      <p>Verifique se o iPhone está no <span class="nw">Wi-Fi</span> do painel (ou do roteador 5&nbsp;GHz que você leva), não numa rede 2.4&nbsp;GHz. Desligue e ligue o <span class="nw">Wi-Fi</span> do iPhone com a moto ligada.</p></details>
+    <details><summary>O CarPlay cai durante a pilotagem</summary>
+      <p>Deixe o NConnect aberto em segundo plano e o Modo Pouca Energia desligado. Com roteador, mantenha-o perto do celular e na banda de 5&nbsp;GHz.</p></details>
+    <p style="margin-top:12px">Ainda com problema? No NConnect vá em Configurações › Suporte › <b>Enviar relatório de erro</b> e publique o código no nosso <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== FR ============================== -->
+<div data-l="fr">
+  <div class="eyebrow">Guide · Android&nbsp;Auto et Apple&nbsp;CarPlay</div>
+  <h1>Activer Android&nbsp;Auto et Apple&nbsp;CarPlay sur le compteur</h1>
+  <p class="lead">NConnect affiche Android&nbsp;Auto (téléphones Android) et Apple&nbsp;CarPlay (iPhone) sur l'écran TFT d'origine, sans boîtier externe. Cette page explique comment activer chacun, quelles motos sont compatibles, les touches de la moto et le dépannage.</p>
+  <div class="toc"><a href="#fr-1">1. Motos compatibles</a><a href="#fr-2">2. Android&nbsp;Auto</a><a href="#fr-3">3. Touches</a><a href="#fr-4">4. CarPlay</a><a href="#fr-5">5. <span class="nw">Wi-Fi</span> 5&nbsp;GHz</a><a href="#fr-6">6. Dépannage</a></div>
+
+  <section class="box" id="fr-1">
+    <h2>1. Quelles motos sont compatibles</h2>
+    <table class="keys">
+      <thead><tr><th>Motos</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Oui</td><td data-c="Apple CarPlay">Oui, par le <span class="nw">Wi-Fi</span> du compteur</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Oui</td><td data-c="Apple CarPlay">Essai, <span class="nw">Wi-Fi</span> 5&nbsp;GHz embarqué nécessaire</td></tr>
+      <tr><td>BMW écran 10.25"</td><td data-c="Android Auto">Oui</td><td data-c="Apple CarPlay">Oui, par le <span class="nw">Wi-Fi</span> du compteur</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Oui</td><td data-c="Apple CarPlay">Oui, par le <span class="nw">Wi-Fi</span> du compteur</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Oui</td><td data-c="Apple CarPlay">Oui, par le <span class="nw">Wi-Fi</span> du compteur</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Oui</td><td data-c="Apple CarPlay">Essai, <span class="nw">Wi-Fi</span> 5&nbsp;GHz embarqué nécessaire</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Oui</td><td data-c="Apple CarPlay">Pas encore</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Pas encore</td><td data-c="Apple CarPlay">Pas encore</td></tr>
+    </table>
+    <p>La moto doit d'abord se connecter à NConnect comme d'habitude : voyez le guide de votre moto dans les liens en bas de page.</p>
+  </section>
+
+  <section class="box" id="fr-2">
+    <h2>2. Activer Android&nbsp;Auto (téléphone Android)</h2>
+    <p>Dans l'Accueil de NConnect, touchez la tuile <b>Android&nbsp;Auto</b> pour l'activer. L'app ouvre <b>Comment ouvrir Android&nbsp;Auto</b> ; faites ces étapes une fois :</p>
+    <ol class="steps">
+      <li>Installez ou mettez à jour <b>Android&nbsp;Auto</b> depuis Google Play (17.9 ou plus). Beaucoup de téléphones ont une version factice : il faut quand même toucher Mettre à jour.</li>
+      <li>Ouvrez Android&nbsp;Auto (bouton <b>Ouvrir Android&nbsp;Auto</b>), faites défiler en bas, touchez <b>Version</b> 10 fois et acceptez le mode développeur.</li>
+      <li>Touchez <b>⋮</b> en haut à droite › <b>Démarrer le serveur de l'unité principale</b>.</li>
+      <li>Revenez à NConnect et touchez <b>Connecter à la moto</b>. Le compteur affiche « Android&nbsp;Auto », puis ouvre la carte après quelques secondes.</li>
+    </ol>
+    <p>Après un redémarrage du téléphone ou un échec de connexion, Android&nbsp;Auto arrête le serveur de l'unité principale : refaites l'étape 3. La carte de l'Accueil indique quelle étape manque. Pour le désactiver, touchez à nouveau la tuile Android&nbsp;Auto.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_fr_tiles.webp" width="600" height="257" alt="Tuile Android Auto dans l'Accueil de NConnect" loading="lazy"><figcaption>La tuile Android&nbsp;Auto dans l'Accueil (activée).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_fr_guide.webp" width="600" height="1516" alt="Fenêtre Comment ouvrir Android Auto dans NConnect" loading="lazy"><figcaption>Comment ouvrir Android&nbsp;Auto : 4 étapes et les touches de la moto.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="fr-3">
+    <h2>3. Touches de la moto dans Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b> : Haut / Bas pour passer d'un élément à l'autre · double appui Bas : sélectionner · double appui Haut : retour. Carte, écran d'accueil, musique, zoom carte : bouton OK › Navigation › Favoris.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b> : maintenez HOME sur le compteur 1&nbsp;seconde. Haut / Bas pour se déplacer · OK pour choisir · maintenir Haut : retour · maintenir Bas : menu (zoom carte, lecture en cours, assistant, carte, musique, accueil).</li>
+      <li><b>Autres marques</b> : les mêmes touches que pour la carte NConnect. Le bouton <b>Commandes</b> de la carte de connexion dans l'Accueil montre toujours les touches de votre moto.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="fr-4">
+    <h2>4. Activer Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>Activez <b>Siri</b> (Réglages › Siri), ne bloquez pas CarPlay dans Temps d'écran et autorisez NConnect sur le <b>Réseau local</b> et les données cellulaires.</li>
+      <li>Connectez une fois la moto à NConnect comme d'habitude.</li>
+      <li>Dans l'Accueil de NConnect, touchez la tuile <b>CarPlay</b> › <b>Activation MFi en ligne</b>.</li>
+      <li>Motos avec <span class="nw">Wi-Fi</span> au compteur : attendez que l'iPhone rejoigne ce <span class="nw">Wi-Fi</span>, touchez <b>Remplir depuis le QR moto</b> (ou saisissez-le une fois), puis <b>Activer CarPlay</b>.</li>
+      <li>Quand iOS demande d'autoriser CarPlay téléphone verrouillé, touchez <b>Autoriser</b>. Rangez les apps dans Réglages iPhone › Général › CarPlay.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="fr-5">
+    <h2>5. Motos sans <span class="nw">Wi-Fi</span> 5&nbsp;GHz</h2>
+    <p>iOS exige que CarPlay tourne en permanence sur un <span class="nw">Wi-Fi</span> 5&nbsp;GHz. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 et WMoto n'ont que le Bluetooth ou un <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz, donc CarPlay y est en essai : emportez sur la moto un routeur <span class="nw">Wi-Fi</span> 5&nbsp;GHz portable ou un second téléphone en partage de connexion 5&nbsp;GHz.</p>
+    <ul class="dots">
+      <li>Routeur sans SIM : mettez une IP statique sur l'iPhone et laissez le champ Routeur vide pour que l'iPhone garde la <span class="nw">4G/5G</span>.</li>
+      <li>Android&nbsp;Auto sur ces motos ne demande aucun appareil en plus.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="fr-6">
+    <h2>6. Dépannage</h2>
+    <details><summary>Le compteur affiche « Android&nbsp;Auto » mais pas de carte</summary>
+      <p>Ouvrez Android&nbsp;Auto › ⋮ › Démarrer le serveur de l'unité principale (étape 3), puis touchez à nouveau Connecter à la moto. Vérifiez qu'Android&nbsp;Auto est à jour via Google Play.</p></details>
+    <details><summary>Pas d'option Démarrer le serveur de l'unité principale</summary>
+      <p>Le mode développeur est désactivé : dans Android&nbsp;Auto, faites défiler en bas et touchez Version 10 fois.</p></details>
+    <details><summary>La tuile CarPlay indique qu'il n'y a pas de <span class="nw">Wi-Fi</span> 5&nbsp;GHz</summary>
+      <p>Vérifiez que l'iPhone est sur le <span class="nw">Wi-Fi</span> du compteur (ou du routeur 5&nbsp;GHz emporté), pas sur un réseau 2.4&nbsp;GHz. Coupez puis rallumez le <span class="nw">Wi-Fi</span> de l'iPhone, moto allumée.</p></details>
+    <details><summary>CarPlay se coupe en roulant</summary>
+      <p>Laissez NConnect ouvert en arrière-plan et le mode Économie d'énergie désactivé. Avec un routeur, gardez-le près du téléphone et sur la bande 5&nbsp;GHz.</p></details>
+    <p style="margin-top:12px">Toujours bloqué ? Dans NConnect, allez dans Réglages › Assistance › <b>Envoyer un rapport de bug</b> et publiez le code sur notre <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== TH ============================== -->
+<div data-l="th">
+  <div class="eyebrow">คู่มือ · Android&nbsp;Auto และ Apple&nbsp;CarPlay</div>
+  <h1>เปิด Android&nbsp;Auto และ Apple&nbsp;CarPlay บนหน้าปัด</h1>
+  <p class="lead">NConnect แสดง Android&nbsp;Auto (มือถือ Android) และ Apple&nbsp;CarPlay (iPhone) บนจอ TFT เดิมของรถ โดยไม่ต้องใช้กล่องเสริม หน้านี้อธิบายวิธีเปิดแต่ละแบบ รุ่นรถที่รองรับ ปุ่มบนรถ และการแก้ปัญหา</p>
+  <div class="toc"><a href="#th-1">1. รุ่นที่รองรับ</a><a href="#th-2">2. Android&nbsp;Auto</a><a href="#th-3">3. ปุ่มบนรถ</a><a href="#th-4">4. CarPlay</a><a href="#th-5">5. <span class="nw">Wi-Fi</span> 5&nbsp;GHz</a><a href="#th-6">6. แก้ปัญหา</a></div>
+
+  <section class="box" id="th-1">
+    <h2>1. รุ่นรถที่รองรับ</h2>
+    <table class="keys">
+      <thead><tr><th>รุ่นรถ</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">ได้</td><td data-c="Apple CarPlay">ได้ ผ่าน <span class="nw">Wi-Fi</span> ของหน้าปัด</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">ได้</td><td data-c="Apple CarPlay">ทดลอง ต้องมี <span class="nw">Wi-Fi</span> 5&nbsp;GHz ติดรถ</td></tr>
+      <tr><td>BMW จอ 10.25"</td><td data-c="Android Auto">ได้</td><td data-c="Apple CarPlay">ได้ ผ่าน <span class="nw">Wi-Fi</span> ของหน้าปัด</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">ได้</td><td data-c="Apple CarPlay">ได้ ผ่าน <span class="nw">Wi-Fi</span> ของหน้าปัด</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">ได้</td><td data-c="Apple CarPlay">ได้ ผ่าน <span class="nw">Wi-Fi</span> ของหน้าปัด</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">ได้</td><td data-c="Apple CarPlay">ทดลอง ต้องมี <span class="nw">Wi-Fi</span> 5&nbsp;GHz ติดรถ</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">ได้</td><td data-c="Apple CarPlay">ยังไม่รองรับ</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">ยังไม่รองรับ</td><td data-c="Apple CarPlay">ยังไม่รองรับ</td></tr>
+    </table>
+    <p>ก่อนอื่นรถต้องเชื่อมต่อกับ NConnect ได้ตามปกติ: ดูคู่มือของรุ่นรถคุณจากลิงก์ท้ายหน้านี้</p>
+  </section>
+
+  <section class="box" id="th-2">
+    <h2>2. เปิด Android&nbsp;Auto (มือถือ Android)</h2>
+    <p>ในหน้าหลักของ NConnect แตะช่อง <b>Android&nbsp;Auto</b> เพื่อเปิด แอปจะแสดง <b>วิธีเปิด Android&nbsp;Auto</b> ทำขั้นตอนเหล่านี้เพียงครั้งเดียว:</p>
+    <ol class="steps">
+      <li>ติดตั้งหรืออัปเดต <b>Android&nbsp;Auto</b> จาก Google Play (17.9 ขึ้นไป) มือถือหลายรุ่นมีเวอร์ชันย่อติดมา: ยังต้องแตะอัปเดตอยู่ดี</li>
+      <li>เปิด Android&nbsp;Auto (ปุ่ม <b>เปิด Android&nbsp;Auto</b>) เลื่อนลงล่างสุด แตะ <b>เวอร์ชัน</b> 10 ครั้ง แล้วยอมรับโหมดนักพัฒนา</li>
+      <li>แตะ <b>⋮</b> มุมขวาบน › <b>เริ่มเซิร์ฟเวอร์เฮดยูนิต</b></li>
+      <li>กลับมาที่ NConnect แล้วแตะ <b>เชื่อมต่อรถ</b> หน้าปัดจะแสดง "Android&nbsp;Auto" แล้วเปิดแผนที่ในไม่กี่วินาที</li>
+    </ol>
+    <p>หลังรีสตาร์ทมือถือหรือเชื่อมต่อไม่สำเร็จ Android&nbsp;Auto จะปิดเซิร์ฟเวอร์เฮดยูนิต: ให้ทำขั้นตอนที่ 3 ใหม่ การ์ดในหน้าหลักจะบอกว่ายังขาดขั้นตอนไหน หากต้องการปิด ให้แตะช่อง Android&nbsp;Auto อีกครั้ง</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_th_tiles.webp" width="600" height="257" alt="ช่อง Android Auto ในหน้าหลักของ NConnect" loading="lazy"><figcaption>ช่อง Android&nbsp;Auto ในหน้าหลัก (เปิดอยู่)</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_th_guide.webp" width="600" height="1102" alt="หน้าต่างวิธีเปิด Android Auto ใน NConnect" loading="lazy"><figcaption>วิธีเปิด Android&nbsp;Auto: 4 ขั้นตอนและปุ่มบนรถ</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="th-3">
+    <h2>3. ปุ่มบนรถใน Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: ขึ้น / ลง เลื่อนระหว่างรายการ · กดลงสองครั้ง: เลือก · กดขึ้นสองครั้ง: ย้อนกลับ แผนที่ หน้าจอหลัก เพลง ซูมแผนที่: ปุ่ม OK › การนำทาง › รายการโปรด</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: กดค้าง HOME บนหน้าปัด 1 วินาที ขึ้น / ลง เลื่อน · OK เลือก · กดค้างขึ้น: ย้อนกลับ · กดค้างลง: เมนู (ซูมแผนที่ เพลงที่กำลังเล่น ผู้ช่วย แผนที่ เพลง หน้าจอหลัก)</li>
+      <li><b>ยี่ห้ออื่น</b>: ใช้ปุ่มเดียวกับแผนที่ NConnect ปุ่ม <b>การควบคุม</b> บนการ์ดเชื่อมต่อในหน้าหลักจะแสดงปุ่มของรถคุณเสมอ</li>
+    </ul>
+  </section>
+
+  <section class="box" id="th-4">
+    <h2>4. เปิด Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>เปิด <b>Siri</b> (การตั้งค่า › Siri) อย่าบล็อก CarPlay ในเวลาหน้าจอ และอนุญาตให้ NConnect ใช้ <b>เครือข่ายเฉพาะที่</b> และข้อมูลมือถือ</li>
+      <li>เชื่อมต่อรถกับ NConnect ตามปกติหนึ่งครั้ง</li>
+      <li>ในหน้าหลักของ NConnect แตะช่อง <b>CarPlay</b> › <b>เปิดใช้งาน MFi ออนไลน์</b></li>
+      <li>รถที่หน้าปัดมี <span class="nw">Wi-Fi</span>: รอให้ iPhone เข้า <span class="nw">Wi-Fi</span> ของหน้าปัด แตะ <b>ดึงจากคิวอาร์โค้ดของรถ</b> (หรือพิมพ์เองครั้งเดียว) แล้วแตะ <b>เปิดใช้งาน CarPlay</b></li>
+      <li>เมื่อ iOS ถามว่าจะอนุญาต CarPlay ขณะล็อกเครื่องหรือไม่ แตะ <b>อนุญาต</b> จัดเรียงแอปได้ที่ การตั้งค่า iPhone › ทั่วไป › CarPlay</li>
+    </ol>
+  </section>
+
+  <section class="box" id="th-5">
+    <h2>5. รถที่ไม่มี <span class="nw">Wi-Fi</span> 5&nbsp;GHz</h2>
+    <p>iOS กำหนดให้ CarPlay ต้องทำงานบน <span class="nw">Wi-Fi</span> 5&nbsp;GHz ตลอดเวลา XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 และ WMoto มีเพียงบลูทูธหรือ <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz ดังนั้น CarPlay บนรุ่นเหล่านี้ยังเป็นแบบทดลอง: พกเราเตอร์ <span class="nw">Wi-Fi</span> 5&nbsp;GHz แบบพกพา หรือมือถือเครื่องที่สองที่ปล่อยฮอตสปอต 5&nbsp;GHz ไว้บนรถ</p>
+    <ul class="dots">
+      <li>เราเตอร์ที่ไม่มีซิม: ตั้ง IP แบบคงที่บน iPhone และเว้นช่องเราเตอร์ว่างไว้ เพื่อให้ iPhone ยังใช้ <span class="nw">4G/5G</span> ต่อได้</li>
+      <li>Android&nbsp;Auto บนรุ่นเหล่านี้ไม่ต้องใช้อุปกรณ์เสริม</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="th-6">
+    <h2>6. การแก้ปัญหา</h2>
+    <details><summary>หน้าปัดขึ้น "Android&nbsp;Auto" แต่ไม่มีแผนที่</summary>
+      <p>เปิด Android&nbsp;Auto › ⋮ › เริ่มเซิร์ฟเวอร์เฮดยูนิต (ขั้นตอนที่ 3) แล้วแตะเชื่อมต่อรถอีกครั้ง ตรวจว่า Android&nbsp;Auto อัปเดตล่าสุดจาก Google Play แล้ว</p></details>
+    <details><summary>ไม่มีเมนูเริ่มเซิร์ฟเวอร์เฮดยูนิต</summary>
+      <p>โหมดนักพัฒนายังปิดอยู่: ใน Android&nbsp;Auto เลื่อนลงล่างสุดแล้วแตะเวอร์ชัน 10 ครั้ง</p></details>
+    <details><summary>ช่อง CarPlay บอกว่าไม่มี <span class="nw">Wi-Fi</span> 5&nbsp;GHz</summary>
+      <p>ตรวจว่า iPhone อยู่ใน <span class="nw">Wi-Fi</span> ของหน้าปัด (หรือเราเตอร์ 5&nbsp;GHz ที่พกมา) ไม่ใช่เครือข่าย 2.4&nbsp;GHz ปิดแล้วเปิด <span class="nw">Wi-Fi</span> ของ iPhone ใหม่ขณะรถติดเครื่อง</p></details>
+    <details><summary>CarPlay หลุดระหว่างขับขี่</summary>
+      <p>เปิด NConnect ค้างไว้เบื้องหลังและปิดโหมดประหยัดพลังงาน หากใช้เราเตอร์ ให้วางใกล้มือถือและใช้คลื่น 5&nbsp;GHz</p></details>
+    <p style="margin-top:12px">ยังแก้ไม่ได้? ใน NConnect ไปที่ การตั้งค่า › ช่วยเหลือ › <b>ส่งรายงานปัญหา</b> แล้วโพสต์รหัสรายงานใน <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> ของเรา</p>
+  </section>
+
+</div>
+<!-- ============================== ID ============================== -->
+<div data-l="id">
+  <div class="eyebrow">Panduan · Android&nbsp;Auto dan Apple&nbsp;CarPlay</div>
+  <h1>Nyalakan Android&nbsp;Auto dan Apple&nbsp;CarPlay di panel</h1>
+  <p class="lead">NConnect menampilkan Android&nbsp;Auto (ponsel Android) dan Apple&nbsp;CarPlay (iPhone) di layar TFT bawaan motor, tanpa kotak tambahan. Halaman ini menjelaskan cara menyalakan masing-masing, motor yang didukung, tombol di motor, dan cara mengatasi masalah.</p>
+  <div class="toc"><a href="#id-1">1. Motor didukung</a><a href="#id-2">2. Android&nbsp;Auto</a><a href="#id-3">3. Tombol</a><a href="#id-4">4. CarPlay</a><a href="#id-5">5. <span class="nw">Wi-Fi</span> 5&nbsp;GHz</a><a href="#id-6">6. Masalah</a></div>
+
+  <section class="box" id="id-1">
+    <h2>1. Motor yang didukung</h2>
+    <table class="keys">
+      <thead><tr><th>Motor</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Ya</td><td data-c="Apple CarPlay">Ya, lewat <span class="nw">Wi-Fi</span> panel</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Ya</td><td data-c="Apple CarPlay">Uji coba, perlu <span class="nw">Wi-Fi</span> 5&nbsp;GHz di motor</td></tr>
+      <tr><td>BMW layar 10.25"</td><td data-c="Android Auto">Ya</td><td data-c="Apple CarPlay">Ya, lewat <span class="nw">Wi-Fi</span> panel</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Ya</td><td data-c="Apple CarPlay">Ya, lewat <span class="nw">Wi-Fi</span> panel</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Ya</td><td data-c="Apple CarPlay">Ya, lewat <span class="nw">Wi-Fi</span> panel</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Ya</td><td data-c="Apple CarPlay">Uji coba, perlu <span class="nw">Wi-Fi</span> 5&nbsp;GHz di motor</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Ya</td><td data-c="Apple CarPlay">Belum</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Belum</td><td data-c="Apple CarPlay">Belum</td></tr>
+    </table>
+    <p>Pertama motor harus terhubung ke NConnect seperti biasa: lihat panduan motor Anda di tautan bagian bawah halaman ini.</p>
+  </section>
+
+  <section class="box" id="id-2">
+    <h2>2. Nyalakan Android&nbsp;Auto (ponsel Android)</h2>
+    <p>Di Beranda NConnect, ketuk kotak <b>Android&nbsp;Auto</b> untuk menyalakannya. Aplikasi membuka <b>Cara membuka Android&nbsp;Auto</b>; lakukan langkah ini sekali:</p>
+    <ol class="steps">
+      <li>Pasang atau perbarui <b>Android&nbsp;Auto</b> dari Google Play (17.9 atau lebih baru). Banyak ponsel membawa versi minimal: tetap harus ketuk Perbarui.</li>
+      <li>Buka Android&nbsp;Auto (tombol <b>Buka Android&nbsp;Auto</b>), gulir ke paling bawah, ketuk <b>Versi</b> 10 kali dan terima mode pengembang.</li>
+      <li>Ketuk <b>⋮</b> di kanan atas › <b>Mulai server unit utama</b>.</li>
+      <li>Kembali ke NConnect dan ketuk <b>Hubungkan ke motor</b>. Panel menampilkan "Android&nbsp;Auto", lalu membuka peta setelah beberapa detik.</li>
+    </ol>
+    <p>Setelah ponsel dinyalakan ulang atau koneksi gagal, Android&nbsp;Auto mematikan server unit utama: ulangi langkah 3. Kartu di Beranda menunjukkan langkah mana yang belum. Untuk mematikan, ketuk kotak Android&nbsp;Auto lagi.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_id_tiles.webp" width="600" height="253" alt="Kotak Android Auto di Beranda NConnect" loading="lazy"><figcaption>Kotak Android&nbsp;Auto di Beranda (aktif).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_id_guide.webp" width="600" height="1442" alt="Jendela Cara membuka Android Auto di NConnect" loading="lazy"><figcaption>Cara membuka Android&nbsp;Auto: 4 langkah dan tombol di motor.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="id-3">
+    <h2>3. Tombol motor di Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: Atas / Bawah untuk pindah antar item · tekan Bawah dua kali: pilih · tekan Atas dua kali: kembali. Peta, layar utama, musik, zoom peta: tombol OK › Navigasi › Favorit.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: tahan HOME di panel 1&nbsp;detik. Atas / Bawah pindah · OK pilih · tahan Atas: kembali · tahan Bawah: menu (zoom peta, sedang diputar, asisten, peta, musik, layar utama).</li>
+      <li><b>Merek lain</b>: tombol yang sama seperti untuk peta NConnect. Tombol <b>Kontrol</b> di kartu koneksi Beranda selalu menampilkan tombol motor Anda.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="id-4">
+    <h2>4. Nyalakan Apple&nbsp;CarPlay (iPhone)</h2>
+    <ol class="steps">
+      <li>Nyalakan <b>Siri</b> (Pengaturan › Siri), jangan blokir CarPlay di Durasi Layar, dan izinkan NConnect memakai <b>Jaringan Lokal</b> dan data seluler.</li>
+      <li>Hubungkan motor ke NConnect sekali seperti biasa.</li>
+      <li>Di Beranda NConnect, ketuk kotak <b>CarPlay</b> › <b>Aktivasi MFi Online</b>.</li>
+      <li>Motor dengan <span class="nw">Wi-Fi</span> di panel: tunggu sampai iPhone masuk ke <span class="nw">Wi-Fi</span> panel, ketuk <b>Ambil dari QR motor</b> (atau ketik sekali), lalu <b>Aktifkan CarPlay</b>.</li>
+      <li>Saat iOS meminta izin CarPlay ketika ponsel terkunci, ketuk <b>Izinkan</b>. Atur aplikasi di Pengaturan iPhone › Umum › CarPlay.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="id-5">
+    <h2>5. Motor tanpa <span class="nw">Wi-Fi</span> 5&nbsp;GHz</h2>
+    <p>iOS mengharuskan CarPlay selalu berjalan di <span class="nw">Wi-Fi</span> 5&nbsp;GHz. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 dan WMoto hanya punya Bluetooth atau <span class="nw">Wi-Fi</span> 2.4&nbsp;GHz, jadi CarPlay di sana masih uji coba: bawa router <span class="nw">Wi-Fi</span> 5&nbsp;GHz portabel atau ponsel kedua yang berbagi hotspot 5&nbsp;GHz di motor.</p>
+    <ul class="dots">
+      <li>Router tanpa SIM: atur IP statis di iPhone dan kosongkan kolom Router agar iPhone tetap memakai <span class="nw">4G/5G</span>.</li>
+      <li>Android&nbsp;Auto di motor-motor ini tidak perlu perangkat tambahan.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="id-6">
+    <h2>6. Mengatasi masalah</h2>
+    <details><summary>Panel menampilkan "Android&nbsp;Auto" tapi tidak ada peta</summary>
+      <p>Buka Android&nbsp;Auto › ⋮ › Mulai server unit utama (langkah 3), lalu ketuk Hubungkan ke motor lagi. Pastikan Android&nbsp;Auto sudah diperbarui lewat Google Play.</p></details>
+    <details><summary>Tidak ada menu Mulai server unit utama</summary>
+      <p>Mode pengembang belum aktif: di Android&nbsp;Auto gulir ke paling bawah dan ketuk Versi 10 kali.</p></details>
+    <details><summary>Kotak CarPlay bilang tidak ada <span class="nw">Wi-Fi</span> 5&nbsp;GHz</summary>
+      <p>Pastikan iPhone tersambung ke <span class="nw">Wi-Fi</span> panel (atau router 5&nbsp;GHz yang dibawa), bukan jaringan 2.4&nbsp;GHz. Matikan lalu nyalakan <span class="nw">Wi-Fi</span> iPhone saat motor menyala.</p></details>
+    <details><summary>CarPlay terputus saat berkendara</summary>
+      <p>Biarkan NConnect berjalan di latar belakang dan Mode Daya Rendah mati. Jika memakai router, letakkan dekat ponsel dan di pita 5&nbsp;GHz.</p></details>
+    <p style="margin-top:12px">Masih bermasalah? Di NConnect buka Pengaturan › Dukungan › <b>Kirim laporan bug</b> dan kirim kode laporannya di <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> kami.</p>
+  </section>
+
+</div>
+<!-- ============================== DE ============================== -->
+<div data-l="de">
+  <div class="eyebrow">Anleitung · Android&nbsp;Auto und Apple&nbsp;CarPlay</div>
+  <h1>Android&nbsp;Auto und Apple&nbsp;CarPlay im Display einschalten</h1>
+  <p class="lead">NConnect bringt Android&nbsp;Auto (Android-Handys) und Apple&nbsp;CarPlay (iPhone) auf das originale TFT, ohne externe Box. Hier steht, wie du beides einschaltest, welche Motorräder es unterstützen, die Tasten am Motorrad und die Fehlerbehebung.</p>
+  <div class="toc"><a href="#de-1">1. Modelle</a><a href="#de-2">2. Android&nbsp;Auto</a><a href="#de-3">3. Tasten</a><a href="#de-4">4. CarPlay</a><a href="#de-5">5. WLAN 5&nbsp;GHz</a><a href="#de-6">6. Probleme</a></div>
+
+  <section class="box" id="de-1">
+    <h2>1. Welche Motorräder es unterstützen</h2>
+    <table class="keys">
+      <thead><tr><th>Motorräder</th><th>Android&nbsp;Auto</th><th>Apple&nbsp;CarPlay</th></tr></thead>
+      <tr><td>TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+, Niken&nbsp;GT</td><td data-c="Android Auto">Ja</td><td data-c="Apple CarPlay">Ja, über das Display-WLAN</td></tr>
+      <tr><td>XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</td><td data-c="Android Auto">Ja</td><td data-c="Apple CarPlay">Test, braucht 5-GHz-WLAN am Motorrad</td></tr>
+      <tr><td>BMW 10,25"-Display</td><td data-c="Android Auto">Ja</td><td data-c="Apple CarPlay">Ja, über das Display-WLAN</td></tr>
+      <tr><td>Zontes, CFMOTO</td><td data-c="Android Auto">Ja</td><td data-c="Apple CarPlay">Ja, über das Display-WLAN</td></tr>
+      <tr><td>QJMotor, Benelli TRK, Brixton, Morbidelli, Moto&nbsp;Morini</td><td data-c="Android Auto">Ja</td><td data-c="Apple CarPlay">Ja, über das Display-WLAN</td></tr>
+      <tr><td>WMoto</td><td data-c="Android Auto">Ja</td><td data-c="Apple CarPlay">Test, braucht 5-GHz-WLAN am Motorrad</td></tr>
+      <tr><td>KOVE, VOGE, Suzuki, Ducati, Kawasaki</td><td data-c="Android Auto">Ja</td><td data-c="Apple CarPlay">Noch nicht</td></tr>
+      <tr><td>NVX&nbsp;155, Aerox&nbsp;155</td><td data-c="Android Auto">Noch nicht</td><td data-c="Apple CarPlay">Noch nicht</td></tr>
+    </table>
+    <p>Zuerst muss sich das Motorrad wie gewohnt mit NConnect verbinden: siehe die Anleitung deines Motorrads in den Links unten auf der Seite.</p>
+  </section>
+
+  <section class="box" id="de-2">
+    <h2>2. Android&nbsp;Auto einschalten (Android-Handy)</h2>
+    <p>Tippe auf dem NConnect-Startbildschirm auf die Kachel <b>Android&nbsp;Auto</b>, um es einzuschalten. Die App öffnet <b>Android&nbsp;Auto öffnen</b>; führe diese Schritte einmal aus:</p>
+    <ol class="steps">
+      <li><b>Android&nbsp;Auto</b> aus Google Play installieren oder aktualisieren (17.9 oder neuer). Viele Handys haben nur eine Stub-Version: Du musst trotzdem auf Aktualisieren tippen.</li>
+      <li>Android&nbsp;Auto öffnen (Button <b>Android&nbsp;Auto öffnen</b>), nach unten scrollen, 10-mal auf <b>Version</b> tippen und den Entwicklermodus akzeptieren.</li>
+      <li>Oben rechts auf <b>⋮</b> › <b>Head-Unit-Server starten</b> tippen.</li>
+      <li>Zurück zu NConnect und auf <b>Mit Motorrad verbinden</b> tippen. Das Display zeigt „Android&nbsp;Auto“ und öffnet nach einigen Sekunden die Karte.</li>
+    </ol>
+    <p>Nach einem Neustart des Handys oder einer fehlgeschlagenen Verbindung schaltet Android&nbsp;Auto den Head-Unit-Server ab: Schritt 3 wiederholen. Die Karte auf dem Startbildschirm zeigt, welcher Schritt fehlt. Zum Ausschalten erneut auf die Kachel Android&nbsp;Auto tippen.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/guides/aa_de_tiles.webp" width="600" height="255" alt="Kachel Android Auto auf dem NConnect-Startbildschirm" loading="lazy"><figcaption>Die Kachel Android&nbsp;Auto auf dem Startbildschirm (an).</figcaption></figure>
+      <figure class="shot"><img src="assets/guides/aa_de_guide.webp" width="600" height="1518" alt="Dialog Android Auto öffnen in NConnect" loading="lazy"><figcaption>Android&nbsp;Auto öffnen: 4 Schritte und die Tasten am Motorrad.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="de-3">
+    <h2>3. Tasten am Motorrad in Android&nbsp;Auto</h2>
+    <ul class="dots">
+      <li><b>XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9</b>: Auf / Ab wechseln zwischen Einträgen · Ab doppelt: wählen · Auf doppelt: zurück. Karte, Startbildschirm, Musik, Kartenzoom: Taste OK › Navigation › Favoriten.</li>
+      <li><b>TMAX, Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>: HOME am Display 1 Sekunde halten. Auf / Ab bewegen · OK wählt · Auf halten: zurück · Ab halten: Menü (Kartenzoom, aktuelle Wiedergabe, Assistent, Karte, Musik, Startbildschirm).</li>
+      <li><b>Andere Marken</b>: dieselben Tasten wie für die NConnect-Karte. Der Button <b>Bedienung</b> auf der Verbindungskarte zeigt immer die Tasten deines Motorrads.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="de-4">
+    <h2>4. Apple&nbsp;CarPlay einschalten (iPhone)</h2>
+    <ol class="steps">
+      <li><b>Siri</b> einschalten (Einstellungen › Siri), CarPlay in der Bildschirmzeit nicht sperren und NConnect <b>Lokales Netzwerk</b> und mobile Daten erlauben.</li>
+      <li>Das Motorrad einmal wie gewohnt mit NConnect verbinden.</li>
+      <li>Auf dem NConnect-Startbildschirm auf die Kachel <b>CarPlay</b> › <b>Online-MFi-Aktivierung</b> tippen.</li>
+      <li>Motorräder mit Display-WLAN: warten, bis das iPhone im Display-WLAN ist, auf <b>Aus Motorrad-QR übernehmen</b> tippen (oder einmal eingeben), dann <b>CarPlay aktivieren</b>.</li>
+      <li>Wenn iOS fragt, ob CarPlay bei gesperrtem Handy erlaubt ist: <b>Erlauben</b>. Apps unter iPhone-Einstellungen › Allgemein › CarPlay anordnen.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="de-5">
+    <h2>5. Motorräder ohne 5-GHz-WLAN</h2>
+    <p>iOS verlangt, dass CarPlay ständig über 5-GHz-WLAN läuft. XMAX, NMAX, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 und WMoto haben nur Bluetooth oder 2,4-GHz-WLAN, daher ist CarPlay dort ein Test: Nimm einen mobilen 5-GHz-WLAN-Router oder ein zweites Handy mit 5-GHz-Hotspot mit.</p>
+    <ul class="dots">
+      <li>Router ohne SIM: auf dem iPhone eine statische IP setzen und das Feld Router leer lassen, damit das iPhone weiter <span class="nw">4G/5G</span> nutzt.</li>
+      <li>Android&nbsp;Auto braucht auf diesen Motorrädern kein Zusatzgerät.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="de-6">
+    <h2>6. Fehlerbehebung</h2>
+    <details><summary>Das Display zeigt „Android&nbsp;Auto“, aber keine Karte</summary>
+      <p>Android&nbsp;Auto öffnen › ⋮ › Head-Unit-Server starten (Schritt 3), dann erneut Mit Motorrad verbinden tippen. Prüfen, ob Android&nbsp;Auto über Google Play aktuell ist.</p></details>
+    <details><summary>Kein Eintrag Head-Unit-Server starten</summary>
+      <p>Der Entwicklermodus ist aus: In Android&nbsp;Auto nach unten scrollen und 10-mal auf Version tippen.</p></details>
+    <details><summary>Die CarPlay-Kachel meldet kein 5-GHz-WLAN</summary>
+      <p>Prüfen, ob das iPhone im Display-WLAN (oder im mitgeführten 5-GHz-Router) ist, nicht in einem 2,4-GHz-Netz. iPhone-WLAN bei eingeschaltetem Motorrad aus- und wieder einschalten.</p></details>
+    <details><summary>CarPlay bricht während der Fahrt ab</summary>
+      <p>NConnect im Hintergrund laufen lassen und den Stromsparmodus ausschalten. Einen mitgeführten Router nah am Handy und im 5-GHz-Band betreiben.</p></details>
+    <p style="margin-top:12px">Kommst du nicht weiter? In NConnect unter Einstellungen › Support › <b>Fehlerbericht senden</b> und den Code in unserem <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> posten.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="ios-install.html">iPhone</a>
+  <a href="bmw.html">BMW</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="nvx-aerox.html">NVX / Aerox</a>
+  <a href="tmax-tracer.html">TMAX / Tracer</a>
+  <a href="zontes.html">Zontes</a>
+  <a href="cfmoto.html">CFMOTO</a>
+  <a href="carbit.html">QJMotor / Benelli / KOVE…</a>
+  <a href="myspin.html">Suzuki / Ducati / Kawasaki</a>
+  <a href="android-auto-carplay.html">Android Auto / CarPlay</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll(".langs button");
+  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  set(document.documentElement.dataset.lang);
+})();
+</script>
+</body>
+</html>

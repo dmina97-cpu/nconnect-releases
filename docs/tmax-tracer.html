@@ -64,36 +64,36 @@ table.keys td{color:#d8dce8}
 .faq details p,.faq details ul{margin-top:8px}
 .footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
 [data-l]{display:none}
-html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="it"] [data-l="it"],html[data-lang="fr"] [data-l="fr"]{display:block}
-</style>
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="es"] [data-l="es"],html[data-lang="it"] [data-l="it"],html[data-lang="pt"] [data-l="pt"],html[data-lang="fr"] [data-l="fr"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
 <script>
-(function(){var L=['vi', 'en', 'it', 'fr'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+(function(){var L=['vi', 'en', 'es', 'it', 'pt', 'fr'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
 </script>
 </head>
 <body>
 <div class="wrap">
 <nav>
   <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
-  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="it">IT</button><button data-set="fr">FR</button></div>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="es">ES</button><button data-set="it">IT</button><button data-set="pt">PT</button><button data-set="fr">FR</button></div>
 </nav>
 
 <!-- ============================== VI ============================== -->
 <div data-l="vi">
   <div class="eyebrow">Hướng dẫn · Yamaha TMAX&nbsp;560 · Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</div>
   <h1>Dùng NConnect trên TMAX&nbsp;560 và Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</h1>
-  <p class="lead">Từ lúc cài app đến khi bản đồ hiện trên đồng hồ, cho cả Android và iPhone, kèm các điểm cần lưu ý. Bản đồ đi qua Wi-Fi của xe hoặc cáp USB, mượt tới 30 khung hình mỗi giây.</p>
+  <p class="lead">Từ lúc cài app đến khi bản đồ hiện trên đồng hồ, cho cả Android và iPhone, kèm các điểm cần lưu ý. Bản đồ đi qua <span class="nw">Wi-Fi</span> của xe hoặc cáp USB, mượt tới 30 khung hình mỗi giây.</p>
   <div class="toc"><a href="#vi-0">0. Xe nào dùng được</a><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Lần đầu (Android)</a><a href="#vi-3">3. Lần đầu (iPhone)</a><a href="#vi-4">4. Mỗi lần đi</a><a href="#vi-5">5. Phím tay lái</a><a href="#vi-6">6. Android&nbsp;Auto · CarPlay</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
 
   <section class="box" id="vi-0">
     <h2>0. Xe nào dùng được, đời xe nào</h2>
     <ul class="dots">
-      <li><b>TMAX&nbsp;560</b> (đồng hồ TFT, có MyRide-Link / Y-Connect), <b>Tracer&nbsp;9&nbsp;GT</b> và <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
-      <li><b>Tracer&nbsp;9 bản thường không dùng được</b>: đồng hồ không có Wi-Fi và kênh chiếu hình.</li>
+      <li><b>TMAX&nbsp;560</b> (đồng hồ TFT, có MyRide-Link / <span class="nw">Y-Connect</span>), <b>Tracer&nbsp;9&nbsp;GT</b> và <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
+      <li><b>Tracer&nbsp;9 bản thường không dùng được</b>: đồng hồ không có <span class="nw">Wi-Fi</span> và kênh chiếu hình.</li>
     </ul>
     <p>Có hai đời xe, cách nối lần đầu khác nhau. Xem trên đồng hồ: <span class="path">Applications › Settings › Connections</span>.</p>
     <div class="state">
-      <div class="a"><b>Đời 2022 – 2024</b>Có mục <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. Bluetooth của xe tên <b>LB#…</b>. Lần đầu làm đủ 3 bước: ghép Bluetooth → MyRide Link → Wi-Fi hoặc USB.</div>
-      <div class="g"><b>Đời 2025 – 2027</b>Không có mục Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. Bluetooth của xe tên <b>YCCU_…</b> hoặc <b>YSCCU_…</b>. Chỉ ghép Bluetooth một lần rồi sang Wi-Fi hoặc USB.</div>
+      <div class="a"><b>Đời 2022 – 2024</b>Có mục <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. Bluetooth của xe tên <b>LB#…</b>. Lần đầu làm đủ 3 bước: ghép Bluetooth → MyRide&nbsp;Link → <span class="nw">Wi-Fi</span> hoặc USB.</div>
+      <div class="g"><b>Đời 2025 – 2027</b>Không có mục Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. Bluetooth của xe tên <b><span class="nw">YCCU_…</span></b> hoặc <b>YSCCU_…</b>. Chỉ ghép Bluetooth một lần rồi sang <span class="nw">Wi-Fi</span> hoặc USB.</div>
     </div>
   </section>
 
@@ -113,21 +113,21 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>2. Lần đầu trên Android</h2>
     <p>Lần đầu bấm <b>Kết nối với xe</b>, app tự mở <b>Hướng dẫn kết nối lần đầu</b> có dấu tích cho từng bước. Các bước:</p>
     <ol class="steps">
-      <li><b>Xoá kết nối cũ</b> (từ Y-Connect, MyRide-Link hay lần ghép trước).<br>Điện thoại: Cài đặt › Bluetooth, chạm ⚙ cạnh LB#… / YCCU_… › Huỷ ghép đôi; Cài đặt › Wi-Fi, nếu có mạng LB#… thì chạm vào › <b>Quên</b>.<br>Trên xe: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, xoá điện thoại này.</li>
-      <li><b>Ghép Bluetooth.</b> Bật xe. Trên đồng hồ vào <span class="path">Applications › Settings › Connections › Bluetooth</span>, đánh dấu Bluetooth rồi chọn <b>Make&nbsp;system&nbsp;discoverable</b>. Trên điện thoại vào Cài đặt › Bluetooth, chọn LB#… / YCCU_…. So mã PIN trên điện thoại với số trên đồng hồ, xác nhận ở cả hai bên.</li>
-      <li><b>Chỉ đời 2022 – 2024: xác thực MyRide Link.</b> Bấm <b>Kết nối với xe</b> trong NConnect trước, rồi trên đồng hồ chọn <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect phải nối trong <b>60&nbsp;giây</b>; quá thời gian thì chọn lại mục này. <b>Chưa vào Wi-Fi của xe ở bước này</b>: vào sớm thì xe cắt Bluetooth.</li>
-      <li><b>Wi-Fi của xe.</b> Trên đồng hồ vào <span class="path">Applications › Settings › Connections › Wi-Fi&nbsp;hotspot</span>, bật điểm phát. Tên mạng LB#…, mật khẩu hiện ở đó. Nhập mật khẩu vào ô trong hướng dẫn của NConnect: app tự vào Wi-Fi của xe, Android hỏi một lần, chọn LB#… › <b>Kết nối</b>. Internet vẫn đi qua 4G/5G.<br><b>Hoặc cáp USB:</b> chọn <b>Cáp USB</b> ở Trang chủ và cắm cáp có truyền dữ liệu vào cổng USB của xe, bỏ qua bước Wi-Fi.</li>
+      <li><b>Xoá kết nối cũ</b> (từ <span class="nw">Y-Connect</span>, MyRide-Link hay lần ghép trước).<br>Điện thoại: Cài đặt › Bluetooth, chạm ⚙ cạnh LB#… / <span class="nw">YCCU_…</span> › Huỷ ghép đôi; Cài đặt › <span class="nw">Wi-Fi</span>, nếu có mạng LB#… thì chạm vào › <b>Quên</b>.<br>Trên xe: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, xoá điện thoại này.</li>
+      <li><b>Ghép Bluetooth.</b> Bật xe. Trên đồng hồ vào <span class="path">Applications › Settings › Connections › Bluetooth</span>, đánh dấu Bluetooth rồi chọn <b>Make&nbsp;system&nbsp;discoverable</b>. Trên điện thoại vào Cài đặt › Bluetooth, chọn LB#… / <span class="nw">YCCU_…</span>. So mã PIN trên điện thoại với số trên đồng hồ, xác nhận ở cả hai bên.</li>
+      <li><b>Chỉ đời 2022 – 2024: xác thực MyRide&nbsp;Link.</b> Bấm <b>Kết nối với xe</b> trong NConnect trước, rồi trên đồng hồ chọn <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect phải nối trong <b>60&nbsp;giây</b>; quá thời gian thì chọn lại mục này. <b>Chưa vào <span class="nw">Wi-Fi</span> của xe ở bước này</b>: vào sớm thì xe cắt Bluetooth.</li>
+      <li><b><span class="nw">Wi-Fi</span> của xe.</b> Trên đồng hồ vào <span class="path">Applications › Settings › Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot</span>, bật điểm phát. Tên mạng LB#…, mật khẩu hiện ở đó. Nhập mật khẩu vào ô trong hướng dẫn của NConnect: app tự vào <span class="nw">Wi-Fi</span> của xe, Android hỏi một lần, chọn LB#… › <b>Kết nối</b>. Internet vẫn đi qua <span class="nw">4G/5G</span>.<br><b>Hoặc cáp USB:</b> chọn <b>Cáp USB</b> ở Trang chủ và cắm cáp có truyền dữ liệu vào cổng USB của xe, bỏ qua bước <span class="nw">Wi-Fi</span>.</li>
       <li><b>Bản đồ lên đồng hồ:</b> trên đồng hồ <b>giữ HOME 1&nbsp;giây</b>. Bản đồ NConnect hiện lên.</li>
     </ol>
-    <p>Thẻ trên Trang chủ hiện từng bước (Bluetooth, Xác thực, Wi-Fi, Bản đồ) với trạng thái và việc cần làm tiếp.</p>
+    <p>Thẻ trên Trang chủ hiện từng bước (Bluetooth, Xác thực, <span class="nw">Wi-Fi</span>, Bản đồ) với trạng thái và việc cần làm tiếp.</p>
   </section>
 
   <section class="box" id="vi-3">
     <h2>3. Lần đầu trên iPhone</h2>
     <ol class="steps">
-      <li>Lần đầu nối xe <b>một lần bằng app của hãng</b>: MyRide-Link (đời 2022 – 2024) hoặc Y-Connect (đời 2025 – 2027). Xong có thể xoá app đó.</li>
-      <li>Bật xe, bật Wi-Fi&nbsp;hotspot trên đồng hồ (như bước 4 ở trên). Vào Cài đặt iPhone › Wi-Fi, chọn mạng <b>LB#…</b>, nhập mật khẩu hiện trên đồng hồ. Đồng hồ không phát Internet nên iPhone vẫn dùng 4G/5G (nếu iOS hỏi, chọn tiếp tục dùng Wi-Fi).</li>
-      <li>Muốn iPhone tự vào Wi-Fi của xe mỗi lần: trong NConnect lưu tên Wi-Fi (LB#…) và mật khẩu ở mục <b>Wi-Fi đồng hồ xe (tự động nối &amp; giữ 5G)</b> (nút <b>Đọc Wi-Fi</b> tự điền tên khi đang nối LB#…).</li>
+      <li>Lần đầu nối xe <b>một lần bằng app của hãng</b>: MyRide-Link (đời 2022 – 2024) hoặc <span class="nw">Y-Connect</span> (đời 2025 – 2027). Xong có thể xoá app đó.</li>
+      <li>Bật xe, bật <span class="nw">Wi-Fi</span>&nbsp;hotspot trên đồng hồ (như bước 4 ở trên). Vào Cài đặt iPhone › <span class="nw">Wi-Fi</span>, chọn mạng <b>LB#…</b>, nhập mật khẩu hiện trên đồng hồ. Đồng hồ không phát Internet nên iPhone vẫn dùng <span class="nw">4G/5G</span> (nếu iOS hỏi, chọn tiếp tục dùng <span class="nw">Wi-Fi</span>).</li>
+      <li>Muốn iPhone tự vào <span class="nw">Wi-Fi</span> của xe mỗi lần: trong NConnect lưu tên <span class="nw">Wi-Fi</span> (LB#…) và mật khẩu ở mục <b><span class="nw">Wi-Fi</span> đồng hồ xe (tự động nối &amp; giữ 5G)</b> (nút <b>Đọc <span class="nw">Wi-Fi</span></b> tự điền tên khi đang nối LB#…).</li>
       <li>Ở Trang chủ bấm <b>Kết nối với xe</b>, rồi trên đồng hồ <b>giữ HOME 1&nbsp;giây</b>.</li>
       <li>Dùng cáp: cắm iPhone vào cổng USB của xe bằng cáp có truyền dữ liệu, bấm Kết nối với xe, giữ HOME.</li>
     </ol>
@@ -137,7 +137,7 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. Mỗi lần đi</h2>
     <ol class="steps">
       <li>Bật xe, mở NConnect, bấm <b>Kết nối với xe</b> (hoặc bật <b>Tự kết nối khi bật xe</b> ở Trang chủ để khỏi bấm).</li>
-      <li>Chờ app nối Bluetooth và Wi-Fi (hoặc cắm cáp USB).</li>
+      <li>Chờ app nối Bluetooth và <span class="nw">Wi-Fi</span> (hoặc cắm cáp USB).</li>
       <li>Trên đồng hồ <b>giữ HOME 1&nbsp;giây</b> để chuyển sang bản đồ NConnect. Đây là thao tác bình thường của xe, không phải lỗi.</li>
     </ol>
   </section>
@@ -174,36 +174,36 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     </tbody></table>
     <p>Có thêm 2 tuỳ chọn ở Cài đặt › Bản đồ trên đồng hồ › Nâng cao: <b>Giao diện Android&nbsp;Auto chữ lớn</b> và <b>Mở thẳng bản đồ toàn màn hình</b>.</p>
     <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
-    <p>Khi iPhone đã vào Wi-Fi LB#… của xe, trên Trang chủ NConnect bấm ô <b>CarPlay</b> và làm theo các bước trong app. CarPlay hiện trên đồng hồ và điều khiển bằng phím tay lái.</p>
+    <p>Khi iPhone đã vào <span class="nw">Wi-Fi</span> LB#… của xe, trên Trang chủ NConnect bấm ô <b>CarPlay</b> và làm theo các bước trong app. CarPlay hiện trên đồng hồ và điều khiển bằng phím tay lái.</p>
   </section>
 
   <section class="box" id="vi-7">
     <h2>7. Các điểm cần lưu ý</h2>
     <ul class="dots">
-      <li><b>Không bỏ bước Bluetooth</b>, kể cả khi chỉ dùng Wi-Fi hay USB: xe cần ghép Bluetooth mới mở kênh hình. Đời 2022 – 2024 phải làm thêm bước MyRide Link lần đầu.</li>
-      <li><b>Android: không vào mạng LB#… từ Cài đặt Wi-Fi của máy.</b> Vào từ đó thì cả máy đi qua Wi-Fi của xe (không có Internet), bản đồ và tìm đường không tải được. Đã lỡ vào thì chạm LB#… › <b>Quên</b>, để NConnect tự vào.</li>
-      <li><b>Đóng app MyRide-Link / Y-Connect</b> khi dùng NConnect: các app này tự bật khi xe nối Bluetooth và giành kết nối.</li>
+      <li><b>Không bỏ bước Bluetooth</b>, kể cả khi chỉ dùng <span class="nw">Wi-Fi</span> hay USB: xe cần ghép Bluetooth mới mở kênh hình. Đời 2022 – 2024 phải làm thêm bước MyRide&nbsp;Link lần đầu.</li>
+      <li><b>Android: không vào mạng LB#… từ Cài đặt <span class="nw">Wi-Fi</span> của máy.</b> Vào từ đó thì cả máy đi qua <span class="nw">Wi-Fi</span> của xe (không có Internet), bản đồ và tìm đường không tải được. Đã lỡ vào thì chạm LB#… › <b>Quên</b>, để NConnect tự vào.</li>
+      <li><b>Đóng app MyRide-Link / <span class="nw">Y-Connect</span></b> khi dùng NConnect: các app này tự bật khi xe nối Bluetooth và giành kết nối.</li>
       <li><b>Giữ HOME 1&nbsp;giây</b> mỗi lần để hiện NConnect là cách của xe, không phải lỗi.</li>
-      <li>Xe phát Wi-Fi <b>5&nbsp;GHz</b>: điện thoại phải thấy mạng LB#… trong danh sách Wi-Fi.</li>
+      <li>Xe phát <span class="nw">Wi-Fi</span> <b>5&nbsp;GHz</b>: điện thoại phải thấy mạng LB#… trong danh sách <span class="nw">Wi-Fi</span>.</li>
       <li>Không muốn nhạc / cuộc gọi phát qua xe: Cài đặt › Bluetooth, chạm ⚙ cạnh LB#… và tắt cả <b>Âm thanh nội dung</b> lẫn <b>Cuộc gọi</b>. Bản đồ, phím và thông báo vẫn chạy.</li>
-      <li>Điện thoại vẫn dùng 4G/5G cho Internet khi đang nối Wi-Fi của xe.</li>
+      <li>Điện thoại vẫn dùng <span class="nw">4G/5G</span> cho Internet khi đang nối <span class="nw">Wi-Fi</span> của xe.</li>
     </ul>
   </section>
 
   <section class="box faq" id="vi-8">
     <h2>8. Gỡ rối</h2>
     <details><summary>Đồng hồ báo Connection error (đời 2022 – 2024)</summary>
-      <p>Đóng hẳn app của hãng (MyRide-Link / Y-Connect), bấm Kết nối với xe trong NConnect, rồi chọn lại <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> trên đồng hồ trong vòng 60&nbsp;giây.</p></details>
-    <details><summary>Xe cắt Bluetooth, app báo "máy đang ở Wi-Fi LB#"</summary>
-      <p>Máy vào Wi-Fi của xe quá sớm. Vào Cài đặt › Wi-Fi, chạm LB#… › Quên, rồi kết nối lại.</p></details>
+      <p>Đóng hẳn app của hãng (MyRide-Link / <span class="nw">Y-Connect</span>), bấm Kết nối với xe trong NConnect, rồi chọn lại <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> trên đồng hồ trong vòng 60&nbsp;giây.</p></details>
+    <details><summary>Xe cắt Bluetooth, app báo "máy đang ở <span class="nw">Wi-Fi</span> LB#"</summary>
+      <p>Máy vào <span class="nw">Wi-Fi</span> của xe quá sớm. Vào Cài đặt › <span class="nw">Wi-Fi</span>, chạm LB#… › Quên, rồi kết nối lại.</p></details>
     <details><summary>Cả máy mất Internet khi đi xe</summary>
-      <p>Máy đang vào LB#… bằng Cài đặt Wi-Fi. Chạm LB#… › Quên; NConnect tự vào và giữ Internet qua 4G/5G.</p></details>
+      <p>Máy đang vào LB#… bằng Cài đặt <span class="nw">Wi-Fi</span>. Chạm LB#… › Quên; NConnect tự vào và giữ Internet qua <span class="nw">4G/5G</span>.</p></details>
     <details><summary>Đã nối nhưng đồng hồ không hiện bản đồ</summary>
       <p>Giữ HOME 1&nbsp;giây trên đồng hồ. Nếu vẫn không: Ngắt rồi Kết nối lại trong app.</p></details>
     <details><summary>Lâu không xác thực được / không nối được</summary>
-      <ul class="dots"><li>Tắt khoá xe 10&nbsp;giây rồi bật lại.</li><li>Đóng app MyRide-Link / Y-Connect; tắt Bluetooth của điện thoại khác từng ghép với xe.</li><li>Vẫn không được: làm lại từ bước 1 (Xoá kết nối cũ).</li></ul></details>
+      <ul class="dots"><li>Tắt khoá xe 10&nbsp;giây rồi bật lại.</li><li>Đóng app MyRide-Link / <span class="nw">Y-Connect</span>; tắt Bluetooth của điện thoại khác từng ghép với xe.</li><li>Vẫn không được: làm lại từ bước 1 (Xoá kết nối cũ).</li></ul></details>
     <details><summary>Không thấy mạng LB#…</summary>
-      <p>Bật Wi-Fi&nbsp;hotspot trên đồng hồ (Connections › Wi-Fi&nbsp;hotspot). Máy không thấy mạng 5&nbsp;GHz của xe thì gửi báo cáo lỗi.</p></details>
+      <p>Bật <span class="nw">Wi-Fi</span>&nbsp;hotspot trên đồng hồ (Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot). Máy không thấy mạng 5&nbsp;GHz của xe thì gửi báo cáo lỗi.</p></details>
     <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b>, rồi báo mã báo cáo trên <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> hoặc nhóm cộng đồng.</p>
   </section>
 
@@ -212,19 +212,19 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
 <div data-l="en">
   <div class="eyebrow">Guide · Yamaha TMAX&nbsp;560 · Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</div>
   <h1>Using NConnect on the TMAX&nbsp;560 and Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</h1>
-  <p class="lead">From installing the app to the map on your dash, on Android and iPhone, with the things to watch out for. The map travels over the bike's Wi-Fi or a USB cable, smooth up to 30 frames per second.</p>
+  <p class="lead">From installing the app to the map on your dash, on Android and iPhone, with the things to watch out for. The map travels over the bike's <span class="nw">Wi-Fi</span> or a USB cable, smooth up to 30 frames per second.</p>
   <div class="toc"><a href="#en-0">0. Which bikes</a><a href="#en-1">1. Install</a><a href="#en-2">2. First time (Android)</a><a href="#en-3">3. First time (iPhone)</a><a href="#en-4">4. Every ride</a><a href="#en-5">5. Handlebar keys</a><a href="#en-6">6. Android&nbsp;Auto · CarPlay</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
 
   <section class="box" id="en-0">
     <h2>0. Which bikes, which generation</h2>
     <ul class="dots">
-      <li><b>TMAX&nbsp;560</b> (TFT dash with MyRide-Link / Y-Connect), <b>Tracer&nbsp;9&nbsp;GT</b> and <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
-      <li><b>The standard Tracer&nbsp;9 does not work</b>: its dash has no Wi-Fi or screen projection.</li>
+      <li><b>TMAX&nbsp;560</b> (TFT dash with MyRide-Link / <span class="nw">Y-Connect</span>), <b>Tracer&nbsp;9&nbsp;GT</b> and <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
+      <li><b>The standard Tracer&nbsp;9 does not work</b>: its dash has no <span class="nw">Wi-Fi</span> or screen projection.</li>
     </ul>
     <p>There are two generations, with a different first connection. Check on the dash: <span class="path">Applications › Settings › Connections</span>.</p>
     <div class="state">
-      <div class="a"><b>2022 – 2024</b>Has <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. The bike's Bluetooth is called <b>LB#…</b>. First time: 3 steps, Bluetooth pairing → MyRide Link → Wi-Fi or USB.</div>
-      <div class="g"><b>2025 – 2027</b>No Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link item. The bike's Bluetooth is <b>YCCU_…</b> or <b>YSCCU_…</b>. Pair Bluetooth once, then Wi-Fi or USB.</div>
+      <div class="a"><b>2022 – 2024</b>Has <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. The bike's Bluetooth is called <b>LB#…</b>. First time: 3 steps, Bluetooth pairing → MyRide&nbsp;Link → <span class="nw">Wi-Fi</span> or USB.</div>
+      <div class="g"><b>2025 – 2027</b>No Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link item. The bike's Bluetooth is <b><span class="nw">YCCU_…</span></b> or <b>YSCCU_…</b>. Pair Bluetooth once, then <span class="nw">Wi-Fi</span> or USB.</div>
     </div>
   </section>
 
@@ -244,21 +244,21 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>2. First time on Android</h2>
     <p>The first time you tap <b>Connect to bike</b>, the app opens a first-connection guide that ticks off each step:</p>
     <ol class="steps">
-      <li><b>Remove old links</b> (from Y-Connect, MyRide-Link or an earlier pairing).<br>Phone: Settings › Bluetooth, ⚙ next to LB#… / YCCU_… › Unpair; Settings › Wi-Fi, if LB#… is there tap it › <b>Forget</b>.<br>Bike: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, delete this phone.</li>
-      <li><b>Pair Bluetooth.</b> Switch the bike on. On the dash open <span class="path">Applications › Settings › Connections › Bluetooth</span>, tick Bluetooth and choose <b>Make&nbsp;system&nbsp;discoverable</b>. On the phone open Settings › Bluetooth and pick LB#… / YCCU_…. Check the PIN matches the number on the dash and confirm on both.</li>
-      <li><b>2022 – 2024 only: MyRide Link.</b> Tap <b>Connect to bike</b> in NConnect first, then on the dash choose <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect must connect within <b>60&nbsp;seconds</b>; if time runs out, choose the item again. <b>Do not join the bike's Wi-Fi yet</b>: joining early makes the bike drop Bluetooth.</li>
-      <li><b>The bike's Wi-Fi.</b> On the dash open <span class="path">Applications › Settings › Connections › Wi-Fi&nbsp;hotspot</span> and turn it on. The network is LB#…, the password is shown there. Type the password in NConnect's guide: the app joins the bike's Wi-Fi itself; Android asks once, choose LB#… › <b>Connect</b>. Internet stays on 4G/5G.<br><b>Or a USB cable:</b> choose <b>USB cable</b> on Home and plug a data cable into the bike's USB port; skip the Wi-Fi step.</li>
+      <li><b>Remove old links</b> (from <span class="nw">Y-Connect</span>, MyRide-Link or an earlier pairing).<br>Phone: Settings › Bluetooth, ⚙ next to LB#… / <span class="nw">YCCU_…</span> › Unpair; Settings › <span class="nw">Wi-Fi</span>, if LB#… is there tap it › <b>Forget</b>.<br>Bike: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, delete this phone.</li>
+      <li><b>Pair Bluetooth.</b> Switch the bike on. On the dash open <span class="path">Applications › Settings › Connections › Bluetooth</span>, tick Bluetooth and choose <b>Make&nbsp;system&nbsp;discoverable</b>. On the phone open Settings › Bluetooth and pick LB#… / <span class="nw">YCCU_…</span>. Check the PIN matches the number on the dash and confirm on both.</li>
+      <li><b>2022 – 2024 only: MyRide&nbsp;Link.</b> Tap <b>Connect to bike</b> in NConnect first, then on the dash choose <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect must connect within <b>60&nbsp;seconds</b>; if time runs out, choose the item again. <b>Do not join the bike's <span class="nw">Wi-Fi</span> yet</b>: joining early makes the bike drop Bluetooth.</li>
+      <li><b>The bike's <span class="nw">Wi-Fi</span>.</b> On the dash open <span class="path">Applications › Settings › Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot</span> and turn it on. The network is LB#…, the password is shown there. Type the password in NConnect's guide: the app joins the bike's <span class="nw">Wi-Fi</span> itself; Android asks once, choose LB#… › <b>Connect</b>. Internet stays on <span class="nw">4G/5G</span>.<br><b>Or a USB cable:</b> choose <b>USB cable</b> on Home and plug a data cable into the bike's USB port; skip the <span class="nw">Wi-Fi</span> step.</li>
       <li><b>Map on the dash:</b> <b>hold HOME for 1&nbsp;second</b> on the dash. The NConnect map appears.</li>
     </ol>
-    <p>The card on Home shows every step (Bluetooth, authentication, Wi-Fi, map) with its state and what to do next.</p>
+    <p>The card on Home shows every step (Bluetooth, authentication, <span class="nw">Wi-Fi</span>, map) with its state and what to do next.</p>
   </section>
 
   <section class="box" id="en-3">
     <h2>3. First time on iPhone</h2>
     <ol class="steps">
-      <li>Link the bike <b>once with Yamaha's app</b>: MyRide-Link (2022 – 2024) or Y-Connect (2025 – 2027). You can delete it afterwards.</li>
-      <li>Switch the bike on and turn on the dash's Wi-Fi&nbsp;hotspot (as above). In iPhone Settings › Wi-Fi pick <b>LB#…</b> and type the password shown on the dash. The dash has no Internet, so the iPhone keeps using 4G/5G (if iOS asks, keep using the Wi-Fi).</li>
-      <li>To have the iPhone join the bike's Wi-Fi by itself every time, save the Wi-Fi name (LB#…) and password in NConnect under <b>Dash Wi-Fi (auto-join &amp; keep 5G)</b> (the <b>Read Wi-Fi</b> button fills the name while you are on LB#…).</li>
+      <li>Link the bike <b>once with Yamaha's app</b>: MyRide-Link (2022 – 2024) or <span class="nw">Y-Connect</span> (2025 – 2027). You can delete it afterwards.</li>
+      <li>Switch the bike on and turn on the dash's <span class="nw">Wi-Fi</span>&nbsp;hotspot (as above). In iPhone Settings › <span class="nw">Wi-Fi</span> pick <b>LB#…</b> and type the password shown on the dash. The dash has no Internet, so the iPhone keeps using <span class="nw">4G/5G</span> (if iOS asks, keep using the <span class="nw">Wi-Fi</span>).</li>
+      <li>To have the iPhone join the bike's <span class="nw">Wi-Fi</span> by itself every time, save the <span class="nw">Wi-Fi</span> name (LB#…) and password in NConnect under <b>Dash <span class="nw">Wi-Fi</span> (auto-join &amp; keep 5G)</b> (the <b>Read <span class="nw">Wi-Fi</span></b> button fills the name while you are on LB#…).</li>
       <li>On Home tap <b>Connect to bike</b>, then <b>hold HOME for 1&nbsp;second</b> on the dash.</li>
       <li>With a cable: plug the iPhone into the bike's USB port with a data cable, tap Connect to bike, hold HOME.</li>
     </ol>
@@ -268,7 +268,7 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. Every ride</h2>
     <ol class="steps">
       <li>Switch the bike on, open NConnect, tap <b>Connect to bike</b> (or turn on <b>Connect when the bike is switched on</b> on Home).</li>
-      <li>Wait for Bluetooth and Wi-Fi (or plug in the USB cable).</li>
+      <li>Wait for Bluetooth and <span class="nw">Wi-Fi</span> (or plug in the USB cable).</li>
       <li><b>Hold HOME for 1&nbsp;second</b> on the dash to switch to the NConnect map. That is how the bike works, not a fault.</li>
     </ol>
   </section>
@@ -305,37 +305,168 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     </tbody></table>
     <p>Two more options under Settings › Map on the dash › Advanced: <b>Large Android&nbsp;Auto UI</b> and <b>Open full-screen map at start</b>.</p>
     <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
-    <p>Once the iPhone is on the bike's LB#… Wi-Fi, tap the <b>CarPlay</b> tile on NConnect's Home and follow the steps in the app. CarPlay shows on the dash and works with the handlebar keys.</p>
+    <p>Once the iPhone is on the bike's LB#… <span class="nw">Wi-Fi</span>, tap the <b>CarPlay</b> tile on NConnect's Home and follow the steps in the app. CarPlay shows on the dash and works with the handlebar keys.</p>
   </section>
 
   <section class="box" id="en-7">
     <h2>7. Good to know</h2>
     <ul class="dots">
-      <li><b>Never skip Bluetooth</b>, even if you only use Wi-Fi or USB: the bike opens the video link only for a paired phone. 2022 – 2024 bikes also need the MyRide Link step the first time.</li>
-      <li><b>Android: do not join LB#… from the phone's Wi-Fi settings.</b> Then the whole phone goes through the bike's Wi-Fi (no Internet) and maps and routing cannot load. If you did, tap LB#… › <b>Forget</b> and let NConnect join it.</li>
-      <li><b>Close MyRide-Link / Y-Connect</b> while using NConnect: they start by themselves when the bike connects and take the link.</li>
+      <li><b>Never skip Bluetooth</b>, even if you only use <span class="nw">Wi-Fi</span> or USB: the bike opens the video link only for a paired phone. 2022 – 2024 bikes also need the MyRide&nbsp;Link step the first time.</li>
+      <li><b>Android: do not join LB#… from the phone's <span class="nw">Wi-Fi</span> settings.</b> Then the whole phone goes through the bike's <span class="nw">Wi-Fi</span> (no Internet) and maps and routing cannot load. If you did, tap LB#… › <b>Forget</b> and let NConnect join it.</li>
+      <li><b>Close MyRide-Link / <span class="nw">Y-Connect</span></b> while using NConnect: they start by themselves when the bike connects and take the link.</li>
       <li><b>Holding HOME for 1&nbsp;second</b> to show NConnect is how the bike works, not a fault.</li>
-      <li>The bike's Wi-Fi is <b>5&nbsp;GHz</b>: the phone must see LB#… in its Wi-Fi list.</li>
+      <li>The bike's <span class="nw">Wi-Fi</span> is <b>5&nbsp;GHz</b>: the phone must see LB#… in its <span class="nw">Wi-Fi</span> list.</li>
       <li>Don't want music / calls through the bike: Settings › Bluetooth, ⚙ next to LB#…, turn off both <b>Media audio</b> and <b>Phone calls</b>. Map, keys and notifications keep working.</li>
-      <li>The phone keeps using 4G/5G for Internet while on the bike's Wi-Fi.</li>
+      <li>The phone keeps using <span class="nw">4G/5G</span> for Internet while on the bike's <span class="nw">Wi-Fi</span>.</li>
     </ul>
   </section>
 
   <section class="box faq" id="en-8">
     <h2>8. Troubleshooting</h2>
     <details><summary>The dash says Connection error (2022 – 2024)</summary>
-      <p>Close Yamaha's app (MyRide-Link / Y-Connect) completely, tap Connect to bike in NConnect, then choose <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> on the dash again within 60&nbsp;seconds.</p></details>
-    <details><summary>The bike drops Bluetooth, the app says "phone is on LB# Wi-Fi"</summary>
-      <p>The phone joined the bike's Wi-Fi too early. Settings › Wi-Fi, tap LB#… › Forget, then connect again.</p></details>
+      <p>Close Yamaha's app (MyRide-Link / <span class="nw">Y-Connect</span>) completely, tap Connect to bike in NConnect, then choose <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> on the dash again within 60&nbsp;seconds.</p></details>
+    <details><summary>The bike drops Bluetooth, the app says "phone is on LB# <span class="nw">Wi-Fi</span>"</summary>
+      <p>The phone joined the bike's <span class="nw">Wi-Fi</span> too early. Settings › <span class="nw">Wi-Fi</span>, tap LB#… › Forget, then connect again.</p></details>
     <details><summary>The whole phone loses Internet on the bike</summary>
-      <p>The phone joined LB#… from Wi-Fi settings. Tap LB#… › Forget; NConnect joins it itself and keeps Internet on 4G/5G.</p></details>
+      <p>The phone joined LB#… from <span class="nw">Wi-Fi</span> settings. Tap LB#… › Forget; NConnect joins it itself and keeps Internet on <span class="nw">4G/5G</span>.</p></details>
     <details><summary>Connected, but the dash does not show the map</summary>
       <p>Hold HOME for 1&nbsp;second on the dash. If not: Disconnect and Connect again in the app.</p></details>
     <details><summary>Authentication takes forever / it will not connect</summary>
-      <ul class="dots"><li>Switch the ignition off for 10&nbsp;seconds and on again.</li><li>Close MyRide-Link / Y-Connect; turn off Bluetooth on other phones once paired with the bike.</li><li>Still not: start again from step 1 (remove old links).</li></ul></details>
+      <ul class="dots"><li>Switch the ignition off for 10&nbsp;seconds and on again.</li><li>Close MyRide-Link / <span class="nw">Y-Connect</span>; turn off Bluetooth on other phones once paired with the bike.</li><li>Still not: start again from step 1 (remove old links).</li></ul></details>
     <details><summary>No LB#… network in the list</summary>
-      <p>Turn on the Wi-Fi&nbsp;hotspot on the dash (Connections › Wi-Fi&nbsp;hotspot). If the phone never sees the bike's 5&nbsp;GHz network, send a bug report.</p></details>
+      <p>Turn on the <span class="nw">Wi-Fi</span>&nbsp;hotspot on the dash (Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot). If the phone never sees the bike's 5&nbsp;GHz network, send a bug report.</p></details>
     <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== ES ============================== -->
+<div data-l="es">
+  <div class="eyebrow">Guía · Yamaha TMAX&nbsp;560 · Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</div>
+  <h1>Usar NConnect en la TMAX&nbsp;560 y la Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</h1>
+  <p class="lead">Desde instalar la app hasta el mapa en el tablero, en Android y iPhone, con lo que hay que tener en cuenta. El mapa viaja por el <span class="nw">Wi-Fi</span> de la moto o por un cable USB, fluido hasta 30 imágenes por segundo.</p>
+  <div class="toc"><a href="#es-0">0. Qué motos</a><a href="#es-1">1. Instalar</a><a href="#es-2">2. Primera vez (Android)</a><a href="#es-3">3. Primera vez (iPhone)</a><a href="#es-4">4. Cada salida</a><a href="#es-5">5. Teclas del manillar</a><a href="#es-6">6. Android&nbsp;Auto · CarPlay</a><a href="#es-7">7. A tener en cuenta</a><a href="#es-8">8. Problemas</a></div>
+
+  <section class="box" id="es-0">
+    <h2>0. Qué motos, qué generación</h2>
+    <ul class="dots">
+      <li><b>TMAX&nbsp;560</b> (tablero TFT con MyRide-Link / <span class="nw">Y-Connect</span>), <b>Tracer&nbsp;9&nbsp;GT</b> y <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
+      <li><b>La Tracer&nbsp;9 estándar no funciona</b>: su tablero no tiene <span class="nw">Wi-Fi</span> ni proyección de pantalla.</li>
+    </ul>
+    <p>Hay dos generaciones, con una primera conexión distinta. Míralo en el tablero: <span class="path">Applications › Settings › Connections</span>.</p>
+    <div class="state">
+      <div class="a"><b>2022 – 2024</b>Tiene <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. El Bluetooth de la moto se llama <b>LB#…</b>. Primera vez: 3 pasos, emparejar Bluetooth → MyRide&nbsp;Link → <span class="nw">Wi-Fi</span> o USB.</div>
+      <div class="g"><b>2025 – 2027</b>Sin la opción Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. El Bluetooth de la moto es <b><span class="nw">YCCU_…</span></b> o <b>YSCCU_…</b>. Empareja el Bluetooth una vez, luego <span class="nw">Wi-Fi</span> o USB.</div>
+    </div>
+  </section>
+
+  <section class="box" id="es-1">
+    <h2>1. Instalar la app</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Descarga el APK en <a href="./?lang=es">nconnectapp.com</a>. Si se bloquea: Play Store › tu foto › Play Protect › ⚙ › pausa el análisis de apps un momento (vuelve a activarlo después). Abre el archivo y permite instalar desde esta fuente.</li>
+      <li>Abre NConnect y permite lo que pide: <b>Dispositivos cercanos</b>, <b>Ubicación "Permitir todo el tiempo"</b>, <b>Notificaciones</b>. Desactiva la optimización de batería para NConnect (sobre todo en Samsung, Xiaomi, OPPO, vivo).</li>
+      <li>Elige tu moto: <b>Yamaha</b> › <b>TMAX&nbsp;560</b> (y la generación) o <b>Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>NConnect para iPhone se instala desde un archivo IPA (aún no está en la App Store). Sigue la <a href="ios-install.html">guía de instalación en iPhone</a> (con videos). Permite Bluetooth, Ubicación "Siempre" y <b>Red local</b>, y elige tu moto como arriba.</p>
+  </section>
+
+  <section class="box" id="es-2">
+    <h2>2. Primera vez en Android</h2>
+    <p>La primera vez que tocas <b>Conectar a la moto</b>, la app abre una guía de primera conexión que marca cada paso:</p>
+    <ol class="steps">
+      <li><b>Borra los vínculos antiguos</b> (de <span class="nw">Y-Connect</span>, MyRide-Link o un emparejamiento anterior).<br>Móvil: Ajustes › Bluetooth, ⚙ junto a LB#… / <span class="nw">YCCU_…</span> › Desvincular; Ajustes › <span class="nw">Wi-Fi</span>, si aparece LB#… tócalo › <b>Olvidar</b>.<br>Moto: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, borra este móvil.</li>
+      <li><b>Empareja el Bluetooth.</b> Enciende la moto. En el tablero abre <span class="path">Applications › Settings › Connections › Bluetooth</span>, marca Bluetooth y elige <b>Make&nbsp;system&nbsp;discoverable</b>. En el móvil abre Ajustes › Bluetooth y elige LB#… / <span class="nw">YCCU_…</span>. Comprueba que el PIN coincide con el número del tablero y confirma en ambos.</li>
+      <li><b>Solo 2022 – 2024: MyRide&nbsp;Link.</b> Toca primero <b>Conectar a la moto</b> en NConnect y luego en el tablero elige <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect debe conectar en <b>60&nbsp;segundos</b>; si se acaba el tiempo, elige la opción otra vez. <b>No te unas aún al <span class="nw">Wi-Fi</span> de la moto</b>: hacerlo antes hace que la moto corte el Bluetooth.</li>
+      <li><b>El <span class="nw">Wi-Fi</span> de la moto.</b> En el tablero abre <span class="path">Applications › Settings › Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot</span> y actívalo. La red es LB#…, la contraseña aparece ahí. Escribe la contraseña en la guía de NConnect: la app se une sola al <span class="nw">Wi-Fi</span> de la moto; Android pregunta una vez, elige LB#… › <b>Conectar</b>. Internet sigue por <span class="nw">4G/5G</span>.<br><b>O un cable USB:</b> elige <b>Cable USB</b> en Inicio y conecta un cable de datos al puerto USB de la moto; sáltate el paso del <span class="nw">Wi-Fi</span>.</li>
+      <li><b>Mapa en el tablero:</b> <b>mantén HOME 1&nbsp;segundo</b> en el tablero. Aparece el mapa de NConnect.</li>
+    </ol>
+    <p>La tarjeta de Inicio muestra cada paso (Bluetooth, autenticación, <span class="nw">Wi-Fi</span>, mapa) con su estado y qué hacer después.</p>
+  </section>
+
+  <section class="box" id="es-3">
+    <h2>3. Primera vez en iPhone</h2>
+    <ol class="steps">
+      <li>Vincula la moto <b>una vez con la app de Yamaha</b>: MyRide-Link (2022 – 2024) o <span class="nw">Y-Connect</span> (2025 – 2027). Después puedes borrarla.</li>
+      <li>Enciende la moto y activa el punto de acceso <span class="nw">Wi-Fi</span> del tablero (como arriba). En Ajustes › <span class="nw">Wi-Fi</span> del iPhone elige <b>LB#…</b> y escribe la contraseña que muestra el tablero. El tablero no tiene Internet, así que el iPhone sigue usando <span class="nw">4G/5G</span> (si iOS pregunta, sigue usando el <span class="nw">Wi-Fi</span>).</li>
+      <li>Para que el iPhone se una solo al <span class="nw">Wi-Fi</span> de la moto cada vez, guarda el nombre (LB#…) y la contraseña del <span class="nw">Wi-Fi</span> en NConnect, en la opción del <b><span class="nw">Wi-Fi</span> del tablero</b> (el botón para leer el <span class="nw">Wi-Fi</span> rellena el nombre mientras estás en LB#…).</li>
+      <li>En Inicio toca <b>Conectar a la moto</b> y luego <b>mantén HOME 1&nbsp;segundo</b> en el tablero.</li>
+      <li>Con cable: conecta el iPhone al puerto USB de la moto con un cable de datos, toca Conectar a la moto y mantén HOME.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="es-4">
+    <h2>4. Cada salida</h2>
+    <ol class="steps">
+      <li>Enciende la moto, abre NConnect, toca <b>Conectar a la moto</b> (o activa <b>Conectar al encender la moto</b> en Inicio).</li>
+      <li>Espera al Bluetooth y al <span class="nw">Wi-Fi</span> (o conecta el cable USB).</li>
+      <li><b>Mantén HOME 1&nbsp;segundo</b> en el tablero para pasar al mapa de NConnect. Así funciona la moto, no es un fallo.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="es-5">
+    <h2>5. Teclas del manillar</h2>
+    <h3>Mapa y pantallas de NConnect</h3>
+    <table class="keys"><thead><tr><th>Tecla</th><th>Qué hace</th></tr></thead><tbody>
+      <tr><td>Mantener HOME 1&nbsp;s</td><td>Muestra NConnect en el tablero; las teclas de abajo controlan entonces NConnect.</td></tr>
+      <tr><td>Arriba / Abajo</td><td>Pantalla anterior / siguiente: mapa, datos, notificaciones, música, fotos…</td></tr>
+      <tr><td>Mantener Arriba / Abajo</td><td>Mapa: acercar / alejar. Música: pista anterior / siguiente.</td></tr>
+      <tr><td>OK</td><td>Menú de NConnect: Casa, Trabajo, Favoritos, gasolineras cerca, detener navegación. Música: reproducir / pausa.</td></tr>
+      <tr><td>En el menú</td><td>Las 4 flechas eligen una casilla, OK la ejecuta, Atrás vuelve o cierra.</td></tr>
+    </tbody></table>
+    <h3>El menú de la moto</h3>
+    <p>Mantén HOME 1,5&nbsp;segundos para volver a la pantalla de inicio de la moto (su menú funciona como siempre). Mantén HOME otra vez para volver a NConnect.</p>
+  </section>
+
+  <section class="box" id="es-6">
+    <h2>6. Android&nbsp;Auto y Apple&nbsp;CarPlay</h2>
+    <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Abre los ajustes de Android&nbsp;Auto, toca <b>Versión</b> 10 veces para activar el modo desarrollador y luego menú de tres puntos › <b>Iniciar servidor de unidad principal</b>.</li>
+      <li>En NConnect elige el estilo de mapa <b>Android&nbsp;Auto</b> (Ajustes › Mapa en el tablero). Android&nbsp;Auto necesita un código de activación de NConnect.</li>
+      <li>Conecta como siempre y mantén HOME: Android&nbsp;Auto se abre en unos segundos.</li>
+    </ol>
+    <table class="keys"><thead><tr><th>Tecla</th><th>En Android&nbsp;Auto</th></tr></thead><tbody>
+      <tr><td>Arriba / Abajo</td><td>Elemento anterior / siguiente, como el mando giratorio de un coche.</td></tr>
+      <tr><td>Izquierda / Derecha</td><td>Pasar a la zona izquierda / derecha de la pantalla.</td></tr>
+      <tr><td>OK</td><td>Elegir el elemento resaltado. Mantener OK: inicio de Android&nbsp;Auto.</td></tr>
+      <tr><td>Mantener Izquierda</td><td>Atrás; en la primera pantalla de una app, vuelve al inicio de Android&nbsp;Auto.</td></tr>
+      <tr><td>Mantener Derecha</td><td>Menú de NConnect: zoom del mapa, música en curso.</td></tr>
+      <tr><td>Mantener Arriba / Abajo</td><td>Mapa / música de Android&nbsp;Auto.</td></tr>
+    </tbody></table>
+    <p>Dos opciones más en Ajustes › Mapa en el tablero › Avanzado: <b>Interfaz grande de Android&nbsp;Auto</b> y <b>Abrir mapa a pantalla completa al inicio</b>.</p>
+    <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
+    <p>Cuando el iPhone esté en el <span class="nw">Wi-Fi</span> LB#… de la moto, toca la casilla <b>CarPlay</b> en el Inicio de NConnect y sigue los pasos de la app. CarPlay aparece en el tablero y funciona con las teclas del manillar.</p>
+  </section>
+
+  <section class="box" id="es-7">
+    <h2>7. A tener en cuenta</h2>
+    <ul class="dots">
+      <li><b>No te saltes nunca el Bluetooth</b>, aunque solo uses <span class="nw">Wi-Fi</span> o USB: la moto solo abre el enlace de video a un móvil emparejado. Las motos 2022 – 2024 también necesitan el paso MyRide&nbsp;Link la primera vez.</li>
+      <li><b>Android: no te unas a LB#… desde los ajustes de <span class="nw">Wi-Fi</span> del móvil.</b> Si lo haces, todo el móvil pasa por el <span class="nw">Wi-Fi</span> de la moto (sin Internet) y los mapas y rutas no cargan. Si ya lo hiciste, toca LB#… › <b>Olvidar</b> y deja que NConnect se una.</li>
+      <li><b>Cierra MyRide-Link / <span class="nw">Y-Connect</span></b> mientras usas NConnect: se abren solas cuando la moto conecta y se quedan con el enlace.</li>
+      <li><b>Mantener HOME 1&nbsp;segundo</b> para ver NConnect es como funciona la moto, no un fallo.</li>
+      <li>El <span class="nw">Wi-Fi</span> de la moto es de <b>5&nbsp;GHz</b>: el móvil debe ver LB#… en su lista de <span class="nw">Wi-Fi</span>.</li>
+      <li>¿No quieres música / llamadas por la moto? Ajustes › Bluetooth, ⚙ junto a LB#…, desactiva <b>Audio multimedia</b> y <b>Llamadas</b>. Mapa, teclas y notificaciones siguen funcionando.</li>
+      <li>El móvil sigue usando <span class="nw">4G/5G</span> para Internet mientras está en el <span class="nw">Wi-Fi</span> de la moto.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="es-8">
+    <h2>8. Solución de problemas</h2>
+    <details><summary>El tablero dice Connection error (2022 – 2024)</summary>
+      <p>Cierra del todo la app de Yamaha (MyRide-Link / <span class="nw">Y-Connect</span>), toca Conectar a la moto en NConnect y vuelve a elegir <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> en el tablero en menos de 60&nbsp;segundos.</p></details>
+    <details><summary>La moto corta el Bluetooth, la app dice "el móvil está en el <span class="nw">Wi-Fi</span> LB#"</summary>
+      <p>El móvil se unió demasiado pronto al <span class="nw">Wi-Fi</span> de la moto. Ajustes › <span class="nw">Wi-Fi</span>, toca LB#… › Olvidar y conecta otra vez.</p></details>
+    <details><summary>Todo el móvil pierde Internet en la moto</summary>
+      <p>El móvil se unió a LB#… desde los ajustes de <span class="nw">Wi-Fi</span>. Toca LB#… › Olvidar; NConnect se une sola y mantiene Internet por <span class="nw">4G/5G</span>.</p></details>
+    <details><summary>Conectado, pero el tablero no muestra el mapa</summary>
+      <p>Mantén HOME 1&nbsp;segundo en el tablero. Si no: Desconectar y Conectar otra vez en la app.</p></details>
+    <details><summary>La autenticación tarda mucho / no conecta</summary>
+      <ul class="dots"><li>Apaga el contacto 10&nbsp;segundos y vuelve a encenderlo.</li><li>Cierra MyRide-Link / <span class="nw">Y-Connect</span>; apaga el Bluetooth de otros móviles emparejados antes con la moto.</li><li>Si sigue igual: empieza otra vez desde el paso 1 (borrar vínculos antiguos).</li></ul></details>
+    <details><summary>No aparece la red LB#… en la lista</summary>
+      <p>Activa el punto de acceso <span class="nw">Wi-Fi</span> en el tablero (Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot). Si el móvil nunca ve la red de 5&nbsp;GHz de la moto, envía un informe de errores.</p></details>
+    <p style="margin-top:12px">¿Sigue sin funcionar? En NConnect ve a Ajustes › Soporte › <b>Enviar informe de errores</b> y publica el código del informe en nuestro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
   </section>
 
 </div>
@@ -343,19 +474,19 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
 <div data-l="it">
   <div class="eyebrow">Guida · Yamaha TMAX&nbsp;560 · Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</div>
   <h1>Usare NConnect su TMAX&nbsp;560 e Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</h1>
-  <p class="lead">Dall'installazione dell'app alla mappa sul cruscotto, su Android e iPhone, con i punti a cui fare attenzione. La mappa passa dal Wi-Fi della moto o da un cavo USB, fluida fino a 30 fotogrammi al secondo.</p>
+  <p class="lead">Dall'installazione dell'app alla mappa sul cruscotto, su Android e iPhone, con i punti a cui fare attenzione. La mappa passa dal <span class="nw">Wi-Fi</span> della moto o da un cavo USB, fluida fino a 30 fotogrammi al secondo.</p>
   <div class="toc"><a href="#it-0">0. Quali moto</a><a href="#it-1">1. Installazione</a><a href="#it-2">2. Prima volta (Android)</a><a href="#it-3">3. Prima volta (iPhone)</a><a href="#it-4">4. A ogni uscita</a><a href="#it-5">5. Tasti al manubrio</a><a href="#it-6">6. Android&nbsp;Auto · CarPlay</a><a href="#it-7">7. Da sapere</a><a href="#it-8">8. Problemi</a></div>
 
   <section class="box" id="it-0">
     <h2>0. Quali moto, quale generazione</h2>
     <ul class="dots">
-      <li><b>TMAX&nbsp;560</b> (cruscotto TFT con MyRide-Link / Y-Connect), <b>Tracer&nbsp;9&nbsp;GT</b> e <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
-      <li><b>La Tracer&nbsp;9 base non funziona</b>: il cruscotto non ha Wi-Fi né proiezione dello schermo.</li>
+      <li><b>TMAX&nbsp;560</b> (cruscotto TFT con MyRide-Link / <span class="nw">Y-Connect</span>), <b>Tracer&nbsp;9&nbsp;GT</b> e <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
+      <li><b>La Tracer&nbsp;9 base non funziona</b>: il cruscotto non ha <span class="nw">Wi-Fi</span> né proiezione dello schermo.</li>
     </ul>
     <p>Ci sono due generazioni, con un primo collegamento diverso. Controlla sul cruscotto: <span class="path">Applications › Settings › Connections</span>.</p>
     <div class="state">
-      <div class="a"><b>2022 – 2024</b>C'è <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. Il Bluetooth della moto si chiama <b>LB#…</b>. La prima volta 3 passi: abbinamento Bluetooth → MyRide Link → Wi-Fi o USB.</div>
-      <div class="g"><b>2025 – 2027</b>Nessuna voce Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. Il Bluetooth della moto è <b>YCCU_…</b> o <b>YSCCU_…</b>. Abbini il Bluetooth una volta, poi Wi-Fi o USB.</div>
+      <div class="a"><b>2022 – 2024</b>C'è <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. Il Bluetooth della moto si chiama <b>LB#…</b>. La prima volta 3 passi: abbinamento Bluetooth → MyRide&nbsp;Link → <span class="nw">Wi-Fi</span> o USB.</div>
+      <div class="g"><b>2025 – 2027</b>Nessuna voce Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. Il Bluetooth della moto è <b><span class="nw">YCCU_…</span></b> o <b>YSCCU_…</b>. Abbini il Bluetooth una volta, poi <span class="nw">Wi-Fi</span> o USB.</div>
     </div>
   </section>
 
@@ -375,21 +506,21 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>2. Prima volta su Android</h2>
     <p>La prima volta che tocchi <b>Connetti alla moto</b>, l'app apre una guida al primo collegamento che spunta ogni passo:</p>
     <ol class="steps">
-      <li><b>Togli i vecchi collegamenti</b> (da Y-Connect, MyRide-Link o un abbinamento precedente).<br>Telefono: Impostazioni › Bluetooth, ⚙ accanto a LB#… / YCCU_… › Disaccoppia; Impostazioni › Wi-Fi, se c'è LB#… toccalo › <b>Dimentica</b>.<br>Moto: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, elimina questo telefono.</li>
-      <li><b>Abbina il Bluetooth.</b> Accendi la moto. Sul cruscotto apri <span class="path">Applications › Settings › Connections › Bluetooth</span>, spunta Bluetooth e scegli <b>Make&nbsp;system&nbsp;discoverable</b>. Sul telefono apri Impostazioni › Bluetooth e scegli LB#… / YCCU_…. Verifica che il PIN corrisponda al numero sul cruscotto e conferma su entrambi.</li>
-      <li><b>Solo 2022 – 2024: MyRide Link.</b> Tocca prima <b>Connetti alla moto</b> in NConnect, poi sul cruscotto scegli <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect deve collegarsi entro <b>60&nbsp;secondi</b>; se il tempo scade, scegli di nuovo la voce. <b>Non entrare ancora nel Wi-Fi della moto</b>: entrando troppo presto la moto stacca il Bluetooth.</li>
-      <li><b>Il Wi-Fi della moto.</b> Sul cruscotto apri <span class="path">Applications › Settings › Connections › Wi-Fi&nbsp;hotspot</span> e attivalo. La rete è LB#…, la password è mostrata lì. Scrivi la password nella guida di NConnect: l'app entra da sola nel Wi-Fi della moto; Android chiede una volta, scegli LB#… › <b>Connetti</b>. Internet resta in 4G/5G.<br><b>Oppure cavo USB:</b> scegli <b>Cavo USB</b> nella Home e collega un cavo dati alla presa USB della moto; salta il passo Wi-Fi.</li>
+      <li><b>Togli i vecchi collegamenti</b> (da <span class="nw">Y-Connect</span>, MyRide-Link o un abbinamento precedente).<br>Telefono: Impostazioni › Bluetooth, ⚙ accanto a LB#… / <span class="nw">YCCU_…</span> › Disaccoppia; Impostazioni › <span class="nw">Wi-Fi</span>, se c'è LB#… toccalo › <b>Dimentica</b>.<br>Moto: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, elimina questo telefono.</li>
+      <li><b>Abbina il Bluetooth.</b> Accendi la moto. Sul cruscotto apri <span class="path">Applications › Settings › Connections › Bluetooth</span>, spunta Bluetooth e scegli <b>Make&nbsp;system&nbsp;discoverable</b>. Sul telefono apri Impostazioni › Bluetooth e scegli LB#… / <span class="nw">YCCU_…</span>. Verifica che il PIN corrisponda al numero sul cruscotto e conferma su entrambi.</li>
+      <li><b>Solo 2022 – 2024: MyRide&nbsp;Link.</b> Tocca prima <b>Connetti alla moto</b> in NConnect, poi sul cruscotto scegli <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect deve collegarsi entro <b>60&nbsp;secondi</b>; se il tempo scade, scegli di nuovo la voce. <b>Non entrare ancora nel <span class="nw">Wi-Fi</span> della moto</b>: entrando troppo presto la moto stacca il Bluetooth.</li>
+      <li><b>Il <span class="nw">Wi-Fi</span> della moto.</b> Sul cruscotto apri <span class="path">Applications › Settings › Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot</span> e attivalo. La rete è LB#…, la password è mostrata lì. Scrivi la password nella guida di NConnect: l'app entra da sola nel <span class="nw">Wi-Fi</span> della moto; Android chiede una volta, scegli LB#… › <b>Connetti</b>. Internet resta in <span class="nw">4G/5G</span>.<br><b>Oppure cavo USB:</b> scegli <b>Cavo USB</b> nella Home e collega un cavo dati alla presa USB della moto; salta il passo <span class="nw">Wi-Fi</span>.</li>
       <li><b>Mappa sul cruscotto:</b> <b>tieni premuto HOME per 1&nbsp;secondo</b> sul cruscotto. Appare la mappa NConnect.</li>
     </ol>
-    <p>La scheda nella Home mostra ogni passo (Bluetooth, autenticazione, Wi-Fi, mappa) con lo stato e cosa fare dopo.</p>
+    <p>La scheda nella Home mostra ogni passo (Bluetooth, autenticazione, <span class="nw">Wi-Fi</span>, mappa) con lo stato e cosa fare dopo.</p>
   </section>
 
   <section class="box" id="it-3">
     <h2>3. Prima volta su iPhone</h2>
     <ol class="steps">
-      <li>Collega la moto <b>una volta con l'app Yamaha</b>: MyRide-Link (2022 – 2024) o Y-Connect (2025 – 2027). Dopo puoi cancellarla.</li>
-      <li>Accendi la moto e attiva il Wi-Fi&nbsp;hotspot del cruscotto (come sopra). In Impostazioni iPhone › Wi-Fi scegli <b>LB#…</b> e scrivi la password mostrata sul cruscotto. Il cruscotto non ha Internet, quindi l'iPhone continua a usare 4G/5G (se iOS chiede, continua a usare il Wi-Fi).</li>
-      <li>Per far entrare l'iPhone da solo nel Wi-Fi della moto ogni volta, salva nome Wi-Fi (LB#…) e password in NConnect alla voce <b>Wi-Fi cruscotto (connessione auto e 5G attivo)</b> (il pulsante <b>Leggi Wi-Fi</b> compila il nome mentre sei su LB#…).</li>
+      <li>Collega la moto <b>una volta con l'app Yamaha</b>: MyRide-Link (2022 – 2024) o <span class="nw">Y-Connect</span> (2025 – 2027). Dopo puoi cancellarla.</li>
+      <li>Accendi la moto e attiva il <span class="nw">Wi-Fi</span>&nbsp;hotspot del cruscotto (come sopra). In Impostazioni iPhone › <span class="nw">Wi-Fi</span> scegli <b>LB#…</b> e scrivi la password mostrata sul cruscotto. Il cruscotto non ha Internet, quindi l'iPhone continua a usare <span class="nw">4G/5G</span> (se iOS chiede, continua a usare il <span class="nw">Wi-Fi</span>).</li>
+      <li>Per far entrare l'iPhone da solo nel <span class="nw">Wi-Fi</span> della moto ogni volta, salva nome <span class="nw">Wi-Fi</span> (LB#…) e password in NConnect alla voce <b><span class="nw">Wi-Fi</span> cruscotto (connessione auto e 5G attivo)</b> (il pulsante <b>Leggi <span class="nw">Wi-Fi</span></b> compila il nome mentre sei su LB#…).</li>
       <li>Nella Home tocca <b>Connetti alla moto</b>, poi <b>tieni premuto HOME per 1&nbsp;secondo</b> sul cruscotto.</li>
       <li>Con il cavo: collega l'iPhone alla presa USB della moto con un cavo dati, tocca Connetti alla moto, tieni premuto HOME.</li>
     </ol>
@@ -399,7 +530,7 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. A ogni uscita</h2>
     <ol class="steps">
       <li>Accendi la moto, apri NConnect, tocca <b>Connetti alla moto</b> (oppure attiva <b>Collegati quando la moto è accesa</b> nella Home).</li>
-      <li>Attendi Bluetooth e Wi-Fi (o collega il cavo USB).</li>
+      <li>Attendi Bluetooth e <span class="nw">Wi-Fi</span> (o collega il cavo USB).</li>
       <li><b>Tieni premuto HOME per 1&nbsp;secondo</b> sul cruscotto per passare alla mappa NConnect. È il funzionamento normale della moto, non un errore.</li>
     </ol>
   </section>
@@ -436,37 +567,168 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     </tbody></table>
     <p>Altre due opzioni in Impostazioni › Mappa sul cruscotto › Avanzate: <b>Interfaccia Android&nbsp;Auto grande</b> e <b>Apri mappa a schermo intero all'avvio</b>.</p>
     <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
-    <p>Quando l'iPhone è sul Wi-Fi LB#… della moto, tocca la casella <b>CarPlay</b> nella Home di NConnect e segui i passi nell'app. CarPlay appare sul cruscotto e si comanda con i tasti al manubrio.</p>
+    <p>Quando l'iPhone è sul <span class="nw">Wi-Fi</span> LB#… della moto, tocca la casella <b>CarPlay</b> nella Home di NConnect e segui i passi nell'app. CarPlay appare sul cruscotto e si comanda con i tasti al manubrio.</p>
   </section>
 
   <section class="box" id="it-7">
     <h2>7. Da sapere</h2>
     <ul class="dots">
-      <li><b>Non saltare mai il Bluetooth</b>, anche se usi solo Wi-Fi o USB: la moto apre il canale video solo per un telefono abbinato. Le moto 2022 – 2024 richiedono anche il passo MyRide Link la prima volta.</li>
-      <li><b>Android: non entrare in LB#… dalle impostazioni Wi-Fi del telefono.</b> Così tutto il telefono passa dal Wi-Fi della moto (senza Internet) e mappe e percorsi non si caricano. Se l'hai fatto, tocca LB#… › <b>Dimentica</b> e lascia che sia NConnect a collegarsi.</li>
-      <li><b>Chiudi MyRide-Link / Y-Connect</b> mentre usi NConnect: si avviano da sole quando la moto si collega e si prendono il collegamento.</li>
+      <li><b>Non saltare mai il Bluetooth</b>, anche se usi solo <span class="nw">Wi-Fi</span> o USB: la moto apre il canale video solo per un telefono abbinato. Le moto 2022 – 2024 richiedono anche il passo MyRide&nbsp;Link la prima volta.</li>
+      <li><b>Android: non entrare in LB#… dalle impostazioni <span class="nw">Wi-Fi</span> del telefono.</b> Così tutto il telefono passa dal <span class="nw">Wi-Fi</span> della moto (senza Internet) e mappe e percorsi non si caricano. Se l'hai fatto, tocca LB#… › <b>Dimentica</b> e lascia che sia NConnect a collegarsi.</li>
+      <li><b>Chiudi MyRide-Link / <span class="nw">Y-Connect</span></b> mentre usi NConnect: si avviano da sole quando la moto si collega e si prendono il collegamento.</li>
       <li><b>Tenere premuto HOME 1&nbsp;secondo</b> per mostrare NConnect è il funzionamento della moto, non un errore.</li>
-      <li>Il Wi-Fi della moto è a <b>5&nbsp;GHz</b>: il telefono deve vedere LB#… nell'elenco Wi-Fi.</li>
+      <li>Il <span class="nw">Wi-Fi</span> della moto è a <b>5&nbsp;GHz</b>: il telefono deve vedere LB#… nell'elenco <span class="nw">Wi-Fi</span>.</li>
       <li>Non vuoi musica / chiamate dalla moto: Impostazioni › Bluetooth, ⚙ accanto a LB#…, disattiva sia <b>Audio multimediale</b> sia <b>Chiamate</b>. Mappa, tasti e notifiche continuano a funzionare.</li>
-      <li>Il telefono continua a usare 4G/5G per Internet mentre è sul Wi-Fi della moto.</li>
+      <li>Il telefono continua a usare <span class="nw">4G/5G</span> per Internet mentre è sul <span class="nw">Wi-Fi</span> della moto.</li>
     </ul>
   </section>
 
   <section class="box faq" id="it-8">
     <h2>8. Problemi</h2>
     <details><summary>Il cruscotto dice Connection error (2022 – 2024)</summary>
-      <p>Chiudi del tutto l'app Yamaha (MyRide-Link / Y-Connect), tocca Connetti alla moto in NConnect, poi scegli di nuovo <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> sul cruscotto entro 60&nbsp;secondi.</p></details>
-    <details><summary>La moto stacca il Bluetooth, l'app dice "telefono sul Wi-Fi LB#"</summary>
-      <p>Il telefono è entrato troppo presto nel Wi-Fi della moto. Impostazioni › Wi-Fi, tocca LB#… › Dimentica, poi ricollegati.</p></details>
+      <p>Chiudi del tutto l'app Yamaha (MyRide-Link / <span class="nw">Y-Connect</span>), tocca Connetti alla moto in NConnect, poi scegli di nuovo <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> sul cruscotto entro 60&nbsp;secondi.</p></details>
+    <details><summary>La moto stacca il Bluetooth, l'app dice "telefono sul <span class="nw">Wi-Fi</span> LB#"</summary>
+      <p>Il telefono è entrato troppo presto nel <span class="nw">Wi-Fi</span> della moto. Impostazioni › <span class="nw">Wi-Fi</span>, tocca LB#… › Dimentica, poi ricollegati.</p></details>
     <details><summary>Tutto il telefono perde Internet in moto</summary>
-      <p>Il telefono è entrato in LB#… dalle impostazioni Wi-Fi. Tocca LB#… › Dimentica; NConnect si collega da solo e tiene Internet in 4G/5G.</p></details>
+      <p>Il telefono è entrato in LB#… dalle impostazioni <span class="nw">Wi-Fi</span>. Tocca LB#… › Dimentica; NConnect si collega da solo e tiene Internet in <span class="nw">4G/5G</span>.</p></details>
     <details><summary>Collegato, ma il cruscotto non mostra la mappa</summary>
       <p>Tieni premuto HOME 1&nbsp;secondo sul cruscotto. Altrimenti: Disconnetti e Connetti di nuovo nell'app.</p></details>
     <details><summary>L'autenticazione non finisce / non si collega</summary>
-      <ul class="dots"><li>Spegni il quadro per 10&nbsp;secondi e riaccendi.</li><li>Chiudi MyRide-Link / Y-Connect; spegni il Bluetooth degli altri telefoni già abbinati alla moto.</li><li>Ancora niente: ricomincia dal passo 1 (togli i vecchi collegamenti).</li></ul></details>
+      <ul class="dots"><li>Spegni il quadro per 10&nbsp;secondi e riaccendi.</li><li>Chiudi MyRide-Link / <span class="nw">Y-Connect</span>; spegni il Bluetooth degli altri telefoni già abbinati alla moto.</li><li>Ancora niente: ricomincia dal passo 1 (togli i vecchi collegamenti).</li></ul></details>
     <details><summary>La rete LB#… non compare</summary>
-      <p>Attiva il Wi-Fi&nbsp;hotspot sul cruscotto (Connections › Wi-Fi&nbsp;hotspot). Se il telefono non vede mai la rete 5&nbsp;GHz della moto, invia una segnalazione.</p></details>
+      <p>Attiva il <span class="nw">Wi-Fi</span>&nbsp;hotspot sul cruscotto (Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot). Se il telefono non vede mai la rete 5&nbsp;GHz della moto, invia una segnalazione.</p></details>
     <p style="margin-top:12px">Ancora bloccato? In NConnect vai su Impostazioni › Supporto › <b>Invia segnalazione</b> e scrivi il codice della segnalazione sul nostro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== PT ============================== -->
+<div data-l="pt">
+  <div class="eyebrow">Guia · Yamaha TMAX&nbsp;560 · Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</div>
+  <h1>Usar o NConnect na TMAX&nbsp;560 e na Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</h1>
+  <p class="lead">Da instalação do app ao mapa no painel, no Android e no iPhone, com os pontos de atenção. O mapa vai pelo <span class="nw">Wi-Fi</span> da moto ou por um cabo USB, fluido até 30 quadros por segundo.</p>
+  <div class="toc"><a href="#pt-0">0. Quais motos</a><a href="#pt-1">1. Instalar</a><a href="#pt-2">2. Primeira vez (Android)</a><a href="#pt-3">3. Primeira vez (iPhone)</a><a href="#pt-4">4. Cada viagem</a><a href="#pt-5">5. Teclas do guidão</a><a href="#pt-6">6. Android&nbsp;Auto · CarPlay</a><a href="#pt-7">7. Bom saber</a><a href="#pt-8">8. Problemas</a></div>
+
+  <section class="box" id="pt-0">
+    <h2>0. Quais motos, qual geração</h2>
+    <ul class="dots">
+      <li><b>TMAX&nbsp;560</b> (painel TFT com MyRide-Link / <span class="nw">Y-Connect</span>), <b>Tracer&nbsp;9&nbsp;GT</b> e <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
+      <li><b>A Tracer&nbsp;9 padrão não funciona</b>: o painel dela não tem <span class="nw">Wi-Fi</span> nem projeção de tela.</li>
+    </ul>
+    <p>Há duas gerações, com uma primeira conexão diferente. Veja no painel: <span class="path">Applications › Settings › Connections</span>.</p>
+    <div class="state">
+      <div class="a"><b>2022 – 2024</b>Tem <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b>. O Bluetooth da moto se chama <b>LB#…</b>. Primeira vez: 3 passos, parear Bluetooth → MyRide&nbsp;Link → <span class="nw">Wi-Fi</span> ou USB.</div>
+      <div class="g"><b>2025 – 2027</b>Sem o item Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. O Bluetooth da moto é <b><span class="nw">YCCU_…</span></b> ou <b>YSCCU_…</b>. Pareie o Bluetooth uma vez, depois <span class="nw">Wi-Fi</span> ou USB.</div>
+    </div>
+  </section>
+
+  <section class="box" id="pt-1">
+    <h2>1. Instalar o app</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Baixe o APK em <a href="./?lang=pt">nconnectapp.com</a>. Se for bloqueado: Play Store › sua foto › Play Protect › ⚙ › pause a verificação de apps por um momento (ative de novo depois). Abra o arquivo e permita instalar desta fonte.</li>
+      <li>Abra o NConnect e permita o que ele pede: <b>Dispositivos por perto</b>, <b>Localização "Permitir o tempo todo"</b>, <b>Notificações</b>. Desative a otimização de bateria para o NConnect (principalmente em Samsung, Xiaomi, OPPO, vivo).</li>
+      <li>Escolha sua moto: <b>Yamaha</b> › <b>TMAX&nbsp;560</b> (e a geração) ou <b>Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</b>.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>O NConnect para iPhone é instalado por um arquivo IPA (ainda não está na App Store). Siga o <a href="ios-install.html">guia de instalação no iPhone</a> (com vídeos). Permita Bluetooth, Localização "Sempre" e <b>Rede Local</b>, e escolha sua moto como acima.</p>
+  </section>
+
+  <section class="box" id="pt-2">
+    <h2>2. Primeira vez no Android</h2>
+    <p>Na primeira vez que você toca em <b>Conectar à moto</b>, o app abre um guia de primeira conexão que marca cada passo:</p>
+    <ol class="steps">
+      <li><b>Remova os vínculos antigos</b> (do <span class="nw">Y-Connect</span>, MyRide-Link ou de um pareamento anterior).<br>Celular: Configurações › Bluetooth, ⚙ ao lado de LB#… / <span class="nw">YCCU_…</span> › Desparear; Configurações › <span class="nw">Wi-Fi</span>, se LB#… aparecer toque nele › <b>Esquecer</b>.<br>Moto: <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, apague este celular.</li>
+      <li><b>Pareie o Bluetooth.</b> Ligue a moto. No painel abra <span class="path">Applications › Settings › Connections › Bluetooth</span>, marque Bluetooth e escolha <b>Make&nbsp;system&nbsp;discoverable</b>. No celular abra Configurações › Bluetooth e escolha LB#… / <span class="nw">YCCU_…</span>. Confira se o PIN é igual ao número do painel e confirme nos dois.</li>
+      <li><b>Só 2022 – 2024: MyRide&nbsp;Link.</b> Toque primeiro em <b>Conectar à moto</b> no NConnect e depois, no painel, escolha <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. O NConnect precisa conectar em <b>60&nbsp;segundos</b>; se o tempo acabar, escolha o item de novo. <b>Ainda não entre no <span class="nw">Wi-Fi</span> da moto</b>: entrar cedo faz a moto derrubar o Bluetooth.</li>
+      <li><b>O <span class="nw">Wi-Fi</span> da moto.</b> No painel abra <span class="path">Applications › Settings › Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot</span> e ative. A rede é LB#…, a senha aparece ali. Digite a senha no guia do NConnect: o app entra sozinho no <span class="nw">Wi-Fi</span> da moto; o Android pergunta uma vez, escolha LB#… › <b>Conectar</b>. A Internet continua no <span class="nw">4G/5G</span>.<br><b>Ou um cabo USB:</b> escolha <b>Cabo USB</b> no Início e ligue um cabo de dados na porta USB da moto; pule o passo do <span class="nw">Wi-Fi</span>.</li>
+      <li><b>Mapa no painel:</b> <b>segure HOME por 1&nbsp;segundo</b> no painel. O mapa do NConnect aparece.</li>
+    </ol>
+    <p>O cartão do Início mostra cada passo (Bluetooth, autenticação, <span class="nw">Wi-Fi</span>, mapa) com o estado e o que fazer em seguida.</p>
+  </section>
+
+  <section class="box" id="pt-3">
+    <h2>3. Primeira vez no iPhone</h2>
+    <ol class="steps">
+      <li>Vincule a moto <b>uma vez com o app da Yamaha</b>: MyRide-Link (2022 – 2024) ou <span class="nw">Y-Connect</span> (2025 – 2027). Depois pode apagá-lo.</li>
+      <li>Ligue a moto e ative o hotspot <span class="nw">Wi-Fi</span> do painel (como acima). Em Ajustes › <span class="nw">Wi-Fi</span> do iPhone escolha <b>LB#…</b> e digite a senha mostrada no painel. O painel não tem Internet, então o iPhone continua usando <span class="nw">4G/5G</span> (se o iOS perguntar, continue usando o <span class="nw">Wi-Fi</span>).</li>
+      <li>Para o iPhone entrar sozinho no <span class="nw">Wi-Fi</span> da moto toda vez, salve o nome (LB#…) e a senha do <span class="nw">Wi-Fi</span> no NConnect, na opção de <b><span class="nw">Wi-Fi</span> do painel</b> (o botão de ler o <span class="nw">Wi-Fi</span> preenche o nome enquanto você está no LB#…).</li>
+      <li>No Início toque em <b>Conectar à moto</b> e depois <b>segure HOME por 1&nbsp;segundo</b> no painel.</li>
+      <li>Com cabo: ligue o iPhone na porta USB da moto com um cabo de dados, toque em Conectar à moto e segure HOME.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="pt-4">
+    <h2>4. Cada viagem</h2>
+    <ol class="steps">
+      <li>Ligue a moto, abra o NConnect, toque em <b>Conectar à moto</b> (ou ative <b>Conectar quando a moto for ligada</b> no Início).</li>
+      <li>Espere o Bluetooth e o <span class="nw">Wi-Fi</span> (ou ligue o cabo USB).</li>
+      <li><b>Segure HOME por 1&nbsp;segundo</b> no painel para ir ao mapa do NConnect. É assim que a moto funciona, não é defeito.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="pt-5">
+    <h2>5. Teclas do guidão</h2>
+    <h3>Mapa e telas do NConnect</h3>
+    <table class="keys"><thead><tr><th>Tecla</th><th>O que faz</th></tr></thead><tbody>
+      <tr><td>Segurar HOME 1&nbsp;s</td><td>Mostra o NConnect no painel; as teclas abaixo passam a controlar o NConnect.</td></tr>
+      <tr><td>Cima / Baixo</td><td>Tela anterior / seguinte: mapa, dados, notificações, música, fotos…</td></tr>
+      <tr><td>Segurar Cima / Baixo</td><td>Mapa: aproximar / afastar. Música: faixa anterior / seguinte.</td></tr>
+      <tr><td>OK</td><td>Menu do NConnect: Casa, Trabalho, Favoritos, postos perto, parar navegação. Música: tocar / pausar.</td></tr>
+      <tr><td>No menu</td><td>As 4 setas escolhem um bloco, OK executa, Voltar volta ou fecha.</td></tr>
+    </tbody></table>
+    <h3>O menu da moto</h3>
+    <p>Segure HOME por 1,5&nbsp;segundo para voltar à tela inicial da moto (o menu dela funciona normalmente). Segure HOME de novo para voltar ao NConnect.</p>
+  </section>
+
+  <section class="box" id="pt-6">
+    <h2>6. Android&nbsp;Auto e Apple&nbsp;CarPlay</h2>
+    <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Abra as configurações do Android&nbsp;Auto, toque em <b>Versão</b> 10 vezes para liberar o modo desenvolvedor e depois menu de três pontos › <b>Iniciar servidor da unidade principal</b>.</li>
+      <li>No NConnect escolha o estilo de mapa <b>Android&nbsp;Auto</b> (Configurações › Mapa no painel). O Android&nbsp;Auto precisa de um código de ativação do NConnect.</li>
+      <li>Conecte como sempre e segure HOME: o Android&nbsp;Auto abre em alguns segundos.</li>
+    </ol>
+    <table class="keys"><thead><tr><th>Tecla</th><th>No Android&nbsp;Auto</th></tr></thead><tbody>
+      <tr><td>Cima / Baixo</td><td>Item anterior / seguinte, como o botão giratório de um carro.</td></tr>
+      <tr><td>Esquerda / Direita</td><td>Ir para a área esquerda / direita da tela.</td></tr>
+      <tr><td>OK</td><td>Escolher o item destacado. Segurar OK: início do Android&nbsp;Auto.</td></tr>
+      <tr><td>Segurar Esquerda</td><td>Voltar; na primeira tela de um app, volta ao início do Android&nbsp;Auto.</td></tr>
+      <tr><td>Segurar Direita</td><td>Menu do NConnect: zoom do mapa, tocando agora.</td></tr>
+      <tr><td>Segurar Cima / Baixo</td><td>Mapa / música do Android&nbsp;Auto.</td></tr>
+    </tbody></table>
+    <p>Mais duas opções em Configurações › Mapa no painel › Avançado: <b>Interface grande do Android&nbsp;Auto</b> e <b>Abrir mapa em tela cheia ao iniciar</b>.</p>
+    <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
+    <p>Com o iPhone no <span class="nw">Wi-Fi</span> LB#… da moto, toque no bloco <b>CarPlay</b> no Início do NConnect e siga os passos no app. O CarPlay aparece no painel e funciona com as teclas do guidão.</p>
+  </section>
+
+  <section class="box" id="pt-7">
+    <h2>7. Bom saber</h2>
+    <ul class="dots">
+      <li><b>Nunca pule o Bluetooth</b>, mesmo usando só <span class="nw">Wi-Fi</span> ou USB: a moto só abre o link de vídeo para um celular pareado. As motos 2022 – 2024 também precisam do passo MyRide&nbsp;Link na primeira vez.</li>
+      <li><b>Android: não entre no LB#… pelas configurações de <span class="nw">Wi-Fi</span> do celular.</b> Assim o celular inteiro passa pelo <span class="nw">Wi-Fi</span> da moto (sem Internet) e mapas e rotas não carregam. Se já fez isso, toque em LB#… › <b>Esquecer</b> e deixe o NConnect entrar.</li>
+      <li><b>Feche o MyRide-Link / <span class="nw">Y-Connect</span></b> enquanto usa o NConnect: eles abrem sozinhos quando a moto conecta e tomam o link.</li>
+      <li><b>Segurar HOME por 1&nbsp;segundo</b> para ver o NConnect é como a moto funciona, não é defeito.</li>
+      <li>O <span class="nw">Wi-Fi</span> da moto é de <b>5&nbsp;GHz</b>: o celular precisa ver o LB#… na lista de <span class="nw">Wi-Fi</span>.</li>
+      <li>Não quer música / chamadas pela moto? Configurações › Bluetooth, ⚙ ao lado de LB#…, desative <b>Áudio de mídia</b> e <b>Chamadas</b>. Mapa, teclas e notificações continuam funcionando.</li>
+      <li>O celular continua usando <span class="nw">4G/5G</span> para a Internet enquanto está no <span class="nw">Wi-Fi</span> da moto.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="pt-8">
+    <h2>8. Solução de problemas</h2>
+    <details><summary>O painel mostra Connection error (2022 – 2024)</summary>
+      <p>Feche de vez o app da Yamaha (MyRide-Link / <span class="nw">Y-Connect</span>), toque em Conectar à moto no NConnect e escolha de novo <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> no painel em até 60&nbsp;segundos.</p></details>
+    <details><summary>A moto derruba o Bluetooth, o app diz "o celular está no <span class="nw">Wi-Fi</span> LB#"</summary>
+      <p>O celular entrou cedo demais no <span class="nw">Wi-Fi</span> da moto. Configurações › <span class="nw">Wi-Fi</span>, toque em LB#… › Esquecer e conecte de novo.</p></details>
+    <details><summary>O celular inteiro perde a Internet na moto</summary>
+      <p>O celular entrou no LB#… pelas configurações de <span class="nw">Wi-Fi</span>. Toque em LB#… › Esquecer; o NConnect entra sozinho e mantém a Internet no <span class="nw">4G/5G</span>.</p></details>
+    <details><summary>Conectado, mas o painel não mostra o mapa</summary>
+      <p>Segure HOME por 1&nbsp;segundo no painel. Se não der: Desconectar e Conectar de novo no app.</p></details>
+    <details><summary>A autenticação demora muito / não conecta</summary>
+      <ul class="dots"><li>Desligue a ignição por 10&nbsp;segundos e ligue de novo.</li><li>Feche o MyRide-Link / <span class="nw">Y-Connect</span>; desligue o Bluetooth de outros celulares já pareados com a moto.</li><li>Se continuar: comece de novo pelo passo 1 (remover vínculos antigos).</li></ul></details>
+    <details><summary>A rede LB#… não aparece na lista</summary>
+      <p>Ative o hotspot <span class="nw">Wi-Fi</span> no painel (Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot). Se o celular nunca vê a rede de 5&nbsp;GHz da moto, envie um relatório de erro.</p></details>
+    <p style="margin-top:12px">Ainda não deu certo? No NConnect vá em Configurações › Suporte › <b>Enviar relatório de erro</b> e publique o código do relatório no nosso <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
   </section>
 
 </div>
@@ -474,19 +736,19 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
 <div data-l="fr">
   <div class="eyebrow">Guide · Yamaha TMAX&nbsp;560 · Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</div>
   <h1>Utiliser NConnect sur TMAX&nbsp;560 et Tracer&nbsp;9&nbsp;GT&nbsp;/&nbsp;GT+</h1>
-  <p class="lead">De l'installation de l'application à la carte sur le tableau de bord, sur Android et iPhone, avec les points à surveiller. La carte passe par le Wi-Fi de la moto ou un câble USB, fluide jusqu'à 30 images par seconde.</p>
+  <p class="lead">De l'installation de l'application à la carte sur le tableau de bord, sur Android et iPhone, avec les points à surveiller. La carte passe par le <span class="nw">Wi-Fi</span> de la moto ou un câble USB, fluide jusqu'à 30 images par seconde.</p>
   <div class="toc"><a href="#fr-0">0. Quelles motos</a><a href="#fr-1">1. Installation</a><a href="#fr-2">2. Première fois (Android)</a><a href="#fr-3">3. Première fois (iPhone)</a><a href="#fr-4">4. À chaque trajet</a><a href="#fr-5">5. Commodos</a><a href="#fr-6">6. Android&nbsp;Auto · CarPlay</a><a href="#fr-7">7. À savoir</a><a href="#fr-8">8. Dépannage</a></div>
 
   <section class="box" id="fr-0">
     <h2>0. Quelles motos, quelle génération</h2>
     <ul class="dots">
-      <li><b>TMAX&nbsp;560</b> (tableau de bord TFT avec MyRide-Link / Y-Connect), <b>Tracer&nbsp;9&nbsp;GT</b> et <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
-      <li><b>La Tracer&nbsp;9 standard ne fonctionne pas</b> : son tableau de bord n'a ni Wi-Fi ni projection d'écran.</li>
+      <li><b>TMAX&nbsp;560</b> (tableau de bord TFT avec MyRide-Link / <span class="nw">Y-Connect</span>), <b>Tracer&nbsp;9&nbsp;GT</b> et <b>Tracer&nbsp;9&nbsp;GT+</b>, <b>Niken&nbsp;GT</b>.</li>
+      <li><b>La Tracer&nbsp;9 standard ne fonctionne pas</b> : son tableau de bord n'a ni <span class="nw">Wi-Fi</span> ni projection d'écran.</li>
     </ul>
     <p>Il existe deux générations, avec une première connexion différente. Vérifiez sur le tableau de bord : <span class="path">Applications › Settings › Connections</span>.</p>
     <div class="state">
-      <div class="a"><b>2022 – 2024</b>L'élément <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> est présent. Le Bluetooth de la moto s'appelle <b>LB#…</b>. La première fois, 3 étapes : appairage Bluetooth → MyRide Link → Wi-Fi ou USB.</div>
-      <div class="g"><b>2025 – 2027</b>Pas d'élément Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. Le Bluetooth de la moto est <b>YCCU_…</b> ou <b>YSCCU_…</b>. Un seul appairage Bluetooth, puis Wi-Fi ou USB.</div>
+      <div class="a"><b>2022 – 2024</b>L'élément <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> est présent. Le Bluetooth de la moto s'appelle <b>LB#…</b>. La première fois, 3 étapes : appairage Bluetooth → MyRide&nbsp;Link → <span class="nw">Wi-Fi</span> ou USB.</div>
+      <div class="g"><b>2025 – 2027</b>Pas d'élément Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link. Le Bluetooth de la moto est <b><span class="nw">YCCU_…</span></b> ou <b>YSCCU_…</b>. Un seul appairage Bluetooth, puis <span class="nw">Wi-Fi</span> ou USB.</div>
     </div>
   </section>
 
@@ -506,21 +768,21 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>2. Première fois sur Android</h2>
     <p>La première fois que vous touchez <b>Connecter à la moto</b>, l'application ouvre un guide de première connexion qui coche chaque étape :</p>
     <ol class="steps">
-      <li><b>Supprimez les anciennes liaisons</b> (Y-Connect, MyRide-Link ou appairage précédent).<br>Téléphone : Paramètres › Bluetooth, ⚙ à côté de LB#… / YCCU_… › Dissocier ; Paramètres › Wi-Fi, si LB#… apparaît, touchez-le › <b>Oublier</b>.<br>Moto : <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, supprimez ce téléphone.</li>
-      <li><b>Appairez le Bluetooth.</b> Mettez le contact. Sur le tableau de bord ouvrez <span class="path">Applications › Settings › Connections › Bluetooth</span>, cochez Bluetooth puis choisissez <b>Make&nbsp;system&nbsp;discoverable</b>. Sur le téléphone ouvrez Paramètres › Bluetooth et choisissez LB#… / YCCU_…. Vérifiez que le code PIN correspond au nombre affiché et confirmez des deux côtés.</li>
-      <li><b>2022 – 2024 uniquement : MyRide Link.</b> Touchez d'abord <b>Connecter à la moto</b> dans NConnect, puis sur le tableau de bord choisissez <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect doit se connecter dans les <b>60&nbsp;secondes</b> ; sinon, choisissez à nouveau l'élément. <b>Ne rejoignez pas encore le Wi-Fi de la moto</b> : trop tôt, la moto coupe le Bluetooth.</li>
-      <li><b>Le Wi-Fi de la moto.</b> Sur le tableau de bord ouvrez <span class="path">Applications › Settings › Connections › Wi-Fi&nbsp;hotspot</span> et activez-le. Le réseau est LB#…, le mot de passe y est affiché. Saisissez-le dans le guide de NConnect : l'application rejoint seule le Wi-Fi de la moto ; Android demande une fois, choisissez LB#… › <b>Connecter</b>. Internet reste en 4G/5G.<br><b>Ou câble USB :</b> choisissez <b>Câble USB</b> sur l'accueil et branchez un câble de données sur la prise USB de la moto ; sautez l'étape Wi-Fi.</li>
+      <li><b>Supprimez les anciennes liaisons</b> (<span class="nw">Y-Connect</span>, MyRide-Link ou appairage précédent).<br>Téléphone : Paramètres › Bluetooth, ⚙ à côté de LB#… / <span class="nw">YCCU_…</span> › Dissocier ; Paramètres › <span class="nw">Wi-Fi</span>, si LB#… apparaît, touchez-le › <b>Oublier</b>.<br>Moto : <span class="path">Applications › Settings › Connections › Bluetooth › Paired device list</span>, supprimez ce téléphone.</li>
+      <li><b>Appairez le Bluetooth.</b> Mettez le contact. Sur le tableau de bord ouvrez <span class="path">Applications › Settings › Connections › Bluetooth</span>, cochez Bluetooth puis choisissez <b>Make&nbsp;system&nbsp;discoverable</b>. Sur le téléphone ouvrez Paramètres › Bluetooth et choisissez LB#… / <span class="nw">YCCU_…</span>. Vérifiez que le code PIN correspond au nombre affiché et confirmez des deux côtés.</li>
+      <li><b>2022 – 2024 uniquement : MyRide&nbsp;Link.</b> Touchez d'abord <b>Connecter à la moto</b> dans NConnect, puis sur le tableau de bord choisissez <span class="path">Connections › Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</span>. NConnect doit se connecter dans les <b>60&nbsp;secondes</b> ; sinon, choisissez à nouveau l'élément. <b>Ne rejoignez pas encore le <span class="nw">Wi-Fi</span> de la moto</b> : trop tôt, la moto coupe le Bluetooth.</li>
+      <li><b>Le <span class="nw">Wi-Fi</span> de la moto.</b> Sur le tableau de bord ouvrez <span class="path">Applications › Settings › Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot</span> et activez-le. Le réseau est LB#…, le mot de passe y est affiché. Saisissez-le dans le guide de NConnect : l'application rejoint seule le <span class="nw">Wi-Fi</span> de la moto ; Android demande une fois, choisissez LB#… › <b>Connecter</b>. Internet reste en <span class="nw">4G/5G</span>.<br><b>Ou câble USB :</b> choisissez <b>Câble USB</b> sur l'accueil et branchez un câble de données sur la prise USB de la moto ; sautez l'étape <span class="nw">Wi-Fi</span>.</li>
       <li><b>Carte au tableau de bord :</b> <b>maintenez HOME 1&nbsp;seconde</b> sur le tableau de bord. La carte NConnect s'affiche.</li>
     </ol>
-    <p>La carte de l'accueil montre chaque étape (Bluetooth, authentification, Wi-Fi, carte) avec son état et la suite à faire.</p>
+    <p>La carte de l'accueil montre chaque étape (Bluetooth, authentification, <span class="nw">Wi-Fi</span>, carte) avec son état et la suite à faire.</p>
   </section>
 
   <section class="box" id="fr-3">
     <h2>3. Première fois sur iPhone</h2>
     <ol class="steps">
-      <li>Connectez la moto <b>une fois avec l'application Yamaha</b> : MyRide-Link (2022 – 2024) ou Y-Connect (2025 – 2027). Vous pouvez la supprimer ensuite.</li>
-      <li>Mettez le contact et activez le Wi-Fi&nbsp;hotspot du tableau de bord (comme ci-dessus). Dans Réglages iPhone › Wi-Fi choisissez <b>LB#…</b> et saisissez le mot de passe affiché. Le tableau de bord n'a pas Internet, l'iPhone garde donc la 4G/5G (si iOS demande, continuez avec le Wi-Fi).</li>
-      <li>Pour que l'iPhone rejoigne seul le Wi-Fi de la moto à chaque fois, enregistrez le nom (LB#…) et le mot de passe dans NConnect, rubrique <b>Wi-Fi du tableau (connexion auto &amp; 5G actif)</b> (le bouton <b>Lire Wi-Fi</b> remplit le nom quand vous êtes sur LB#…).</li>
+      <li>Connectez la moto <b>une fois avec l'application Yamaha</b> : MyRide-Link (2022 – 2024) ou <span class="nw">Y-Connect</span> (2025 – 2027). Vous pouvez la supprimer ensuite.</li>
+      <li>Mettez le contact et activez le <span class="nw">Wi-Fi</span>&nbsp;hotspot du tableau de bord (comme ci-dessus). Dans Réglages iPhone › <span class="nw">Wi-Fi</span> choisissez <b>LB#…</b> et saisissez le mot de passe affiché. Le tableau de bord n'a pas Internet, l'iPhone garde donc la <span class="nw">4G/5G</span> (si iOS demande, continuez avec le <span class="nw">Wi-Fi</span>).</li>
+      <li>Pour que l'iPhone rejoigne seul le <span class="nw">Wi-Fi</span> de la moto à chaque fois, enregistrez le nom (LB#…) et le mot de passe dans NConnect, rubrique <b><span class="nw">Wi-Fi</span> du tableau (connexion auto &amp; 5G actif)</b> (le bouton <b>Lire <span class="nw">Wi-Fi</span></b> remplit le nom quand vous êtes sur LB#…).</li>
       <li>Sur l'accueil touchez <b>Connecter à la moto</b>, puis <b>maintenez HOME 1&nbsp;seconde</b> sur le tableau de bord.</li>
       <li>Avec un câble : branchez l'iPhone sur la prise USB de la moto avec un câble de données, touchez Connecter à la moto, maintenez HOME.</li>
     </ol>
@@ -530,7 +792,7 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. À chaque trajet</h2>
     <ol class="steps">
       <li>Mettez le contact, ouvrez NConnect, touchez <b>Connecter à la moto</b> (ou activez <b>Se connecter quand la moto est allumée</b> sur l'accueil).</li>
-      <li>Attendez le Bluetooth et le Wi-Fi (ou branchez le câble USB).</li>
+      <li>Attendez le Bluetooth et le <span class="nw">Wi-Fi</span> (ou branchez le câble USB).</li>
       <li><b>Maintenez HOME 1&nbsp;seconde</b> sur le tableau de bord pour passer à la carte NConnect. C'est le fonctionnement normal de la moto, pas une panne.</li>
     </ol>
   </section>
@@ -567,36 +829,36 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     </tbody></table>
     <p>Deux options en plus dans Réglages › Carte sur le tableau de bord › Avancé : <b>Grande interface Android&nbsp;Auto</b> et <b>Ouvrir la carte en plein écran au démarrage</b>.</p>
     <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
-    <p>Une fois l'iPhone sur le Wi-Fi LB#… de la moto, touchez la case <b>CarPlay</b> sur l'accueil de NConnect et suivez les étapes dans l'application. CarPlay s'affiche au tableau de bord et se pilote avec les commodos.</p>
+    <p>Une fois l'iPhone sur le <span class="nw">Wi-Fi</span> LB#… de la moto, touchez la case <b>CarPlay</b> sur l'accueil de NConnect et suivez les étapes dans l'application. CarPlay s'affiche au tableau de bord et se pilote avec les commodos.</p>
   </section>
 
   <section class="box" id="fr-7">
     <h2>7. À savoir</h2>
     <ul class="dots">
-      <li><b>Ne sautez jamais le Bluetooth</b>, même en Wi-Fi ou USB seuls : la moto n'ouvre le canal vidéo qu'à un téléphone appairé. Les motos 2022 – 2024 demandent aussi l'étape MyRide Link la première fois.</li>
-      <li><b>Android : ne rejoignez pas LB#… depuis les paramètres Wi-Fi du téléphone.</b> Tout le téléphone passerait par le Wi-Fi de la moto (sans Internet) et cartes et itinéraires ne chargeraient plus. Si c'est fait, touchez LB#… › <b>Oublier</b> et laissez NConnect s'y connecter.</li>
-      <li><b>Fermez MyRide-Link / Y-Connect</b> pendant l'utilisation de NConnect : elles se lancent seules quand la moto se connecte et prennent la liaison.</li>
+      <li><b>Ne sautez jamais le Bluetooth</b>, même en <span class="nw">Wi-Fi</span> ou USB seuls : la moto n'ouvre le canal vidéo qu'à un téléphone appairé. Les motos 2022 – 2024 demandent aussi l'étape MyRide&nbsp;Link la première fois.</li>
+      <li><b>Android : ne rejoignez pas LB#… depuis les paramètres <span class="nw">Wi-Fi</span> du téléphone.</b> Tout le téléphone passerait par le <span class="nw">Wi-Fi</span> de la moto (sans Internet) et cartes et itinéraires ne chargeraient plus. Si c'est fait, touchez LB#… › <b>Oublier</b> et laissez NConnect s'y connecter.</li>
+      <li><b>Fermez MyRide-Link / <span class="nw">Y-Connect</span></b> pendant l'utilisation de NConnect : elles se lancent seules quand la moto se connecte et prennent la liaison.</li>
       <li><b>Maintenir HOME 1&nbsp;seconde</b> pour afficher NConnect est le fonctionnement de la moto, pas une panne.</li>
-      <li>Le Wi-Fi de la moto est en <b>5&nbsp;GHz</b> : le téléphone doit voir LB#… dans sa liste Wi-Fi.</li>
+      <li>Le <span class="nw">Wi-Fi</span> de la moto est en <b>5&nbsp;GHz</b> : le téléphone doit voir LB#… dans sa liste <span class="nw">Wi-Fi</span>.</li>
       <li>Pas de musique / d'appels par la moto : Paramètres › Bluetooth, ⚙ à côté de LB#…, désactivez <b>Audio multimédia</b> et <b>Appels</b>. Carte, touches et notifications continuent de fonctionner.</li>
-      <li>Le téléphone garde la 4G/5G pour Internet sur le Wi-Fi de la moto.</li>
+      <li>Le téléphone garde la <span class="nw">4G/5G</span> pour Internet sur le <span class="nw">Wi-Fi</span> de la moto.</li>
     </ul>
   </section>
 
   <section class="box faq" id="fr-8">
     <h2>8. Dépannage</h2>
     <details><summary>Le tableau de bord affiche Connection error (2022 – 2024)</summary>
-      <p>Fermez complètement l'application Yamaha (MyRide-Link / Y-Connect), touchez Connecter à la moto dans NConnect, puis choisissez à nouveau <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> au tableau de bord dans les 60&nbsp;secondes.</p></details>
-    <details><summary>La moto coupe le Bluetooth, l'app indique « téléphone sur le Wi-Fi LB# »</summary>
-      <p>Le téléphone a rejoint le Wi-Fi de la moto trop tôt. Paramètres › Wi-Fi, touchez LB#… › Oublier, puis reconnectez.</p></details>
+      <p>Fermez complètement l'application Yamaha (MyRide-Link / <span class="nw">Y-Connect</span>), touchez Connecter à la moto dans NConnect, puis choisissez à nouveau <b>Pairing&nbsp;with&nbsp;the&nbsp;MyRide&nbsp;Link</b> au tableau de bord dans les 60&nbsp;secondes.</p></details>
+    <details><summary>La moto coupe le Bluetooth, l'app indique « téléphone sur le <span class="nw">Wi-Fi</span> LB# »</summary>
+      <p>Le téléphone a rejoint le <span class="nw">Wi-Fi</span> de la moto trop tôt. Paramètres › <span class="nw">Wi-Fi</span>, touchez LB#… › Oublier, puis reconnectez.</p></details>
     <details><summary>Tout le téléphone perd Internet sur la moto</summary>
-      <p>Le téléphone a rejoint LB#… depuis les paramètres Wi-Fi. Touchez LB#… › Oublier ; NConnect s'y connecte seul et garde Internet en 4G/5G.</p></details>
+      <p>Le téléphone a rejoint LB#… depuis les paramètres <span class="nw">Wi-Fi</span>. Touchez LB#… › Oublier ; NConnect s'y connecte seul et garde Internet en <span class="nw">4G/5G</span>.</p></details>
     <details><summary>Connecté, mais pas de carte au tableau de bord</summary>
       <p>Maintenez HOME 1&nbsp;seconde. Sinon : Déconnecter puis Connecter à nouveau dans l'application.</p></details>
     <details><summary>L'authentification n'aboutit pas / pas de connexion</summary>
-      <ul class="dots"><li>Coupez le contact 10&nbsp;secondes puis remettez-le.</li><li>Fermez MyRide-Link / Y-Connect ; coupez le Bluetooth des autres téléphones déjà appairés à la moto.</li><li>Toujours rien : recommencez à l'étape 1 (supprimer les anciennes liaisons).</li></ul></details>
+      <ul class="dots"><li>Coupez le contact 10&nbsp;secondes puis remettez-le.</li><li>Fermez MyRide-Link / <span class="nw">Y-Connect</span> ; coupez le Bluetooth des autres téléphones déjà appairés à la moto.</li><li>Toujours rien : recommencez à l'étape 1 (supprimer les anciennes liaisons).</li></ul></details>
     <details><summary>Le réseau LB#… n'apparaît pas</summary>
-      <p>Activez le Wi-Fi&nbsp;hotspot au tableau de bord (Connections › Wi-Fi&nbsp;hotspot). Si le téléphone ne voit jamais le réseau 5&nbsp;GHz de la moto, envoyez un rapport de bug.</p></details>
+      <p>Activez le <span class="nw">Wi-Fi</span>&nbsp;hotspot au tableau de bord (Connections › <span class="nw">Wi-Fi</span>&nbsp;hotspot). Si le téléphone ne voit jamais le réseau 5&nbsp;GHz de la moto, envoyez un rapport de bug.</p></details>
     <p style="margin-top:12px">Toujours bloqué ? Dans NConnect allez dans Réglages › Assistance › <b>Envoyer un rapport de bug</b> et indiquez le code du rapport sur notre <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
   </section>
 
@@ -607,9 +869,13 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
   <a href="./">nconnectapp.com</a>
   <a href="ios-install.html">iPhone</a>
   <a href="bmw.html">BMW</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="nvx-aerox.html">NVX / Aerox</a>
   <a href="tmax-tracer.html">TMAX / Tracer</a>
   <a href="zontes.html">Zontes</a>
+  <a href="cfmoto.html">CFMOTO</a>
   <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
 </div>
 </div>
 <script>

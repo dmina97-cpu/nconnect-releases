@@ -64,17 +64,17 @@ table.keys td{color:#d8dce8}
 .faq details p,.faq details ul{margin-top:8px}
 .footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
 [data-l]{display:none}
-html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="it"] [data-l="it"],html[data-lang="fr"] [data-l="fr"]{display:block}
-</style>
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="es"] [data-l="es"],html[data-lang="it"] [data-l="it"],html[data-lang="fr"] [data-l="fr"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
 <script>
-(function(){var L=['vi', 'en', 'it', 'fr'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+(function(){var L=['vi', 'en', 'es', 'it', 'fr'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
 </script>
 </head>
 <body>
 <div class="wrap">
 <nav>
   <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
-  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="it">IT</button><button data-set="fr">FR</button></div>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="es">ES</button><button data-set="it">IT</button><button data-set="fr">FR</button></div>
 </nav>
 
 <!-- ============================== VI ============================== -->
@@ -101,9 +101,9 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <ol class="steps">
       <li><b>Tắt app Zontes&nbsp;Smart</b> (và Carbit Ride nếu có): Cài đặt › Ứng dụng › chọn app › <b>Buộc dừng</b>. Chỉ một app được giữ kết nối với đồng hồ.</li>
       <li>Bật xe. Mã QR chiếu bản đồ hiện ngay trên <b>màn hình chính</b> của đồng hồ.</li>
-      <li>Trong NConnect bấm <b>Quét mã QR bản đồ</b> và quét mã đó. Mã chứa tên và mật khẩu Wi-Fi của đồng hồ, chỉ lưu trên máy bạn. Chỉ cần quét một lần.</li>
+      <li>Trong NConnect bấm <b>Quét mã QR bản đồ</b> và quét mã đó. Mã chứa tên và mật khẩu <span class="nw">Wi-Fi</span> của đồng hồ, chỉ lưu trên máy bạn. Chỉ cần quét một lần.</li>
       <li>Đồng hồ hiện <b>hai mã QR</b> (Android và iOS, như Zontes 350)? Chọn <b>mã iOS</b>, kể cả khi dùng điện thoại Android.</li>
-      <li>Bấm <b>Kết nối với xe</b>. Lần đầu Android hỏi vào Wi-Fi của đồng hồ (báo không có Internet): chọn <b>Kết nối</b>. Điện thoại vẫn dùng 4G/5G.</li>
+      <li>Bấm <b>Kết nối với xe</b>. Lần đầu Android hỏi vào <span class="nw">Wi-Fi</span> của đồng hồ (báo không có Internet): chọn <b>Kết nối</b>. Điện thoại vẫn dùng <span class="nw">4G/5G</span>.</li>
     </ol>
     <p>Có video hướng dẫn kết nối ngay trong app: thẻ Zontes › <b>Xem video hướng dẫn kết nối và sử dụng</b>.</p>
   </section>
@@ -123,8 +123,8 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. Mỗi lần đi</h2>
     <ol class="steps">
       <li>Bấm <b>Mở xe</b> trên app (hoặc bật xe bằng chìa), rồi bấm <b>Kết nối với xe</b>.</li>
-      <li>Wi-Fi của đồng hồ Zontes khởi động <b>khoảng 40&nbsp;giây đến 1&nbsp;phút</b> sau khi bật xe. App chờ rồi tự chiếu bản đồ, không cần bấm thêm.</li>
-      <li><span class="tag t-ios">iPhone</span> Nếu iPhone không tự vào Wi-Fi của đồng hồ: bấm <b>Sao chép mật khẩu Wi-Fi</b> trong app, vào Cài đặt iPhone › Wi-Fi, chọn mạng <b>ZT_…</b> của đồng hồ, dán mật khẩu rồi quay lại NConnect là bản đồ tự lên. Lần sau iPhone tự nhớ mạng này.</li>
+      <li><span class="nw">Wi-Fi</span> của đồng hồ Zontes khởi động <b>khoảng 40&nbsp;giây đến 1&nbsp;phút</b> sau khi bật xe. App chờ rồi tự chiếu bản đồ, không cần bấm thêm.</li>
+      <li><span class="tag t-ios">iPhone</span> Nếu iPhone không tự vào <span class="nw">Wi-Fi</span> của đồng hồ: bấm <b>Sao chép mật khẩu <span class="nw">Wi-Fi</span></b> trong app, vào Cài đặt iPhone › <span class="nw">Wi-Fi</span>, chọn mạng <b>ZT_…</b> của đồng hồ, dán mật khẩu rồi quay lại NConnect là bản đồ tự lên. Lần sau iPhone tự nhớ mạng này.</li>
     </ol>
   </section>
 
@@ -155,21 +155,21 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
       <li><b>Tắt Zontes&nbsp;Smart / Carbit Ride</b> trước khi dùng NConnect: app nào khác đang giữ kết nối thì NConnect báo và chờ, Buộc dừng app đó là NConnect tự nối lại.</li>
       <li>Có hai mã QR khác nhau: <b>mã bản đồ</b> (màn hình chính) và <b>mã điều khiển xe</b> (SET › Setting › Information).</li>
       <li>Đồng hồ có hai mã Android / iOS: luôn quét <b>mã iOS</b>.</li>
-      <li>Chờ đủ <b>1&nbsp;phút</b> sau khi bật xe để Wi-Fi đồng hồ khởi động.</li>
-      <li>Điện thoại vẫn dùng 4G/5G cho Internet khi đang nối Wi-Fi của đồng hồ.</li>
+      <li>Chờ đủ <b>1&nbsp;phút</b> sau khi bật xe để <span class="nw">Wi-Fi</span> đồng hồ khởi động.</li>
+      <li>Điện thoại vẫn dùng <span class="nw">4G/5G</span> cho Internet khi đang nối <span class="nw">Wi-Fi</span> của đồng hồ.</li>
     </ul>
   </section>
 
   <section class="box faq" id="vi-8">
     <h2>8. Gỡ rối</h2>
     <details><summary>Bấm Kết nối mà bản đồ không lên</summary>
-      <p>Chờ khoảng 1&nbsp;phút cho Wi-Fi đồng hồ khởi động. Vẫn không: tắt xe bật lại, Ngắt rồi Kết nối với xe.</p></details>
+      <p>Chờ khoảng 1&nbsp;phút cho <span class="nw">Wi-Fi</span> đồng hồ khởi động. Vẫn không: tắt xe bật lại, Ngắt rồi Kết nối với xe.</p></details>
     <details><summary>App báo có app khác đang giữ kết nối với đồng hồ</summary>
       <p>Vào Cài đặt điện thoại › Ứng dụng, chọn app đó (Zontes&nbsp;Smart, Carbit Ride…) › Buộc dừng (hoặc gỡ app). NConnect tự nối lại.</p></details>
     <details><summary>Đã quét mã nhưng không nối được</summary>
-      <p>Có thể đã quét mã Android (kiểu Wi-Fi Direct, NConnect chưa dùng được). Quét lại <b>mã iOS</b> trên đồng hồ.</p></details>
-    <details><summary>iPhone không tự vào Wi-Fi của đồng hồ</summary>
-      <p>Bấm Sao chép mật khẩu Wi-Fi, vào Cài đặt iPhone › Wi-Fi, chọn ZT_…, dán mật khẩu, quay lại NConnect. Kiểm tra Cài đặt › NConnect › Mạng cục bộ đang bật.</p></details>
+      <p>Có thể đã quét mã Android (kiểu <span class="nw">Wi-Fi</span> Direct, NConnect chưa dùng được). Quét lại <b>mã iOS</b> trên đồng hồ.</p></details>
+    <details><summary>iPhone không tự vào <span class="nw">Wi-Fi</span> của đồng hồ</summary>
+      <p>Bấm Sao chép mật khẩu <span class="nw">Wi-Fi</span>, vào Cài đặt iPhone › <span class="nw">Wi-Fi</span>, chọn ZT_…, dán mật khẩu, quay lại NConnect. Kiểm tra Cài đặt › NConnect › Mạng cục bộ đang bật.</p></details>
     <details><summary>Không mở / khoá được xe</summary>
       <p>Đứng gần xe, bật Bluetooth. Xe đã liên kết Zontes&nbsp;Smart thì cần đúng mật khẩu 6 số (Điều khiển xe Zontes › Mật khẩu Bluetooth); quên thì unbind and reset trong Zontes&nbsp;Smart.</p></details>
     <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b>, rồi báo mã báo cáo trên <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> hoặc nhóm cộng đồng.</p>
@@ -200,9 +200,9 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <ol class="steps">
       <li><b>Close Zontes&nbsp;Smart</b> (and Carbit Ride if you have it): Settings › Apps › the app › <b>Force stop</b>. Only one app can hold the link to the dash.</li>
       <li>Switch the bike on. The map QR code is right on the dash's <b>main screen</b>.</li>
-      <li>In NConnect tap <b>Scan the map QR</b> and scan it. It holds the dash's Wi-Fi name and password, stored only on your phone. You scan it once.</li>
+      <li>In NConnect tap <b>Scan the map QR</b> and scan it. It holds the dash's <span class="nw">Wi-Fi</span> name and password, stored only on your phone. You scan it once.</li>
       <li>The dash shows <b>two QR codes</b> (Android and iOS, as on the Zontes 350)? Scan the <b>iOS code</b>, even with an Android phone.</li>
-      <li>Tap <b>Connect to bike</b>. The first time Android asks to join the dash's Wi-Fi (it says no Internet): choose <b>Connect</b>. The phone keeps using 4G/5G.</li>
+      <li>Tap <b>Connect to bike</b>. The first time Android asks to join the dash's <span class="nw">Wi-Fi</span> (it says no Internet): choose <b>Connect</b>. The phone keeps using <span class="nw">4G/5G</span>.</li>
     </ol>
     <p>There is a connection video in the app: Zontes card › <b>Watch the connection and use video</b>.</p>
   </section>
@@ -222,8 +222,8 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. Every ride</h2>
     <ol class="steps">
       <li>Tap <b>Unlock bike</b> in the app (or switch on with the key), then <b>Connect to bike</b>.</li>
-      <li>The Zontes dash Wi-Fi starts <b>about 40&nbsp;seconds to 1&nbsp;minute</b> after switching on. The app waits and shows the map by itself.</li>
-      <li><span class="tag t-ios">iPhone</span> If the iPhone does not join the dash's Wi-Fi: tap <b>Copy Wi-Fi password</b> in the app, open iPhone Settings › Wi-Fi, pick the dash's <b>ZT_…</b> network, paste the password and go back to NConnect; the map comes up. Next time the iPhone remembers it.</li>
+      <li>The Zontes dash <span class="nw">Wi-Fi</span> starts <b>about 40&nbsp;seconds to 1&nbsp;minute</b> after switching on. The app waits and shows the map by itself.</li>
+      <li><span class="tag t-ios">iPhone</span> If the iPhone does not join the dash's <span class="nw">Wi-Fi</span>: tap <b>Copy <span class="nw">Wi-Fi</span> password</b> in the app, open iPhone Settings › <span class="nw">Wi-Fi</span>, pick the dash's <b>ZT_…</b> network, paste the password and go back to NConnect; the map comes up. Next time the iPhone remembers it.</li>
     </ol>
   </section>
 
@@ -254,24 +254,123 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
       <li><b>Close Zontes&nbsp;Smart / Carbit Ride</b> before using NConnect: if another app holds the link, NConnect says so and waits; force stop it and NConnect reconnects.</li>
       <li>There are two different QR codes: the <b>map code</b> (main screen) and the <b>bike-control code</b> (SET › Setting › Information).</li>
       <li>Two codes for Android / iOS on the dash: always scan the <b>iOS code</b>.</li>
-      <li>Give the dash Wi-Fi a full <b>minute</b> after switching on.</li>
-      <li>The phone keeps using 4G/5G for Internet while on the dash's Wi-Fi.</li>
+      <li>Give the dash <span class="nw">Wi-Fi</span> a full <b>minute</b> after switching on.</li>
+      <li>The phone keeps using <span class="nw">4G/5G</span> for Internet while on the dash's <span class="nw">Wi-Fi</span>.</li>
     </ul>
   </section>
 
   <section class="box faq" id="en-8">
     <h2>8. Troubleshooting</h2>
     <details><summary>I tapped Connect but no map</summary>
-      <p>Wait about a minute for the dash Wi-Fi. Still nothing: switch the bike off and on, Disconnect, then Connect to bike.</p></details>
+      <p>Wait about a minute for the dash <span class="nw">Wi-Fi</span>. Still nothing: switch the bike off and on, Disconnect, then Connect to bike.</p></details>
     <details><summary>The app says another app holds the link to the dash</summary>
       <p>Phone Settings › Apps, pick that app (Zontes&nbsp;Smart, Carbit Ride…) › Force stop (or uninstall). NConnect reconnects by itself.</p></details>
     <details><summary>Scanned the code but it will not connect</summary>
-      <p>You may have scanned the Android code (Wi-Fi Direct, not usable by NConnect yet). Scan the <b>iOS code</b> on the dash.</p></details>
-    <details><summary>The iPhone does not join the dash's Wi-Fi</summary>
-      <p>Tap Copy Wi-Fi password, open iPhone Settings › Wi-Fi, pick ZT_…, paste, go back to NConnect. Check Settings › NConnect › Local Network is on.</p></details>
+      <p>You may have scanned the Android code (<span class="nw">Wi-Fi</span> Direct, not usable by NConnect yet). Scan the <b>iOS code</b> on the dash.</p></details>
+    <details><summary>The iPhone does not join the dash's <span class="nw">Wi-Fi</span></summary>
+      <p>Tap Copy <span class="nw">Wi-Fi</span> password, open iPhone Settings › <span class="nw">Wi-Fi</span>, pick ZT_…, paste, go back to NConnect. Check Settings › NConnect › Local Network is on.</p></details>
     <details><summary>Cannot unlock / lock the bike</summary>
       <p>Stand near the bike with Bluetooth on. A bike linked with Zontes&nbsp;Smart needs the right 6-digit password (Zontes bike control › Bluetooth password); if forgotten, unbind and reset in Zontes&nbsp;Smart.</p></details>
     <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== ES ============================== -->
+<div data-l="es">
+  <div class="eyebrow">Guía · Zontes</div>
+  <h1>Usar NConnect en una Zontes</h1>
+  <p class="lead">Desde instalar la app hasta el mapa en el tablero, en Android y iPhone, más el control de la moto (desbloquear, bloquear), la presión de neumáticos y lo que hay que tener en cuenta. Para Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
+  <div class="toc"><a href="#es-1">1. Instalar</a><a href="#es-2">2. Primera vez: mapa</a><a href="#es-3">3. Control de la moto</a><a href="#es-4">4. Cada salida</a><a href="#es-5">5. Controlar NConnect</a><a href="#es-6">6. Funciones Zontes</a><a href="#es-7">7. A tener en cuenta</a><a href="#es-8">8. Problemas</a></div>
+
+  <section class="box" id="es-1">
+    <h2>1. Instalar la app</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Descarga el APK en <a href="./?lang=es">nconnectapp.com</a>. Si se bloquea: Play Store › tu foto › Play Protect › ⚙ › pausa el análisis de apps un momento (vuelve a activarlo después). Abre el archivo y permite instalar desde esta fuente.</li>
+      <li>Abre NConnect y permite lo que pide: <b>Cámara</b> (escanear el QR), <b>Dispositivos cercanos</b>, <b>Ubicación "Permitir todo el tiempo"</b>, <b>Notificaciones</b>. Desactiva la optimización de batería para NConnect.</li>
+      <li>Elige tu moto: <b>Zontes</b> › tu modelo.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>Instala el IPA con la <a href="ios-install.html">guía de instalación en iPhone</a> (con videos). Permite Cámara, Bluetooth, Ubicación "Siempre" y <b>Red local</b>, y elige tu moto como arriba.</p>
+  </section>
+
+  <section class="box" id="es-2">
+    <h2>2. Primera vez: el mapa en el tablero</h2>
+    <ol class="steps">
+      <li><b>Cierra Zontes&nbsp;Smart</b> (y Carbit Ride si la tienes): Ajustes › Aplicaciones › la app › <b>Forzar detención</b>. Solo una app puede tener el enlace con el tablero.</li>
+      <li>Enciende la moto. El código QR del mapa está en la <b>pantalla principal</b> del tablero.</li>
+      <li>En NConnect toca <b>Escanear el QR del mapa</b> y escanéalo. Contiene el nombre y la contraseña del <span class="nw">Wi-Fi</span> del tablero, guardados solo en tu móvil. Se escanea una sola vez.</li>
+      <li>¿El tablero muestra <b>dos códigos QR</b> (Android e iOS, como en la Zontes 350)? Escanea el <b>código iOS</b>, aunque tengas un Android.</li>
+      <li>Toca <b>Conectar a la moto</b>. La primera vez Android pregunta si unirse al <span class="nw">Wi-Fi</span> del tablero (dice que no hay Internet): elige <b>Conectar</b>. El móvil sigue usando <span class="nw">4G/5G</span>.</li>
+    </ol>
+    <p>En la app hay un video de conexión: tarjeta Zontes › <b>Ver el video: conectar y usar</b>.</p>
+  </section>
+
+  <section class="box" id="es-3">
+    <h2>3. Control de la moto desde el móvil (opcional)</h2>
+    <p>Desbloquear / bloquear, asiento, tapón de gasolina y encontrar la moto en un aparcamiento por Bluetooth, como la app Zontes&nbsp;Smart.</p>
+    <ol class="steps">
+      <li>En la moto mantén la tecla <b>SET</b> de la piña izquierda para abrir <b>Setting</b> y elige <b>Information</b>: ahí hay un código QR. <b>No es el código del mapa.</b></li>
+      <li>En NConnect toca <b>Escanear el QR de control de la moto</b> y escanéalo (o elige una foto suya, o escribe el código de la moto).</li>
+      <li><b>Contraseña Bluetooth:</b> no hace falta si la moto nunca se vinculó con Zontes&nbsp;Smart. Si se vinculó, escribe la contraseña de 6 dígitos que pusiste entonces. ¿La olvidaste? En Zontes&nbsp;Smart toca <b>desvincular y restablecer</b> y usa NConnect enseguida (o vincula otra vez para poner una contraseña nueva).</li>
+    </ol>
+    <div class="tip"><b>¿No hay código en Information?</b> Quita la pila de la llave, apoya la llave en el punto marcado del hueco derecho para desbloquear por NFC y abre la opción otra vez.</div>
+  </section>
+
+  <section class="box" id="es-4">
+    <h2>4. Cada salida</h2>
+    <ol class="steps">
+      <li>Toca <b>Desbloquear moto</b> en la app (o enciende con la llave) y luego <b>Conectar a la moto</b>.</li>
+      <li>El <span class="nw">Wi-Fi</span> del tablero Zontes arranca <b>entre 40&nbsp;segundos y 1&nbsp;minuto</b> después de encender. La app espera y muestra el mapa sola.</li>
+      <li><span class="tag t-ios">iPhone</span> Si el iPhone no se une al <span class="nw">Wi-Fi</span> del tablero: toca <b>copiar la contraseña del <span class="nw">Wi-Fi</span></b> en la app, abre Ajustes › <span class="nw">Wi-Fi</span> del iPhone, elige la red <b>ZT_…</b> del tablero, pega la contraseña y vuelve a NConnect; aparece el mapa. La próxima vez el iPhone la recuerda.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="es-5">
+    <h2>5. Controlar NConnect en ruta</h2>
+    <p>La proyección del tablero Zontes es <b>en un solo sentido</b>: las teclas de la piña no pueden controlar NConnect. Cambia de pantalla, OK y zoom con una de estas opciones:</p>
+    <ul class="dots">
+      <li><b>Widget en la pantalla de inicio</b> <span class="tag t-and">Android</span>: tarjeta Zontes › <b>Añadir widget a la pantalla de inicio</b>. Un toque, sin abrir la app. ◀ aleja, ▶ acerca (en la pantalla de música: pista anterior / siguiente).</li>
+      <li><b>Teclas en pantalla</b> en la app y en la <b>notificación</b>.</li>
+      <li>Un <b>mando Bluetooth de manillar</b> (tipo control de música) o los <b>botones del intercomunicador</b>. Enseña los botones en la tarjeta Zontes › botones de control.</li>
+    </ul>
+    <p>A menos de 300&nbsp;m de un giro el mapa muestra la tarjeta del giro; los mensajes nuevos aparecen como un aviso arriba.</p>
+  </section>
+
+  <section class="box" id="es-6">
+    <h2>6. Funciones Zontes</h2>
+    <ul class="dots">
+      <li>Los <b>sensores de presión de neumáticos de la propia moto</b> en el tablero y en la app.</li>
+      <li><b>Control de la moto Zontes</b>: desbloquear / bloquear, asiento, tapón de gasolina, <b>encontrar la moto en un aparcamiento</b> (luces y claxon), voltaje de la batería, luces ambiente.</li>
+      <li><b>Cámara del tablero (DVR)</b>: reproducir videos si la moto tiene la cámara.</li>
+      <li><span class="tag t-ios">iPhone</span> <b>Apple&nbsp;CarPlay</b> en el tablero Zontes: toca la casilla <b>CarPlay</b> en Inicio y sigue los pasos de la app.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="es-7">
+    <h2>7. A tener en cuenta</h2>
+    <ul class="dots">
+      <li><b>Cierra Zontes&nbsp;Smart / Carbit Ride</b> antes de usar NConnect: si otra app tiene el enlace, NConnect lo dice y espera; fuerza su detención y NConnect vuelve a conectar.</li>
+      <li>Hay dos códigos QR distintos: el <b>código del mapa</b> (pantalla principal) y el <b>código de control de la moto</b> (SET › Setting › Information).</li>
+      <li>Dos códigos Android / iOS en el tablero: escanea siempre el <b>código iOS</b>.</li>
+      <li>Dale al <span class="nw">Wi-Fi</span> del tablero un <b>minuto</b> completo después de encender.</li>
+      <li>El móvil sigue usando <span class="nw">4G/5G</span> para Internet mientras está en el <span class="nw">Wi-Fi</span> del tablero.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="es-8">
+    <h2>8. Solución de problemas</h2>
+    <details><summary>Toqué Conectar pero no hay mapa</summary>
+      <p>Espera un minuto al <span class="nw">Wi-Fi</span> del tablero. Si sigue sin nada: apaga y enciende la moto, Desconectar y luego Conectar a la moto.</p></details>
+    <details><summary>La app dice que otra app tiene el enlace con el tablero</summary>
+      <p>Ajustes del móvil › Aplicaciones, elige esa app (Zontes&nbsp;Smart, Carbit Ride…) › Forzar detención (o desinstálala). NConnect vuelve a conectar solo.</p></details>
+    <details><summary>Escaneé el código pero no conecta</summary>
+      <p>Puede que escanearas el código Android (<span class="nw">Wi-Fi</span> Direct, que NConnect aún no usa). Escanea el <b>código iOS</b> del tablero.</p></details>
+    <details><summary>El iPhone no se une al <span class="nw">Wi-Fi</span> del tablero</summary>
+      <p>Toca copiar la contraseña del <span class="nw">Wi-Fi</span>, abre Ajustes › <span class="nw">Wi-Fi</span> del iPhone, elige ZT_…, pega y vuelve a NConnect. Comprueba que Ajustes › NConnect › Red local está activado.</p></details>
+    <details><summary>No puedo desbloquear / bloquear la moto</summary>
+      <p>Ponte cerca de la moto con el Bluetooth activado. Una moto vinculada con Zontes&nbsp;Smart necesita la contraseña de 6 dígitos correcta (Control de la moto Zontes › Contraseña Bluetooth); si la olvidaste, desvincula y restablece en Zontes&nbsp;Smart.</p></details>
+    <p style="margin-top:12px">¿Sigue sin funcionar? En NConnect ve a Ajustes › Soporte › <b>Enviar informe de errores</b> y publica el código del informe en nuestro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
   </section>
 
 </div>
@@ -299,9 +398,9 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <ol class="steps">
       <li><b>Chiudi Zontes&nbsp;Smart</b> (e Carbit Ride se c'è): Impostazioni › App › l'app › <b>Arresto forzato</b>. Solo un'app alla volta può tenere il collegamento con il cruscotto.</li>
       <li>Accendi la moto. Il QR della mappa è sulla <b>schermata principale</b> del cruscotto.</li>
-      <li>In NConnect tocca <b>Scansiona QR mappa</b> e inquadralo. Contiene nome e password del Wi-Fi del cruscotto, salvati solo sul tuo telefono. Basta farlo una volta.</li>
+      <li>In NConnect tocca <b>Scansiona QR mappa</b> e inquadralo. Contiene nome e password del <span class="nw">Wi-Fi</span> del cruscotto, salvati solo sul tuo telefono. Basta farlo una volta.</li>
       <li>Il cruscotto mostra <b>due QR</b> (Android e iOS, come sulla Zontes 350)? Scansiona il <b>codice iOS</b>, anche con un telefono Android.</li>
-      <li>Tocca <b>Connetti alla moto</b>. La prima volta Android chiede di entrare nel Wi-Fi del cruscotto (dice senza Internet): scegli <b>Connetti</b>. Il telefono continua a usare 4G/5G.</li>
+      <li>Tocca <b>Connetti alla moto</b>. La prima volta Android chiede di entrare nel <span class="nw">Wi-Fi</span> del cruscotto (dice senza Internet): scegli <b>Connetti</b>. Il telefono continua a usare <span class="nw">4G/5G</span>.</li>
     </ol>
     <p>Nell'app c'è un video sul collegamento: scheda Zontes › <b>Guarda il video di collegamento e uso</b>.</p>
   </section>
@@ -321,8 +420,8 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. A ogni uscita</h2>
     <ol class="steps">
       <li>Tocca <b>Sblocca moto</b> nell'app (o accendi con la chiave), poi <b>Connetti alla moto</b>.</li>
-      <li>Il Wi-Fi del cruscotto Zontes parte <b>circa 40&nbsp;secondi – 1 minuto</b> dopo l'accensione. L'app attende e mostra la mappa da sola.</li>
-      <li><span class="tag t-ios">iPhone</span> Se l'iPhone non entra nel Wi-Fi del cruscotto: tocca <b>Copia password Wi-Fi</b> nell'app, apri Impostazioni iPhone › Wi-Fi, scegli la rete <b>ZT_…</b>, incolla la password e torna in NConnect; la mappa compare. La volta dopo l'iPhone la ricorda.</li>
+      <li>Il <span class="nw">Wi-Fi</span> del cruscotto Zontes parte <b>circa 40&nbsp;secondi – 1&nbsp;minuto</b> dopo l'accensione. L'app attende e mostra la mappa da sola.</li>
+      <li><span class="tag t-ios">iPhone</span> Se l'iPhone non entra nel <span class="nw">Wi-Fi</span> del cruscotto: tocca <b>Copia password <span class="nw">Wi-Fi</span></b> nell'app, apri Impostazioni iPhone › <span class="nw">Wi-Fi</span>, scegli la rete <b>ZT_…</b>, incolla la password e torna in NConnect; la mappa compare. La volta dopo l'iPhone la ricorda.</li>
     </ol>
   </section>
 
@@ -353,21 +452,21 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
       <li><b>Chiudi Zontes&nbsp;Smart / Carbit Ride</b> prima di usare NConnect: se un'altra app tiene il collegamento, NConnect lo segnala e attende; fai l'arresto forzato e NConnect si ricollega.</li>
       <li>Ci sono due QR diversi: <b>codice mappa</b> (schermata principale) e <b>codice controllo moto</b> (SET › Setting › Information).</li>
       <li>Due codici Android / iOS sul cruscotto: scansiona sempre il <b>codice iOS</b>.</li>
-      <li>Lascia al Wi-Fi del cruscotto un <b>minuto</b> intero dopo l'accensione.</li>
-      <li>Il telefono continua a usare 4G/5G per Internet mentre è sul Wi-Fi del cruscotto.</li>
+      <li>Lascia al <span class="nw">Wi-Fi</span> del cruscotto un <b>minuto</b> intero dopo l'accensione.</li>
+      <li>Il telefono continua a usare <span class="nw">4G/5G</span> per Internet mentre è sul <span class="nw">Wi-Fi</span> del cruscotto.</li>
     </ul>
   </section>
 
   <section class="box faq" id="it-8">
     <h2>8. Problemi</h2>
     <details><summary>Ho toccato Connetti ma la mappa non compare</summary>
-      <p>Attendi circa un minuto per il Wi-Fi del cruscotto. Ancora niente: spegni e riaccendi la moto, Disconnetti, poi Connetti alla moto.</p></details>
+      <p>Attendi circa un minuto per il <span class="nw">Wi-Fi</span> del cruscotto. Ancora niente: spegni e riaccendi la moto, Disconnetti, poi Connetti alla moto.</p></details>
     <details><summary>L'app dice che un'altra app tiene il collegamento</summary>
       <p>Impostazioni del telefono › App, scegli quell'app (Zontes&nbsp;Smart, Carbit Ride…) › Arresto forzato (o disinstalla). NConnect si ricollega da solo.</p></details>
     <details><summary>Ho scansionato il codice ma non si collega</summary>
-      <p>Forse hai scansionato il codice Android (Wi-Fi Direct, non ancora utilizzabile da NConnect). Scansiona il <b>codice iOS</b> sul cruscotto.</p></details>
-    <details><summary>L'iPhone non entra nel Wi-Fi del cruscotto</summary>
-      <p>Tocca Copia password Wi-Fi, apri Impostazioni iPhone › Wi-Fi, scegli ZT_…, incolla, torna in NConnect. Verifica che Impostazioni › NConnect › Rete locale sia attivo.</p></details>
+      <p>Forse hai scansionato il codice Android (<span class="nw">Wi-Fi</span> Direct, non ancora utilizzabile da NConnect). Scansiona il <b>codice iOS</b> sul cruscotto.</p></details>
+    <details><summary>L'iPhone non entra nel <span class="nw">Wi-Fi</span> del cruscotto</summary>
+      <p>Tocca Copia password <span class="nw">Wi-Fi</span>, apri Impostazioni iPhone › <span class="nw">Wi-Fi</span>, scegli ZT_…, incolla, torna in NConnect. Verifica che Impostazioni › NConnect › Rete locale sia attivo.</p></details>
     <details><summary>Non riesco a sbloccare / bloccare la moto</summary>
       <p>Stai vicino alla moto con il Bluetooth attivo. Una moto collegata a Zontes&nbsp;Smart richiede la password di 6 cifre corretta (Comandi moto Zontes › Password Bluetooth); se dimenticata, unbind and reset in Zontes&nbsp;Smart.</p></details>
     <p style="margin-top:12px">Ancora bloccato? In NConnect vai su Impostazioni › Supporto › <b>Invia segnalazione</b> e scrivi il codice della segnalazione sul nostro <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
@@ -398,9 +497,9 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <ol class="steps">
       <li><b>Fermez Zontes&nbsp;Smart</b> (et Carbit Ride si présent) : Paramètres › Applications › l'application › <b>Forcer l'arrêt</b>. Une seule application peut tenir la liaison avec le tableau de bord.</li>
       <li>Mettez le contact. Le QR de la carte est sur l'<b>écran principal</b> du tableau de bord.</li>
-      <li>Dans NConnect touchez <b>Scanner le QR carte</b> et scannez-le. Il contient le nom et le mot de passe Wi-Fi du tableau de bord, enregistrés uniquement sur votre téléphone. Une seule fois suffit.</li>
+      <li>Dans NConnect touchez <b>Scanner le QR carte</b> et scannez-le. Il contient le nom et le mot de passe <span class="nw">Wi-Fi</span> du tableau de bord, enregistrés uniquement sur votre téléphone. Une seule fois suffit.</li>
       <li>Le tableau de bord affiche <b>deux QR</b> (Android et iOS, comme sur la Zontes 350) ? Scannez le <b>code iOS</b>, même avec un téléphone Android.</li>
-      <li>Touchez <b>Connecter à la moto</b>. La première fois Android propose de rejoindre le Wi-Fi du tableau de bord (sans Internet) : choisissez <b>Connecter</b>. Le téléphone garde la 4G/5G.</li>
+      <li>Touchez <b>Connecter à la moto</b>. La première fois Android propose de rejoindre le <span class="nw">Wi-Fi</span> du tableau de bord (sans Internet) : choisissez <b>Connecter</b>. Le téléphone garde la <span class="nw">4G/5G</span>.</li>
     </ol>
     <p>Une vidéo de connexion est dans l'application : carte Zontes › <b>Voir la vidéo de connexion et d'utilisation</b>.</p>
   </section>
@@ -420,8 +519,8 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
     <h2>4. À chaque trajet</h2>
     <ol class="steps">
       <li>Touchez <b>Déverrouiller la moto</b> dans l'application (ou mettez le contact avec la clé), puis <b>Connecter à la moto</b>.</li>
-      <li>Le Wi-Fi du tableau de bord Zontes démarre <b>environ 40&nbsp;secondes à 1&nbsp;minute</b> après la mise du contact. L'application attend et affiche la carte toute seule.</li>
-      <li><span class="tag t-ios">iPhone</span> Si l'iPhone ne rejoint pas le Wi-Fi du tableau de bord : touchez <b>Copier le mot de passe Wi-Fi</b> dans l'application, ouvrez Réglages iPhone › Wi-Fi, choisissez le réseau <b>ZT_…</b>, collez le mot de passe et revenez dans NConnect ; la carte s'affiche. La fois suivante l'iPhone s'en souvient.</li>
+      <li>Le <span class="nw">Wi-Fi</span> du tableau de bord Zontes démarre <b>environ 40&nbsp;secondes à 1&nbsp;minute</b> après la mise du contact. L'application attend et affiche la carte toute seule.</li>
+      <li><span class="tag t-ios">iPhone</span> Si l'iPhone ne rejoint pas le <span class="nw">Wi-Fi</span> du tableau de bord : touchez <b>Copier le mot de passe <span class="nw">Wi-Fi</span></b> dans l'application, ouvrez Réglages iPhone › <span class="nw">Wi-Fi</span>, choisissez le réseau <b>ZT_…</b>, collez le mot de passe et revenez dans NConnect ; la carte s'affiche. La fois suivante l'iPhone s'en souvient.</li>
     </ol>
   </section>
 
@@ -452,21 +551,21 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
       <li><b>Fermez Zontes&nbsp;Smart / Carbit Ride</b> avant d'utiliser NConnect : si une autre application tient la liaison, NConnect le signale et attend ; forcez son arrêt et NConnect se reconnecte.</li>
       <li>Il y a deux QR différents : le <b>code carte</b> (écran principal) et le <b>code contrôle de la moto</b> (SET › Setting › Information).</li>
       <li>Deux codes Android / iOS au tableau de bord : scannez toujours le <b>code iOS</b>.</li>
-      <li>Laissez une bonne <b>minute</b> au Wi-Fi du tableau de bord après la mise du contact.</li>
-      <li>Le téléphone garde la 4G/5G pour Internet sur le Wi-Fi du tableau de bord.</li>
+      <li>Laissez une bonne <b>minute</b> au <span class="nw">Wi-Fi</span> du tableau de bord après la mise du contact.</li>
+      <li>Le téléphone garde la <span class="nw">4G/5G</span> pour Internet sur le <span class="nw">Wi-Fi</span> du tableau de bord.</li>
     </ul>
   </section>
 
   <section class="box faq" id="fr-8">
     <h2>8. Dépannage</h2>
     <details><summary>J'ai touché Connecter mais pas de carte</summary>
-      <p>Attendez environ une minute pour le Wi-Fi du tableau de bord. Toujours rien : coupez et remettez le contact, Déconnecter, puis Connecter à la moto.</p></details>
+      <p>Attendez environ une minute pour le <span class="nw">Wi-Fi</span> du tableau de bord. Toujours rien : coupez et remettez le contact, Déconnecter, puis Connecter à la moto.</p></details>
     <details><summary>L'application indique qu'une autre application tient la liaison</summary>
       <p>Paramètres du téléphone › Applications, choisissez cette application (Zontes&nbsp;Smart, Carbit Ride…) › Forcer l'arrêt (ou désinstaller). NConnect se reconnecte seul.</p></details>
     <details><summary>Code scanné mais pas de connexion</summary>
-      <p>Vous avez peut-être scanné le code Android (Wi-Fi Direct, pas encore utilisable par NConnect). Scannez le <b>code iOS</b> du tableau de bord.</p></details>
-    <details><summary>L'iPhone ne rejoint pas le Wi-Fi du tableau de bord</summary>
-      <p>Touchez Copier le mot de passe Wi-Fi, ouvrez Réglages iPhone › Wi-Fi, choisissez ZT_…, collez, revenez dans NConnect. Vérifiez que Réglages › NConnect › Réseau local est activé.</p></details>
+      <p>Vous avez peut-être scanné le code Android (<span class="nw">Wi-Fi</span> Direct, pas encore utilisable par NConnect). Scannez le <b>code iOS</b> du tableau de bord.</p></details>
+    <details><summary>L'iPhone ne rejoint pas le <span class="nw">Wi-Fi</span> du tableau de bord</summary>
+      <p>Touchez Copier le mot de passe <span class="nw">Wi-Fi</span>, ouvrez Réglages iPhone › <span class="nw">Wi-Fi</span>, choisissez ZT_…, collez, revenez dans NConnect. Vérifiez que Réglages › NConnect › Réseau local est activé.</p></details>
     <details><summary>Impossible de déverrouiller / verrouiller la moto</summary>
       <p>Restez près de la moto, Bluetooth activé. Une moto liée à Zontes&nbsp;Smart demande le bon mot de passe à 6 chiffres (Commandes de la Zontes › Mot de passe Bluetooth) ; oublié, faites unbind and reset dans Zontes&nbsp;Smart.</p></details>
     <p style="margin-top:12px">Toujours bloqué ? Dans NConnect allez dans Réglages › Assistance › <b>Envoyer un rapport de bug</b> et indiquez le code du rapport sur notre <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
@@ -479,9 +578,13 @@ html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-
   <a href="./">nconnectapp.com</a>
   <a href="ios-install.html">iPhone</a>
   <a href="bmw.html">BMW</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="nvx-aerox.html">NVX / Aerox</a>
   <a href="tmax-tracer.html">TMAX / Tracer</a>
   <a href="zontes.html">Zontes</a>
+  <a href="cfmoto.html">CFMOTO</a>
   <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
 </div>
 </div>
 <script>

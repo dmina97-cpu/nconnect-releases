@@ -1,0 +1,485 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NConnect · XMAX / NMAX / MT-09 / R9</title>
+<meta name="description" content="Hướng dẫn chi tiết dùng NConnect trên Yamaha XMAX 300, NMAX 155, MT-09, YZF-R9: cài app, ghép đôi, mỗi lần đi, phím, gỡ rối. Detailed guide.">
+<meta property="og:title" content="NConnect · XMAX / NMAX / MT-09 / R9">
+<meta property="og:description" content="Hướng dẫn chi tiết dùng NConnect trên Yamaha XMAX 300, NMAX 155, MT-09, YZF-R9: cài app, ghép đôi, mỗi lần đi, phím, gỡ rối. Detailed guide.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}
+.state>div>b:first-child{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="th"] [data-l="th"],html[data-lang="id"] [data-l="id"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
+<script>
+(function(){var L=['vi', 'en', 'th', 'id'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="th">TH</button><button data-set="id">ID</button></div>
+</nav>
+
+<!-- ============================== VI ============================== -->
+<div data-l="vi">
+  <div class="eyebrow">Hướng dẫn · Yamaha Bluetooth</div>
+  <h1>Dùng NConnect trên XMAX, NMAX, <span class="nw">MT-09</span>, <span class="nw">MT-07</span>, R9</h1>
+  <p class="lead">Từ cài app tới bản đồ trên đồng hồ TFT, cho Android và iPhone: ghép Bluetooth với xe, kết nối, phím trên tay lái và các điểm cần lưu ý. Cho Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-09</span> / <span class="nw">MT-09</span> SP (2024 trở lên), <span class="nw">MT-07</span> (2025 trở lên), <span class="nw">YZF-R9</span> (2025 trở lên): các xe có đồng hồ TFT kết nối app <span class="nw">Y-Connect</span>.</p>
+  <div class="toc"><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Trước khi ghép</a><a href="#vi-3">3. Ghép Bluetooth</a><a href="#vi-4">4. Kết nối</a><a href="#vi-5">5. Mỗi lần đi</a><a href="#vi-6">6. Phím trên xe</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
+
+  <section class="box" id="vi-1">
+    <h2>1. Cài app</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Tải file APK ở <a href="./?lang=vi">nconnectapp.com</a>. Nếu máy chặn: Play Store › ảnh đại diện › Play Protect › ⚙ › tạm tắt quét ứng dụng (cài xong bật lại). Mở file, cho phép cài từ nguồn này.</li>
+      <li>Mở NConnect, cho phép những gì app hỏi: <b>Thiết bị ở gần</b> (Bluetooth), <b>Vị trí "Luôn cho phép"</b>, <b>Thông báo</b>, <b>Truy cập thông báo</b> (để đưa tin nhắn, cuộc gọi lên đồng hồ). Tắt tối ưu pin cho NConnect.</li>
+      <li>Chọn xe: <b>Yamaha</b> › đúng dòng xe của bạn.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>Cài IPA theo <a href="ios-install.html">hướng dẫn cài trên iPhone</a> (có video). Cho phép Bluetooth, Vị trí "Luôn luôn", Thông báo, rồi chọn xe như trên.</p>
+  </section>
+
+  <section class="box" id="vi-2">
+    <h2>2. Trước khi ghép: tắt app khác</h2>
+    <p>Theo Yamaha, mỗi xe chỉ kết nối <b>một điện thoại, một app</b> tại một thời điểm. Nếu máy có <b><span class="nw">Y-Connect</span></b> hay <b>DashConnect</b>, hãy dừng hẳn chúng trước:</p>
+    <ul class="dots">
+      <li><span class="tag t-and">Android</span> Cài đặt › Ứng dụng › <span class="nw">Y-Connect</span> › <b>Buộc dừng</b> (hoặc gỡ quyền Thiết bị ở gần).</li>
+      <li><span class="tag t-ios">iPhone</span> Vuốt tắt <span class="nw">Y-Connect</span>, hoặc Cài đặt › <span class="nw">Y-Connect</span> › tắt Bluetooth.</li>
+    </ul>
+    <p>Nếu trước đây xe đã ghép với máy này qua <span class="nw">Y-Connect</span> thì vẫn dùng lại được, không cần xoá. Chỉ xoá ghép đôi cũ khi kết nối hay lỗi (xem mục 8).</p>
+  </section>
+
+  <section class="box" id="vi-3">
+    <h2>3. Ghép Bluetooth với xe (một lần)</h2>
+    <ol class="steps">
+      <li>Bật xe (khoá ON), dừng hẳn xe.</li>
+      <li>Trên đồng hồ vào <b>Cài đặt</b> (Setting) › <b>Kết nối</b> (Connection) › <b>Bluetooth</b> › <b>Make&nbsp;system&nbsp;discoverable</b> (cho phép tìm thấy). Đồng hồ chờ điện thoại trong khoảng một phút.</li>
+      <li><span class="tag t-and">Android</span> Trên điện thoại vào Cài đặt › Bluetooth › Ghép thiết bị mới, chọn xe tên <b><span class="nw">YCCU_…</span></b>. So mã số trên đồng hồ và trên máy giống nhau thì bấm <b>Ghép nối</b> ở cả hai bên.</li>
+      <li><span class="tag t-ios">iPhone</span> Mở NConnect, bấm <b>Kết nối với xe</b>: iPhone hiện hộp thoại ghép đôi với <b><span class="nw">YCCU_…</span></b>, chọn <b>Ghép đôi</b>, rồi xác nhận trên đồng hồ.</li>
+    </ol>
+    <div class="tip">Tên chế độ trên đồng hồ có thể khác một chút theo đời xe và ngôn ngữ của đồng hồ; Yamaha mô tả đầy đủ trên <a href="https://global.yamaha-motor.com/business/mc/connectivity/yconnect/" target="_blank" rel="noopener">trang <span class="nw">Y-Connect</span></a>. NConnect dùng đúng kết nối đó, không lắp thêm gì vào xe.</div>
+  </section>
+
+  <section class="box" id="vi-4">
+    <h2>4. Kết nối NConnect</h2>
+    <ol class="steps">
+      <li>Mở NConnect. Thẻ đầu trang chủ ghi <b>Chưa kết nối</b> và tên xe bạn chọn.</li>
+      <li>Bấm <b>Kết nối với xe</b>. Lần đầu Android hỏi chọn xe (<b><span class="nw">YCCU_…</span></b>) và <b>Cho phép</b>: đồng ý để lần sau app tự nối.</li>
+      <li>Vài giây sau bản đồ hiện trên đồng hồ. Nút <b>Thao tác</b> trên thẻ mở bảng phím (mục 6).</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/xmax_vi_card.webp" width="600" height="249" alt="Thẻ kết nối trên trang chủ NConnect" loading="lazy"><figcaption>Thẻ kết nối trên trang chủ: nút Kết nối với xe và nút Thao tác.</figcaption></figure>
+  </section>
+
+  <section class="box" id="vi-5">
+    <h2>5. Mỗi lần đi</h2>
+    <ol class="steps">
+      <li>Bật Bluetooth trên điện thoại, bật xe.</li>
+      <li>Mở NConnect (hoặc để app chạy nền): app tự nối lại với xe đã ghép. Nếu chưa, bấm <b>Kết nối với xe</b>.</li>
+      <li>Tìm đường trong tab Dẫn đường rồi bấm Đi: mũi tên rẽ, khoảng cách và bản đồ hiện lên đồng hồ.</li>
+    </ol>
+    <p>Xe XMAX / NMAX gửi tốc độ, vòng tua và thông số khác cho app mỗi giây; NConnect dùng chúng cho màn thông số và chuyến đi.</p>
+  </section>
+
+  <section class="box" id="vi-6">
+    <h2>6. Phím trên tay lái</h2>
+    <ul class="dots">
+      <li><b>LÊN / XUỐNG</b>: đổi giữa bản đồ, thông số, thông báo, nhạc, ảnh.</li>
+      <li><b>Bấm ✓</b>: menu riêng của đồng hồ (của xe).</li>
+      <li><b>Giữ ✓ 1,5&nbsp;giây</b>: menu NConnect (Yêu thích, cây xăng gần đây, đi nhóm, tiết kiệm pin, chức năng của màn đang hiện như phóng to bản đồ, bài tiếp, âm lượng, xoá thông báo).</li>
+    </ul>
+    <p>Đổi cách bấm LÊN / XUỐNG ở Cài đặt › Thao tác trên xe.</p>
+    <figure class="shot"><img src="assets/guides/xmax_vi_keys.webp" width="600" height="985" alt="Bảng phím trên xe trong NConnect" loading="lazy"><figcaption>Bảng Thao tác trong app (bấm nút Thao tác trên thẻ kết nối).</figcaption></figure>
+  </section>
+
+  <section class="box" id="vi-7">
+    <h2>7. Lưu ý</h2>
+    <ul class="dots">
+      <li>Xe chỉ nhận <b>một app</b>: tắt <span class="nw">Y-Connect</span> / DashConnect khi dùng NConnect.</li>
+      <li>Bluetooth truyền ảnh chậm hơn <span class="nw">Wi-Fi</span>: bản đồ trên đồng hồ cập nhật vài khung hình mỗi giây, đủ để xem đường và mũi tên rẽ.</li>
+      <li>Tắt tối ưu pin cho NConnect để app không bị Android dừng giữa đường.</li>
+      <li><span class="tag t-ios">iPhone</span> Có <b>Apple&nbsp;CarPlay</b> trên đồng hồ: bấm ô CarPlay ở trang chủ và làm theo các bước trong app.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="vi-8">
+    <h2>8. Gỡ rối</h2>
+    <details><summary>Danh sách không có xe <span class="nw">YCCU_…</span></summary>
+      <p>Đồng hồ chưa ở chế độ cho phép tìm thấy, hoặc đã hết thời gian chờ. Vào lại Cài đặt › Kết nối › Bluetooth › Make&nbsp;system&nbsp;discoverable rồi tìm lại ngay.</p></details>
+    <details><summary>Đã ghép nhưng bấm Kết nối không lên bản đồ</summary>
+      <p>Kiểm tra <span class="nw">Y-Connect</span> / DashConnect đã dừng hẳn. Tắt xe, bật lại, rồi bấm Ngắt kết nối và Kết nối với xe.</p></details>
+    <details><summary>Kết nối hay rớt hoặc báo lỗi ghép đôi</summary>
+      <p>Ghép lại từ đầu: trên điện thoại vào Cài đặt › Bluetooth, xoá mọi kết nối cũ tên <span class="nw">YCCU_…</span>; trên đồng hồ xoá điện thoại cũ trong mục Bluetooth; rồi làm lại mục 3. Trên iPhone: Cài đặt › Bluetooth › (i) cạnh <span class="nw">YCCU_…</span> › Quên thiết bị này.</p></details>
+    <details><summary>Không thấy tin nhắn, cuộc gọi trên đồng hồ</summary>
+      <p><span class="tag t-and">Android</span> Bật Truy cập thông báo cho NConnect (Cài đặt › Thông báo › Truy cập thông báo của thiết bị).</p></details>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b> rồi gửi mã báo lỗi lên <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> của nhóm.</p>
+  </section>
+
+</div>
+<!-- ============================== EN ============================== -->
+<div data-l="en">
+  <div class="eyebrow">Guide · Yamaha Bluetooth</div>
+  <h1>Using NConnect on an XMAX, NMAX, <span class="nw">MT-09</span>, <span class="nw">MT-07</span> or R9</h1>
+  <p class="lead">From installing the app to the map on the TFT dash, on Android and iPhone: Bluetooth pairing with the bike, connecting, the handlebar keys and the things to watch out for. For Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-09</span> / <span class="nw">MT-09</span> SP (2024 on), <span class="nw">MT-07</span> (2025 on), <span class="nw">YZF-R9</span> (2025 on): the bikes whose TFT dash links to the <span class="nw">Y-Connect</span> app.</p>
+  <div class="toc"><a href="#en-1">1. Install</a><a href="#en-2">2. Before pairing</a><a href="#en-3">3. Bluetooth pairing</a><a href="#en-4">4. Connect</a><a href="#en-5">5. Every ride</a><a href="#en-6">6. Bike keys</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
+
+  <section class="box" id="en-1">
+    <h2>1. Install the app</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Download the APK from <a href="./?lang=en">nconnectapp.com</a>. If it is blocked: Play Store › your picture › Play Protect › ⚙ › pause app scanning for a moment (turn it back on afterwards). Open the file and allow installing from this source.</li>
+      <li>Open NConnect and allow what it asks: <b>Nearby devices</b> (Bluetooth), <b>Location "Allow all the time"</b>, <b>Notifications</b>, <b>Notification access</b> (to show messages and calls on the dash). Turn off battery optimisation for NConnect.</li>
+      <li>Choose your bike: <b>Yamaha</b> › your model.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>Install the IPA with the <a href="ios-install.html">iPhone install guide</a> (with videos). Allow Bluetooth, Location "Always" and Notifications, then choose your bike as above.</p>
+  </section>
+
+  <section class="box" id="en-2">
+    <h2>2. Before pairing: close other apps</h2>
+    <p>Yamaha's own rule: the bike talks to <b>one phone and one app</b> at a time. If you have <b><span class="nw">Y-Connect</span></b> or <b>DashConnect</b>, stop them first:</p>
+    <ul class="dots">
+      <li><span class="tag t-and">Android</span> Settings › Apps › <span class="nw">Y-Connect</span> › <b>Force stop</b> (or remove its Nearby devices permission).</li>
+      <li><span class="tag t-ios">iPhone</span> Swipe <span class="nw">Y-Connect</span> away, or Settings › <span class="nw">Y-Connect</span> › turn off Bluetooth.</li>
+    </ul>
+    <p>If the bike was already paired with this phone through <span class="nw">Y-Connect</span>, that pairing works for NConnect too. Only delete old pairings when connecting keeps failing (see section 8).</p>
+  </section>
+
+  <section class="box" id="en-3">
+    <h2>3. Pair the bike over Bluetooth (once)</h2>
+    <ol class="steps">
+      <li>Switch the bike on (key ON) and stay stopped.</li>
+      <li>On the dash go to <b>Setting</b> › <b>Connection</b> › <b>Bluetooth</b> › <b>Make&nbsp;system&nbsp;discoverable</b>. The dash waits for a phone for about a minute.</li>
+      <li><span class="tag t-and">Android</span> On the phone go to Settings › Bluetooth › Pair new device and pick the bike, named <b><span class="nw">YCCU_…</span></b>. Check the number on the dash matches the phone, then tap <b>Pair</b> on both.</li>
+      <li><span class="tag t-ios">iPhone</span> Open NConnect and tap <b>Connect to bike</b>: the iPhone shows a pairing request for <b><span class="nw">YCCU_…</span></b>; tap <b>Pair</b> and confirm on the dash.</li>
+    </ol>
+    <div class="tip">Menu names on the dash can differ a little with the model year and the dash language; Yamaha describes them on its <a href="https://global.yamaha-motor.com/business/mc/connectivity/yconnect/" target="_blank" rel="noopener"><span class="nw">Y-Connect</span> pages</a>. NConnect uses that same link: nothing is added to the bike.</div>
+  </section>
+
+  <section class="box" id="en-4">
+    <h2>4. Connect NConnect</h2>
+    <ol class="steps">
+      <li>Open NConnect. The top card on Home says <b>Not connected</b> with the bike you chose.</li>
+      <li>Tap <b>Connect to bike</b>. The first time Android asks you to pick the bike (<b><span class="nw">YCCU_…</span></b>) and <b>Allow</b>: accept, so the app reconnects by itself next time.</li>
+      <li>A few seconds later the map shows on the dash. The <b>Controls</b> button on the card opens the key guide (section 6).</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/xmax_en_card.webp" width="600" height="249" alt="Connection card on the NConnect home screen" loading="lazy"><figcaption>The connection card on Home: Connect to bike and the Controls button.</figcaption></figure>
+  </section>
+
+  <section class="box" id="en-5">
+    <h2>5. Every ride</h2>
+    <ol class="steps">
+      <li>Turn on Bluetooth on the phone and switch the bike on.</li>
+      <li>Open NConnect (or leave it running in the background): it reconnects to the paired bike by itself. If not, tap <b>Connect to bike</b>.</li>
+      <li>Search a place in the Navigation tab and tap Go: turn arrows, distance and the map show on the dash.</li>
+    </ol>
+    <p>The XMAX / NMAX send speed, revs and other data to the app every second; NConnect uses them for the data screen and your trips.</p>
+  </section>
+
+  <section class="box" id="en-6">
+    <h2>6. Keys on the handlebar</h2>
+    <ul class="dots">
+      <li><b>UP / DOWN</b>: switch between map, data, notifications, music, photos.</li>
+      <li><b>Press ✓</b>: the dash's own menu (the bike's).</li>
+      <li><b>Hold ✓ 1.5&nbsp;s</b>: the NConnect menu (Favourites, nearby fuel, group ride, battery saver, the shown screen's functions such as map zoom, next song, volume, clear notifications).</li>
+    </ul>
+    <p>Change how UP / DOWN work in Settings › Bike controls.</p>
+    <figure class="shot"><img src="assets/guides/xmax_en_keys.webp" width="600" height="985" alt="Bike key guide in NConnect" loading="lazy"><figcaption>The key guide in the app (tap Controls on the connection card).</figcaption></figure>
+  </section>
+
+  <section class="box" id="en-7">
+    <h2>7. Good to know</h2>
+    <ul class="dots">
+      <li>The bike takes <b>one app</b>: stop <span class="nw">Y-Connect</span> / DashConnect while using NConnect.</li>
+      <li>Bluetooth carries pictures more slowly than <span class="nw">Wi-Fi</span>: the map on the dash refreshes a few frames per second, enough for the road and turn arrows.</li>
+      <li>Turn off battery optimisation for NConnect so Android does not stop it mid-ride.</li>
+      <li><span class="tag t-ios">iPhone</span> <b>Apple&nbsp;CarPlay</b> on the dash: tap the CarPlay tile on Home and follow the steps in the app.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="en-8">
+    <h2>8. Troubleshooting</h2>
+    <details><summary>The bike (<span class="nw">YCCU_…</span>) is not in the list</summary>
+      <p>The dash is not discoverable, or the wait timed out. Go back to Setting › Connection › Bluetooth › Make&nbsp;system&nbsp;discoverable and search again straight away.</p></details>
+    <details><summary>Paired, but Connect brings no map</summary>
+      <p>Check <span class="nw">Y-Connect</span> / DashConnect are fully stopped. Switch the bike off and on, then tap Disconnect and Connect to bike.</p></details>
+    <details><summary>The link keeps dropping or reports a pairing error</summary>
+      <p>Pair again from scratch: on the phone, Settings › Bluetooth, delete every old <span class="nw">YCCU_…</span> entry; on the dash, delete the old phone under Bluetooth; then redo section 3. On iPhone: Settings › Bluetooth › (i) next to <span class="nw">YCCU_…</span> › Forget This Device.</p></details>
+    <details><summary>No messages or calls on the dash</summary>
+      <p><span class="tag t-and">Android</span> Turn on Notification access for NConnect (Settings › Notifications › Device &amp; app notifications / Notification access).</p></details>
+    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+<!-- ============================== TH ============================== -->
+<div data-l="th">
+  <div class="eyebrow">คู่มือ · Yamaha Bluetooth</div>
+  <h1>ใช้ NConnect กับ XMAX, NMAX, <span class="nw">MT-09</span>, <span class="nw">MT-07</span>, R9</h1>
+  <p class="lead">ตั้งแต่ติดตั้งแอปจนแผนที่ขึ้นบนหน้าปัด TFT ทั้ง Android และ iPhone: จับคู่ Bluetooth กับรถ การเชื่อมต่อ ปุ่มที่แฮนด์ และสิ่งที่ควรรู้ สำหรับ Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-09</span> / <span class="nw">MT-09</span> SP (2024 ขึ้นไป), <span class="nw">MT-07</span> (2025 ขึ้นไป), <span class="nw">YZF-R9</span> (2025 ขึ้นไป) ซึ่งเป็นรถที่หน้าปัด TFT เชื่อมกับแอป <span class="nw">Y-Connect</span> ได้</p>
+  <div class="toc"><a href="#th-1">1. ติดตั้งแอป</a><a href="#th-2">2. ก่อนจับคู่</a><a href="#th-3">3. จับคู่ Bluetooth</a><a href="#th-4">4. เชื่อมต่อ</a><a href="#th-5">5. ทุกครั้งที่ขี่</a><a href="#th-6">6. ปุ่มบนรถ</a><a href="#th-7">7. ควรรู้</a><a href="#th-8">8. แก้ปัญหา</a></div>
+
+  <section class="box" id="th-1">
+    <h2>1. ติดตั้งแอป</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>ดาวน์โหลดไฟล์ APK จาก <a href="./?lang=th">nconnectapp.com</a> ถ้าเครื่องบล็อก: Play Store › รูปโปรไฟล์ › Play Protect › ⚙ › หยุดสแกนแอปชั่วคราว (ติดตั้งเสร็จแล้วเปิดกลับ) เปิดไฟล์และอนุญาตให้ติดตั้งจากแหล่งนี้</li>
+      <li>เปิด NConnect แล้วอนุญาตทุกอย่างที่แอปขอ: <b>อุปกรณ์ใกล้เคียง</b> (Bluetooth), <b>ตำแหน่ง "อนุญาตตลอดเวลา"</b>, <b>การแจ้งเตือน</b>, <b>สิทธิ์เข้าถึงการแจ้งเตือน</b> (เพื่อแสดงข้อความและสายเรียกเข้าบนหน้าปัด) และปิดการเพิ่มประสิทธิภาพแบตเตอรี่ให้ NConnect</li>
+      <li>เลือกรถ: <b>Yamaha</b> › รุ่นของคุณ</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>ติดตั้ง IPA ตาม<a href="ios-install.html">คู่มือติดตั้งบน iPhone</a> (มีวิดีโอ) อนุญาต Bluetooth, ตำแหน่ง "ตลอดเวลา" และการแจ้งเตือน แล้วเลือกรถเหมือนด้านบน</p>
+  </section>
+
+  <section class="box" id="th-2">
+    <h2>2. ก่อนจับคู่: ปิดแอปอื่น</h2>
+    <p>ตามที่ Yamaha กำหนด รถเชื่อมต่อได้กับ<b>โทรศัพท์เครื่องเดียวและแอปเดียว</b>ในเวลาเดียวกัน ถ้ามี <b><span class="nw">Y-Connect</span></b> หรือ <b>DashConnect</b> ให้หยุดก่อน:</p>
+    <ul class="dots">
+      <li><span class="tag t-and">Android</span> การตั้งค่า › แอป › <span class="nw">Y-Connect</span> › <b>บังคับหยุด</b> (หรือถอนสิทธิ์อุปกรณ์ใกล้เคียง)</li>
+      <li><span class="tag t-ios">iPhone</span> ปัดปิด <span class="nw">Y-Connect</span> หรือ การตั้งค่า › <span class="nw">Y-Connect</span> › ปิด Bluetooth</li>
+    </ul>
+    <p>ถ้ารถเคยจับคู่กับเครื่องนี้ผ่าน <span class="nw">Y-Connect</span> แล้ว ใช้กับ NConnect ได้เลย ไม่ต้องลบ ลบการจับคู่เก่าเฉพาะเมื่อเชื่อมต่อไม่ได้บ่อย ๆ (ดูข้อ 8)</p>
+  </section>
+
+  <section class="box" id="th-3">
+    <h2>3. จับคู่ Bluetooth กับรถ (ครั้งเดียว)</h2>
+    <ol class="steps">
+      <li>บิดกุญแจ ON และจอดรถนิ่ง</li>
+      <li>บนหน้าปัดเข้า <b>Setting</b> › <b>Connection</b> › <b>Bluetooth</b> › <b>Make&nbsp;system&nbsp;discoverable</b> หน้าปัดจะรอโทรศัพท์ประมาณหนึ่งนาที</li>
+      <li><span class="tag t-and">Android</span> บนโทรศัพท์เข้า การตั้งค่า › Bluetooth › จับคู่อุปกรณ์ใหม่ เลือกรถชื่อ <b><span class="nw">YCCU_…</span></b> ตรวจว่ารหัสบนหน้าปัดกับโทรศัพท์ตรงกัน แล้วกด<b>จับคู่</b>ทั้งสองฝั่ง</li>
+      <li><span class="tag t-ios">iPhone</span> เปิด NConnect กด <b>เชื่อมต่อกับรถ</b> iPhone จะขึ้นคำขอจับคู่กับ <b><span class="nw">YCCU_…</span></b> กด<b>จับคู่</b> แล้วยืนยันบนหน้าปัด</li>
+    </ol>
+    <div class="tip">ชื่อเมนูบนหน้าปัดอาจต่างกันเล็กน้อยตามปีรุ่นและภาษาของหน้าปัด Yamaha อธิบายไว้ใน<a href="https://global.yamaha-motor.com/business/mc/connectivity/yconnect/" target="_blank" rel="noopener">หน้า <span class="nw">Y-Connect</span></a> NConnect ใช้การเชื่อมต่อเดียวกันนี้ ไม่ต้องติดตั้งอะไรเพิ่มบนรถ</div>
+  </section>
+
+  <section class="box" id="th-4">
+    <h2>4. เชื่อมต่อ NConnect</h2>
+    <ol class="steps">
+      <li>เปิด NConnect การ์ดบนสุดของหน้าหลักจะแสดง <b>ไม่ได้เชื่อมต่อ</b> และชื่อรถที่เลือก</li>
+      <li>กด <b>เชื่อมต่อกับรถ</b> ครั้งแรก Android จะให้เลือกรถ (<b><span class="nw">YCCU_…</span></b>) และกด<b>อนุญาต</b> เพื่อให้ครั้งต่อไปแอปเชื่อมต่อเอง</li>
+      <li>ไม่กี่วินาทีแผนที่จะขึ้นบนหน้าปัด ปุ่ม <b>การควบคุม</b> บนการ์ดจะเปิดคู่มือปุ่ม (ข้อ 6)</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/xmax_th_card.webp" width="600" height="253" alt="การ์ดเชื่อมต่อบนหน้าหลักของ NConnect" loading="lazy"><figcaption>การ์ดเชื่อมต่อบนหน้าหลัก: ปุ่มเชื่อมต่อกับรถและปุ่มการควบคุม</figcaption></figure>
+  </section>
+
+  <section class="box" id="th-5">
+    <h2>5. ทุกครั้งที่ขี่</h2>
+    <ol class="steps">
+      <li>เปิด Bluetooth บนโทรศัพท์ แล้วบิดกุญแจ ON</li>
+      <li>เปิด NConnect (หรือปล่อยให้ทำงานเบื้องหลัง) แอปจะเชื่อมต่อกับรถที่จับคู่ไว้เอง ถ้ายังไม่เชื่อม กด <b>เชื่อมต่อกับรถ</b></li>
+      <li>ค้นหาสถานที่ในแท็บนำทางแล้วกดไป: ลูกศรเลี้ยว ระยะทาง และแผนที่จะขึ้นบนหน้าปัด</li>
+    </ol>
+    <p>XMAX / NMAX ส่งความเร็ว รอบเครื่อง และข้อมูลอื่นให้แอปทุกวินาที NConnect ใช้ข้อมูลนี้ในหน้าข้อมูลรถและบันทึกการเดินทาง</p>
+  </section>
+
+  <section class="box" id="th-6">
+    <h2>6. ปุ่มที่แฮนด์</h2>
+    <ul class="dots">
+      <li><b>ขึ้น / ลง</b> (UP / DOWN): สลับระหว่างแผนที่ ข้อมูล การแจ้งเตือน เพลง รูปภาพ</li>
+      <li><b>กด ✓</b>: เมนูของหน้าปัดรถเอง</li>
+      <li><b>กด ✓ ค้าง 1.5 วินาที</b>: เมนู NConnect (รายการโปรด ปั๊มน้ำมันใกล้เคียง ขับเป็นกลุ่ม ประหยัดแบต และฟังก์ชันของหน้าจอที่แสดงอยู่ เช่น ซูมแผนที่ เพลงถัดไป ระดับเสียง ล้างการแจ้งเตือน)</li>
+    </ul>
+    <p>เปลี่ยนวิธีกดขึ้น / ลงได้ที่ การตั้งค่า › การควบคุมบนรถ</p>
+    <figure class="shot"><img src="assets/guides/xmax_th_keys.webp" width="600" height="930" alt="คู่มือปุ่มบนรถใน NConnect" loading="lazy"><figcaption>คู่มือปุ่มในแอป (กดปุ่มการควบคุมบนการ์ดเชื่อมต่อ)</figcaption></figure>
+  </section>
+
+  <section class="box" id="th-7">
+    <h2>7. ควรรู้</h2>
+    <ul class="dots">
+      <li>รถรับได้<b>แอปเดียว</b>: หยุด <span class="nw">Y-Connect</span> / DashConnect ขณะใช้ NConnect</li>
+      <li>Bluetooth ส่งภาพช้ากว่า <span class="nw">Wi-Fi</span> แผนที่บนหน้าปัดจะรีเฟรชไม่กี่เฟรมต่อวินาที เพียงพอสำหรับดูถนนและลูกศรเลี้ยว</li>
+      <li>ปิดการเพิ่มประสิทธิภาพแบตเตอรี่ให้ NConnect เพื่อไม่ให้ Android หยุดแอประหว่างทาง</li>
+      <li><span class="tag t-ios">iPhone</span> มี <b>Apple&nbsp;CarPlay</b> บนหน้าปัด: กดช่อง CarPlay บนหน้าหลักแล้วทำตามขั้นตอนในแอป</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="th-8">
+    <h2>8. แก้ปัญหา</h2>
+    <details><summary>ไม่เห็นรถ <span class="nw">YCCU_…</span> ในรายการ</summary>
+      <p>หน้าปัดยังไม่อยู่ในโหมดให้ค้นหา หรือหมดเวลารอ เข้า Setting › Connection › Bluetooth › Make&nbsp;system&nbsp;discoverable อีกครั้งแล้วค้นหาทันที</p></details>
+    <details><summary>จับคู่แล้วแต่กดเชื่อมต่อแผนที่ไม่ขึ้น</summary>
+      <p>ตรวจว่าหยุด <span class="nw">Y-Connect</span> / DashConnect แล้วจริง ๆ ปิดรถแล้วเปิดใหม่ จากนั้นกดตัดการเชื่อมต่อและเชื่อมต่อกับรถ</p></details>
+    <details><summary>หลุดบ่อยหรือขึ้นข้อผิดพลาดการจับคู่</summary>
+      <p>จับคู่ใหม่ตั้งแต่ต้น: บนโทรศัพท์ การตั้งค่า › Bluetooth ลบ <span class="nw">YCCU_…</span> เก่าทั้งหมด บนหน้าปัดลบโทรศัพท์เก่าในเมนู Bluetooth แล้วทำข้อ 3 ใหม่ บน iPhone: การตั้งค่า › Bluetooth › (i) ข้าง <span class="nw">YCCU_…</span> › ลืมอุปกรณ์นี้</p></details>
+    <details><summary>ข้อความและสายเรียกเข้าไม่ขึ้นบนหน้าปัด</summary>
+      <p><span class="tag t-and">Android</span> เปิดสิทธิ์เข้าถึงการแจ้งเตือนให้ NConnect (การตั้งค่า › การแจ้งเตือน › สิทธิ์เข้าถึงการแจ้งเตือน)</p></details>
+    <p style="margin-top:12px">ยังไม่ได้? ใน NConnect ไปที่ การตั้งค่า › ช่วยเหลือ › <b>ส่งรายงานปัญหา</b> แล้วส่งรหัสรายงานใน <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> ของเรา</p>
+  </section>
+
+</div>
+<!-- ============================== ID ============================== -->
+<div data-l="id">
+  <div class="eyebrow">Panduan · Yamaha Bluetooth</div>
+  <h1>Memakai NConnect di XMAX, NMAX, <span class="nw">MT-09</span>, <span class="nw">MT-07</span>, R9</h1>
+  <p class="lead">Dari memasang aplikasi sampai peta tampil di dasbor TFT, untuk Android dan iPhone: pairing Bluetooth dengan motor, menghubungkan, tombol di setang dan hal yang perlu diperhatikan. Untuk Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-09</span> / <span class="nw">MT-09</span> SP (2024 ke atas), <span class="nw">MT-07</span> (2025 ke atas), <span class="nw">YZF-R9</span> (2025 ke atas): motor yang dasbor TFT-nya terhubung dengan aplikasi <span class="nw">Y-Connect</span>.</p>
+  <div class="toc"><a href="#id-1">1. Pasang aplikasi</a><a href="#id-2">2. Sebelum pairing</a><a href="#id-3">3. Pairing Bluetooth</a><a href="#id-4">4. Hubungkan</a><a href="#id-5">5. Setiap berkendara</a><a href="#id-6">6. Tombol motor</a><a href="#id-7">7. Perlu diketahui</a><a href="#id-8">8. Mengatasi masalah</a></div>
+
+  <section class="box" id="id-1">
+    <h2>1. Pasang aplikasi</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Unduh APK dari <a href="./?lang=id">nconnectapp.com</a>. Jika diblokir: Play Store › foto profil › Play Protect › ⚙ › jeda pemindaian aplikasi sebentar (nyalakan lagi setelahnya). Buka file dan izinkan pemasangan dari sumber ini.</li>
+      <li>Buka NConnect dan izinkan yang diminta: <b>Perangkat di sekitar</b> (Bluetooth), <b>Lokasi "Izinkan sepanjang waktu"</b>, <b>Notifikasi</b>, <b>Akses notifikasi</b> (untuk menampilkan pesan dan panggilan di dasbor). Matikan pengoptimalan baterai untuk NConnect.</li>
+      <li>Pilih motor: <b>Yamaha</b> › model Anda.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>Pasang IPA dengan <a href="ios-install.html">panduan pemasangan iPhone</a> (ada video). Izinkan Bluetooth, Lokasi "Selalu" dan Notifikasi, lalu pilih motor seperti di atas.</p>
+  </section>
+
+  <section class="box" id="id-2">
+    <h2>2. Sebelum pairing: tutup aplikasi lain</h2>
+    <p>Sesuai aturan Yamaha, motor hanya terhubung dengan <b>satu ponsel dan satu aplikasi</b> pada satu waktu. Jika ada <b><span class="nw">Y-Connect</span></b> atau <b>DashConnect</b>, hentikan dulu:</p>
+    <ul class="dots">
+      <li><span class="tag t-and">Android</span> Setelan › Aplikasi › <span class="nw">Y-Connect</span> › <b>Paksa berhenti</b> (atau cabut izin Perangkat di sekitar).</li>
+      <li><span class="tag t-ios">iPhone</span> Geser tutup <span class="nw">Y-Connect</span>, atau Pengaturan › <span class="nw">Y-Connect</span> › matikan Bluetooth.</li>
+    </ul>
+    <p>Jika motor sudah pernah di-pairing dengan ponsel ini lewat <span class="nw">Y-Connect</span>, pairing itu tetap bisa dipakai NConnect. Hapus pairing lama hanya jika koneksi sering gagal (lihat bagian 8).</p>
+  </section>
+
+  <section class="box" id="id-3">
+    <h2>3. Pairing Bluetooth dengan motor (sekali)</h2>
+    <ol class="steps">
+      <li>Nyalakan motor (kunci ON) dan tetap berhenti.</li>
+      <li>Di dasbor buka <b>Setting</b> › <b>Connection</b> › <b>Bluetooth</b> › <b>Make&nbsp;system&nbsp;discoverable</b>. Dasbor menunggu ponsel sekitar satu menit.</li>
+      <li><span class="tag t-and">Android</span> Di ponsel buka Setelan › Bluetooth › Sambungkan perangkat baru, pilih motor bernama <b><span class="nw">YCCU_…</span></b>. Pastikan angka di dasbor sama dengan di ponsel, lalu ketuk <b>Sambungkan</b> di keduanya.</li>
+      <li><span class="tag t-ios">iPhone</span> Buka NConnect, ketuk <b>Hubungkan ke motor</b>: iPhone menampilkan permintaan pairing dengan <b><span class="nw">YCCU_…</span></b>; ketuk <b>Pasangkan</b> lalu konfirmasi di dasbor.</li>
+    </ol>
+    <div class="tip">Nama menu di dasbor bisa sedikit berbeda menurut tahun model dan bahasa dasbor; Yamaha menjelaskannya di <a href="https://global.yamaha-motor.com/business/mc/connectivity/yconnect/" target="_blank" rel="noopener">halaman <span class="nw">Y-Connect</span></a>. NConnect memakai koneksi yang sama: tidak ada yang dipasang di motor.</div>
+  </section>
+
+  <section class="box" id="id-4">
+    <h2>4. Hubungkan NConnect</h2>
+    <ol class="steps">
+      <li>Buka NConnect. Kartu teratas di Beranda menulis <b>Tidak terhubung</b> dan motor yang Anda pilih.</li>
+      <li>Ketuk <b>Hubungkan ke motor</b>. Pertama kali Android meminta Anda memilih motor (<b><span class="nw">YCCU_…</span></b>) dan <b>Izinkan</b>: setujui agar berikutnya aplikasi terhubung sendiri.</li>
+      <li>Beberapa detik kemudian peta tampil di dasbor. Tombol <b>Kontrol</b> di kartu membuka panduan tombol (bagian 6).</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/xmax_id_card.webp" width="600" height="249" alt="Kartu koneksi di Beranda NConnect" loading="lazy"><figcaption>Kartu koneksi di Beranda: Hubungkan ke motor dan tombol Kontrol.</figcaption></figure>
+  </section>
+
+  <section class="box" id="id-5">
+    <h2>5. Setiap berkendara</h2>
+    <ol class="steps">
+      <li>Nyalakan Bluetooth di ponsel dan nyalakan motor.</li>
+      <li>Buka NConnect (atau biarkan berjalan di latar): aplikasi terhubung sendiri ke motor yang sudah di-pairing. Jika belum, ketuk <b>Hubungkan ke motor</b>.</li>
+      <li>Cari tempat di tab Navigasi lalu ketuk Pergi: panah belok, jarak dan peta tampil di dasbor.</li>
+    </ol>
+    <p>XMAX / NMAX mengirim kecepatan, putaran mesin dan data lain ke aplikasi setiap detik; NConnect memakainya untuk layar data dan catatan perjalanan.</p>
+  </section>
+
+  <section class="box" id="id-6">
+    <h2>6. Tombol di setang</h2>
+    <ul class="dots">
+      <li><b>UP / DOWN</b>: berpindah antara peta, data, notifikasi, musik, foto.</li>
+      <li><b>Tekan ✓</b>: menu dasbor bawaan motor.</li>
+      <li><b>Tahan ✓ 1,5&nbsp;detik</b>: menu NConnect (Favorit, SPBU terdekat, berkendara bersama, hemat baterai, fungsi layar yang tampil seperti zoom peta, lagu berikutnya, volume, hapus notifikasi).</li>
+    </ul>
+    <p>Ubah cara kerja UP / DOWN di Pengaturan › Kontrol pada motor.</p>
+    <figure class="shot"><img src="assets/guides/xmax_id_keys.webp" width="600" height="1052" alt="Panduan tombol motor di NConnect" loading="lazy"><figcaption>Panduan tombol di aplikasi (ketuk Kontrol di kartu koneksi).</figcaption></figure>
+  </section>
+
+  <section class="box" id="id-7">
+    <h2>7. Perlu diketahui</h2>
+    <ul class="dots">
+      <li>Motor hanya menerima <b>satu aplikasi</b>: hentikan <span class="nw">Y-Connect</span> / DashConnect saat memakai NConnect.</li>
+      <li>Bluetooth mengirim gambar lebih lambat dari <span class="nw">Wi-Fi</span>: peta di dasbor diperbarui beberapa bingkai per detik, cukup untuk jalan dan panah belok.</li>
+      <li>Matikan pengoptimalan baterai untuk NConnect agar Android tidak menghentikannya di jalan.</li>
+      <li><span class="tag t-ios">iPhone</span> <b>Apple&nbsp;CarPlay</b> di dasbor: ketuk kotak CarPlay di Beranda dan ikuti langkah di aplikasi.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="id-8">
+    <h2>8. Mengatasi masalah</h2>
+    <details><summary>Motor (<span class="nw">YCCU_…</span>) tidak ada di daftar</summary>
+      <p>Dasbor belum bisa ditemukan, atau waktu tunggu habis. Buka lagi Setting › Connection › Bluetooth › Make&nbsp;system&nbsp;discoverable dan cari lagi segera.</p></details>
+    <details><summary>Sudah pairing, tapi Hubungkan tidak memunculkan peta</summary>
+      <p>Pastikan <span class="nw">Y-Connect</span> / DashConnect benar-benar berhenti. Matikan lalu nyalakan motor, kemudian ketuk Putuskan dan Hubungkan ke motor.</p></details>
+    <details><summary>Koneksi sering putus atau muncul galat pairing</summary>
+      <p>Pairing ulang dari awal: di ponsel, Setelan › Bluetooth, hapus semua <span class="nw">YCCU_…</span> lama; di dasbor, hapus ponsel lama di menu Bluetooth; lalu ulangi bagian 3. Di iPhone: Pengaturan › Bluetooth › (i) di samping <span class="nw">YCCU_…</span> › Lupakan Perangkat Ini.</p></details>
+    <details><summary>Pesan dan panggilan tidak tampil di dasbor</summary>
+      <p><span class="tag t-and">Android</span> Aktifkan Akses notifikasi untuk NConnect (Setelan › Notifikasi › Akses notifikasi).</p></details>
+    <p style="margin-top:12px">Masih bermasalah? Di NConnect buka Pengaturan › Dukungan › <b>Kirim laporan bug</b> dan kirim kode laporannya di <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> kami.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="ios-install.html">iPhone</a>
+  <a href="bmw.html">BMW</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="nvx-aerox.html">NVX / Aerox</a>
+  <a href="tmax-tracer.html">TMAX / Tracer</a>
+  <a href="zontes.html">Zontes</a>
+  <a href="cfmoto.html">CFMOTO</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll(".langs button");
+  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  set(document.documentElement.dataset.lang);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NConnect · NVX / Aerox V3</title>
+<meta name="description" content="Hướng dẫn chi tiết dùng NConnect trên Yamaha NVX 155 V3 / Aerox: cài app, ghép đôi Bluetooth, chỉ đường trên đồng hồ, gỡ rối. Detailed guide.">
+<meta property="og:title" content="NConnect · NVX / Aerox V3">
+<meta property="og:description" content="Hướng dẫn chi tiết dùng NConnect trên Yamaha NVX 155 V3 / Aerox: cài app, ghép đôi Bluetooth, chỉ đường trên đồng hồ, gỡ rối. Detailed guide.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}
+.state>div>b:first-child{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
+<script>
+(function(){var L=['vi', 'en'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button></div>
+</nav>
+
+<!-- ============================== VI ============================== -->
+<div data-l="vi">
+  <div class="eyebrow">Hướng dẫn · Yamaha Bluetooth chỉ đường</div>
+  <h1>Dùng NConnect trên NVX&nbsp;155 V3 và Aerox&nbsp;155 V3</h1>
+  <p class="lead">Từ cài app tới mũi tên rẽ trên đồng hồ, cho Android và iPhone: quét mã QR cục CCU lần đầu, mỗi lần đi, nhạc và cuộc gọi, các điểm cần lưu ý. Cho Yamaha NVX&nbsp;155 V3 / V3&nbsp;Turbo và Aerox&nbsp;155 V3 / V3&nbsp;Turbo: các xe có đồng hồ kết nối <span class="nw">Y-Connect</span>, nhận chỉ đường từng chặng (Turn-by-Turn) qua Bluetooth.</p>
+  <div class="toc"><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Trước khi ghép</a><a href="#vi-3">3. Quét QR cục CCU</a><a href="#vi-4">4. Kết nối</a><a href="#vi-5">5. Mỗi lần đi</a><a href="#vi-6">6. Trên đồng hồ</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
+
+  <section class="box" id="vi-1">
+    <h2>1. Cài app</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Tải file APK ở <a href="./?lang=vi">nconnectapp.com</a>. Nếu máy chặn: Play Store › ảnh đại diện › Play Protect › ⚙ › tạm tắt quét ứng dụng (cài xong bật lại). Mở file, cho phép cài từ nguồn này.</li>
+      <li>Mở NConnect, cho phép: <b>Thiết bị ở gần</b> (Bluetooth), <b>Máy ảnh</b> (để quét QR), <b>Vị trí "Luôn cho phép"</b>, <b>Thông báo</b>, <b>Truy cập thông báo</b> (để báo cuộc gọi, tin nhắn lên đồng hồ). Tắt tối ưu pin cho NConnect.</li>
+      <li>Chọn xe: <b>Yamaha</b> › <b>NVX&nbsp;155 V3</b> hoặc <b>Aerox&nbsp;155 V3</b>.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>Cài IPA theo <a href="ios-install.html">hướng dẫn cài trên iPhone</a> (có video). Cho phép Bluetooth, Máy ảnh, Vị trí "Luôn luôn", Thông báo, rồi chọn xe như trên.</p>
+  </section>
+
+  <section class="box" id="vi-2">
+    <h2>2. Trước khi ghép: tắt <span class="nw">Y-Connect</span></h2>
+    <p>Theo Yamaha, cục CCU của xe chỉ nói chuyện với <b>một điện thoại, một app</b> tại một thời điểm. Nếu máy có <b><span class="nw">Y-Connect</span></b>, hãy dừng hẳn nó trước (Android: Cài đặt › Ứng dụng › <span class="nw">Y-Connect</span> › <b>Buộc dừng</b>; iPhone: vuốt tắt app).</p>
+    <p>Không cần lắp thêm gì vào xe: NConnect dùng đúng cục CCU Bluetooth zin mà <span class="nw">Y-Connect</span> dùng.</p>
+  </section>
+
+  <section class="box" id="vi-3">
+    <h2>3. Quét mã QR cục CCU (một lần)</h2>
+    <ol class="steps">
+      <li>Tắt máy, mở yên xe. Tìm <b>cục Bluetooth màu đen (CCU)</b> nằm dưới yên; trên mặt hộp có dán <b>mã QR</b>. Yamaha cũng in mã này trong sổ hướng dẫn đi kèm xe.</li>
+      <li>Trong NConnect, ở trang chủ bấm <b>Quét mã QR dưới yên xe</b> rồi đưa camera vào mã QR.</li>
+      <li>Nếu mã QR bị mờ hay rách, bấm <b>Nhập Passkey 6 số</b> và gõ 6 chữ số in cạnh mã QR.</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/nvx_vi_qr.webp" width="600" height="383" alt="Thẻ quét mã QR cục CCU trên trang chủ NConnect" loading="lazy"><figcaption>Thẻ quét mã QR trên trang chủ: quét một lần, các lần sau tự kết nối.</figcaption></figure>
+    <div class="tip">Mã QR và Passkey là riêng của xe bạn: đừng đăng ảnh của chúng lên mạng. NConnect chỉ lưu chúng trong điện thoại. Các bước ghép của hãng có trên <a href="https://global.yamaha-motor.com/business/mc/connectivity/yconnect/" target="_blank" rel="noopener">trang <span class="nw">Y-Connect</span> của Yamaha</a>.</div>
+  </section>
+
+  <section class="box" id="vi-4">
+    <h2>4. Kết nối</h2>
+    <ol class="steps">
+      <li>Bật khoá xe ON, bật Bluetooth trên điện thoại.</li>
+      <li>Bấm <b>Kết nối với xe</b> trên thẻ đầu trang chủ. Lần đầu điện thoại hỏi ghép đôi với xe: chọn <b>Ghép nối</b> / <b>Cho phép</b>.</li>
+      <li>Thẻ chuyển sang đã kết nối. Nút <b>Thao tác</b> mở bảng tóm tắt (mục 6).</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/nvx_vi_card.webp" width="600" height="249" alt="Thẻ kết nối NVX 155 V3 trên trang chủ NConnect" loading="lazy"><figcaption>Thẻ kết nối: nút Kết nối với xe và nút Thao tác.</figcaption></figure>
+  </section>
+
+  <section class="box" id="vi-5">
+    <h2>5. Mỗi lần đi</h2>
+    <ol class="steps">
+      <li>Bật Bluetooth trên điện thoại, bật khoá xe.</li>
+      <li>Mở NConnect (hoặc để app chạy nền): app tự nối lại với xe, không cần quét QR lại. Nếu chưa nối, bấm <b>Kết nối với xe</b>.</li>
+      <li>Ở tab <b>Dẫn đường</b>, tìm địa điểm rồi bấm <b>Đi</b>: mũi tên rẽ, khoảng cách và tên đường hiện trên đồng hồ.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="vi-6">
+    <h2>6. Trên đồng hồ và cùm tay lái</h2>
+    <ul class="dots">
+      <li><b>Chỉ đường từng chặng</b>: mũi tên rẽ, khoảng cách, giờ tới và tên đường tới 30 ký tự.</li>
+      <li><b>Cảnh báo ngắn 2–3&nbsp;giây</b>: quá tốc độ, khu dân cư, camera AI và camera tốc độ hiện chen vào rồi trả lại mũi tên rẽ.</li>
+      <li><b>Nhạc và cuộc gọi</b>: dùng nút zin trên cùm tay lái để chuyển bài, tăng giảm âm lượng, nghe hoặc từ chối cuộc gọi. Tin nhắn, Zalo, SMS được báo lên đồng hồ.</li>
+    </ul>
+    <figure class="shot"><img src="assets/guides/nvx_vi_keys.webp" width="600" height="1316" alt="Bảng Thao tác trên xe cho NVX 155 V3 trong NConnect" loading="lazy"><figcaption>Bảng Thao tác trong app (bấm nút Thao tác trên thẻ kết nối).</figcaption></figure>
+  </section>
+
+  <section class="box" id="vi-7">
+    <h2>7. Lưu ý</h2>
+    <ul class="dots">
+      <li>Đồng hồ NVX / Aerox V3 chỉ nhận <b>mũi tên và chữ</b> qua Bluetooth, không có kênh chiếu hình bản đồ như XMAX hay TMAX.</li>
+      <li>Nếu đồng hồ không hiện đủ dấu tiếng Việt, bật <b>Bỏ dấu tiếng Việt trên đồng hồ</b> ở trang chủ.</li>
+      <li>Xe chỉ nhận <b>một app</b>: tắt <span class="nw">Y-Connect</span> khi dùng NConnect.</li>
+      <li>Tắt tối ưu pin cho NConnect để app không bị Android dừng giữa đường.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="vi-8">
+    <h2>8. Gỡ rối</h2>
+    <details><summary>Bấm Kết nối mà xe báo cần Passkey</summary>
+      <p>Xe từ chối kết nối nhanh và đòi mã một lần: quét lại mã QR trên cục CCU hoặc nhập 6 số Passkey. Chỉ cần làm một lần.</p></details>
+    <details><summary>Không tìm thấy mã QR dưới yên</summary>
+      <p>Mã QR nằm trên mặt cục CCU màu đen dưới yên, có khi bị nắp nhựa che. Bạn cũng có thể tìm nhãn QR / Passkey trong sổ hướng dẫn đi kèm xe.</p></details>
+    <details><summary>Đã kết nối nhưng đồng hồ không hiện mũi tên</summary>
+      <p>Mũi tên chỉ hiện khi đang dẫn đường: tìm địa điểm ở tab Dẫn đường và bấm Đi. Kiểm tra <span class="nw">Y-Connect</span> đã dừng hẳn; tắt khoá xe rồi bật lại và bấm Kết nối với xe.</p></details>
+    <details><summary>Kết nối hay rớt</summary>
+      <p>Tắt tối ưu pin cho NConnect. Nếu vẫn rớt: trong Cài đặt › Bluetooth của điện thoại xoá xe Yamaha cũ, rồi quét lại QR ở mục 3.</p></details>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b> rồi gửi mã báo lỗi lên <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> của nhóm.</p>
+  </section>
+
+</div>
+<!-- ============================== EN ============================== -->
+<div data-l="en">
+  <div class="eyebrow">Guide · Yamaha Bluetooth navigation</div>
+  <h1>Using NConnect on an NVX&nbsp;155 V3 or Aerox&nbsp;155 V3</h1>
+  <p class="lead">From installing the app to turn arrows on the dash, on Android and iPhone: scanning the CCU QR code the first time, every ride, music and calls, and what to watch out for. For Yamaha NVX&nbsp;155 V3 / V3&nbsp;Turbo and Aerox&nbsp;155 V3 / V3&nbsp;Turbo: the bikes whose dash links to <span class="nw">Y-Connect</span> and takes turn-by-turn directions over Bluetooth.</p>
+  <div class="toc"><a href="#en-1">1. Install</a><a href="#en-2">2. Before pairing</a><a href="#en-3">3. Scan the CCU QR</a><a href="#en-4">4. Connect</a><a href="#en-5">5. Every ride</a><a href="#en-6">6. On the dash</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
+
+  <section class="box" id="en-1">
+    <h2>1. Install the app</h2>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <ol class="steps">
+      <li>Download the APK from <a href="./?lang=en">nconnectapp.com</a>. If it is blocked: Play Store › your picture › Play Protect › ⚙ › pause app scanning for a moment (turn it back on afterwards). Open the file and allow installing from this source.</li>
+      <li>Open NConnect and allow: <b>Nearby devices</b> (Bluetooth), <b>Camera</b> (to scan the QR), <b>Location "Allow all the time"</b>, <b>Notifications</b>, <b>Notification access</b> (to show calls and messages on the dash). Turn off battery optimisation for NConnect.</li>
+      <li>Choose your bike: <b>Yamaha</b> › <b>NVX&nbsp;155 V3</b> or <b>Aerox&nbsp;155 V3</b>.</li>
+    </ol>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <p>Install the IPA with the <a href="ios-install.html">iPhone install guide</a> (with videos). Allow Bluetooth, Camera, Location "Always" and Notifications, then choose your bike as above.</p>
+  </section>
+
+  <section class="box" id="en-2">
+    <h2>2. Before pairing: stop <span class="nw">Y-Connect</span></h2>
+    <p>Yamaha's own rule: the bike's CCU talks to <b>one phone and one app</b> at a time. If you have <b><span class="nw">Y-Connect</span></b>, stop it first (Android: Settings › Apps › <span class="nw">Y-Connect</span> › <b>Force stop</b>; iPhone: swipe the app away).</p>
+    <p>Nothing is added to the bike: NConnect uses the same stock Bluetooth CCU that <span class="nw">Y-Connect</span> uses.</p>
+  </section>
+
+  <section class="box" id="en-3">
+    <h2>3. Scan the CCU QR code (once)</h2>
+    <ol class="steps">
+      <li>Switch off and open the seat. Find the <b>black Bluetooth box (CCU)</b> under the seat; it has a <b>QR code</b> label on top. Yamaha also prints this code in the owner's manual.</li>
+      <li>In NConnect, on Home, tap <b>Scan QR code under the seat</b> and point the camera at the code.</li>
+      <li>If the QR is worn or torn, tap <b>Enter 6-digit Passkey</b> and type the 6 digits printed next to it.</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/nvx_en_qr.webp" width="600" height="383" alt="CCU QR card on the NConnect home screen" loading="lazy"><figcaption>The QR card on Home: scan once, it reconnects by itself afterwards.</figcaption></figure>
+    <div class="tip">The QR code and Passkey belong to your bike: do not post pictures of them online. NConnect keeps them only on your phone. Yamaha's own pairing steps are on its <a href="https://global.yamaha-motor.com/business/mc/connectivity/yconnect/" target="_blank" rel="noopener"><span class="nw">Y-Connect</span> pages</a>.</div>
+  </section>
+
+  <section class="box" id="en-4">
+    <h2>4. Connect</h2>
+    <ol class="steps">
+      <li>Switch the bike on and turn on Bluetooth on the phone.</li>
+      <li>Tap <b>Connect to bike</b> on the top card on Home. The first time the phone asks to pair with the bike: choose <b>Pair</b> / <b>Allow</b>.</li>
+      <li>The card turns to connected. The <b>Controls</b> button opens a summary (section 6).</li>
+    </ol>
+    <figure class="shot"><img src="assets/guides/nvx_en_card.webp" width="600" height="249" alt="NVX 155 V3 connection card on the NConnect home screen" loading="lazy"><figcaption>The connection card: Connect to bike and the Controls button.</figcaption></figure>
+  </section>
+
+  <section class="box" id="en-5">
+    <h2>5. Every ride</h2>
+    <ol class="steps">
+      <li>Turn on Bluetooth on the phone and switch the bike on.</li>
+      <li>Open NConnect (or leave it running in the background): it reconnects by itself, with no new QR scan. If not, tap <b>Connect to bike</b>.</li>
+      <li>In the <b>Navigation</b> tab, search a place and tap <b>Go</b>: turn arrows, distance and street names show on the dash.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="en-6">
+    <h2>6. On the dash and the handlebar</h2>
+    <ul class="dots">
+      <li><b>Turn-by-turn</b>: turn arrow, distance, arrival time and street names up to 30 characters.</li>
+      <li><b>2–3&nbsp;second alerts</b>: speeding, urban zones, AI and speed cameras pop in, then the turn arrow comes back.</li>
+      <li><b>Music and calls</b>: the stock handlebar buttons change songs, set the volume, and answer or reject calls. Messages are announced on the dash.</li>
+    </ul>
+    <figure class="shot"><img src="assets/guides/nvx_en_keys.webp" width="600" height="1353" alt="Bike controls summary for the NVX 155 V3 in NConnect" loading="lazy"><figcaption>The Controls summary in the app (tap Controls on the connection card).</figcaption></figure>
+  </section>
+
+  <section class="box" id="en-7">
+    <h2>7. Good to know</h2>
+    <ul class="dots">
+      <li>The NVX / Aerox V3 dash takes <b>arrows and text</b> over Bluetooth only: there is no map picture as on the XMAX or TMAX.</li>
+      <li>If the dash does not show Vietnamese accents, turn on <b>Strip Vietnamese accents on dash</b> on Home.</li>
+      <li>The bike takes <b>one app</b>: stop <span class="nw">Y-Connect</span> while using NConnect.</li>
+      <li>Turn off battery optimisation for NConnect so Android does not stop it mid-ride.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="en-8">
+    <h2>8. Troubleshooting</h2>
+    <details><summary>Connect says the bike needs a Passkey</summary>
+      <p>The bike rejected quick connect and wants its one-time code: scan the CCU QR again or type the 6-digit Passkey. You only do this once.</p></details>
+    <details><summary>I cannot find the QR under the seat</summary>
+      <p>It is on top of the black CCU box under the seat, sometimes under a plastic cover. The QR / Passkey label is also in the owner's manual.</p></details>
+    <details><summary>Connected, but no arrows on the dash</summary>
+      <p>Arrows only show while navigating: search a place in the Navigation tab and tap Go. Check <span class="nw">Y-Connect</span> is fully stopped; switch the bike off and on and tap Connect to bike.</p></details>
+    <details><summary>The link keeps dropping</summary>
+      <p>Turn off battery optimisation for NConnect. If it still drops: delete the old Yamaha entry in the phone's Settings › Bluetooth, then scan the QR again (section 3).</p></details>
+    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="ios-install.html">iPhone</a>
+  <a href="bmw.html">BMW</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="nvx-aerox.html">NVX / Aerox</a>
+  <a href="tmax-tracer.html">TMAX / Tracer</a>
+  <a href="zontes.html">Zontes</a>
+  <a href="cfmoto.html">CFMOTO</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll(".langs button");
+  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  set(document.documentElement.dataset.lang);
+})();
+</script>
+</body>
+</html>

@@ -65,6 +65,13 @@ table.keys td{color:#d8dce8}
 .footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
 [data-l]{display:none}
 html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="es"] [data-l="es"],html[data-lang="it"] [data-l="it"],html[data-lang="fr"] [data-l="fr"]{display:block}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:12px 0 8px}
+.vid-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vid-card h3{margin:0;font-size:15px;line-height:1.35}
+.vid-card p{margin:0;font-size:13.5px;line-height:1.45}
+.vid-frame{position:relative;width:100%;max-width:260px;aspect-ratio:9/16;margin:4px auto;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-links{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;font-weight:600;margin-top:auto}
 h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
 <script>
 (function(){var L=['vi', 'en', 'es', 'it', 'fr'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
@@ -82,7 +89,32 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Hướng dẫn · Zontes</div>
   <h1>Dùng NConnect trên xe Zontes</h1>
   <p class="lead">Từ lúc cài app đến khi bản đồ hiện trên đồng hồ, cho cả Android và iPhone, kèm điều khiển xe (mở, khoá xe), áp suất lốp và các điểm cần lưu ý. Áp dụng cho Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Lần đầu: bản đồ</a><a href="#vi-3">3. Điều khiển xe</a><a href="#vi-4">4. Mỗi lần đi</a><a href="#vi-5">5. Điều khiển NConnect</a><a href="#vi-6">6. Tính năng riêng</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
+  <div class="toc"><a href="#vi-video">Video hướng dẫn</a><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Lần đầu: bản đồ</a><a href="#vi-3">3. Điều khiển xe</a><a href="#vi-4">4. Mỗi lần đi</a><a href="#vi-5">5. Điều khiển & Unlock 368G V1</a><a href="#vi-6">6. Tính năng riêng</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
+
+  <section class="box" id="vi-video">
+    <h2>Video hướng dẫn thực tế (Zontes 368G V1)</h2>
+    <p>Hai video quay trực tiếp từng bước cài đặt, kết nối lần đầu và Unlock xe miễn phí trên Zontes 368G V1 (có bản Tiếng Việt và bản Tiếng Anh phụ đề Tiếng Thái).</p>
+    <div class="vids">
+      <div class="vid-card">
+        <h3>1. Cài đặt & kết nối lần đầu (QR bản đồ + QR điều khiển xe)</h3>
+        <p>Cấp quyền, chọn xe Zontes 368G V1, quét mã QR chiếu bản đồ và mã QR Bluetooth mở/khoá xe.</p>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/Pt188METyfM" title="Hướng dẫn cài đặt lần đầu, kết nối Zontes 368G V1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links">
+          <a href="https://youtu.be/Pt188METyfM" target="_blank" rel="noopener">Mở trên YouTube (VI) ›</a>
+          <a href="https://youtu.be/9bNGFlJZ8Q8" target="_blank" rel="noopener">Bản EN / ไทย Sub ›</a>
+        </div>
+      </div>
+      <div class="vid-card">
+        <h3>2. Unlock xe miễn phí (Trang 4 City) & phím cùm SET / MOD</h3>
+        <p>Chỉ áp dụng cho Zontes 368G V1 (2024–2025, 2 nút SET/MOD): mở khóa màn NConnect ở trang 4, tự kích Wi-Fi nhanh, đọc thông số zin và điều khiển trực tiếp bằng SET / MOD.</p>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/Qna6lsgNro4" title="Hướng dẫn Unlock xe Zontes 368G V1 miễn phí và phím cùm SET MOD" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links">
+          <a href="https://youtu.be/Qna6lsgNro4" target="_blank" rel="noopener">Mở trên YouTube (VI) ›</a>
+          <a href="https://youtu.be/fx_o9TUpY74" target="_blank" rel="noopener">Bản EN / ไทย Sub ›</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="box" id="vi-1">
     <h2>1. Cài app</h2>
@@ -130,12 +162,22 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   </section>
 
   <section class="box" id="vi-5">
-    <h2>5. Điều khiển NConnect khi đang chạy</h2>
-    <p>Đồng hồ Zontes chiếu hình <b>một chiều</b>: phím ở cùm công tắc của xe không điều khiển được NConnect. Đổi màn, OK, phóng to / thu nhỏ làm bằng một trong các cách sau:</p>
+    <h2>5. Điều khiển NConnect khi đang chạy & Unlock miễn phí Zontes 368G V1</h2>
+    <h3>Zontes 368G V1 (đời 2024–2025, 2 nút SET / MOD) — Unlock xe miễn phí</h3>
+    <p>Riêng <b>Zontes 368G V1</b> có tính năng <b>Unlock xe miễn phí</b> (Android & iOS, không đụng ECU, giữ nguyên 3 giao diện zin Adventure / Sport / Style và có nút Gỡ về Zin 1 chạm). Các dòng Zontes khác (368G V2 có Joystick 5 hướng, 368K/E, 703F/T, 350, GK350, 125…) chưa dùng tính năng này.</p>
+    <ol class="steps">
+      <li>Kết nối điện thoại vào <span class="nw">Wi-Fi</span> đồng hồ <b>ZT_…</b> qua NConnect.</li>
+      <li>Trên đồng hồ giữ <b>SET</b> › <b>Menu</b> › <b>Interface</b> › chuyển sang <b>trang số 4 (City)</b>.</li>
+      <li>Kiểm tra lại <span class="nw">Wi-Fi</span> xe đang nối ổn định rồi bấm <b>Unlock xe</b> trong NConnect (~15 giây, không tắt khóa xe khi đang nạp).</li>
+      <li>Tắt hẳn khóa xe khoảng 5 giây rồi bật lại. Trang số 4 (City) hiện giao diện NConnect mới là thành công — từ giờ có thể điều khiển trực tiếp bằng 2 phím cùm zin: <b>1× SET</b> Lên / màn trước · <b>2× SET</b> Quay lại · <b>1× MOD</b> Xuống / màn sau · <b>2× MOD</b> Chọn / OK · <b>Giữ SET / MOD</b> giữ nguyên Menu gốc của xe.</li>
+    </ol>
+    <p><a href="https://youtu.be/Qna6lsgNro4" target="_blank" rel="noopener"><b>Xem video hướng dẫn Unlock & phím SET / MOD trên YouTube ›</b></a></p>
+    <h3>Các dòng Zontes khác (chiếu một chiều)</h3>
+    <p>Trên các dòng Zontes chưa có Unlock, phím cùm xe chưa điều khiển trực tiếp được NConnect. Bạn đổi màn, OK, phóng to / thu nhỏ bằng một trong các cách sau:</p>
     <ul class="dots">
       <li><b>Widget ngoài màn hình chính</b> <span class="tag t-and">Android</span>: thẻ Zontes › <b>Tạo widget ra màn hình chính</b>. Một chạm là điều khiển, không cần mở app. Trên widget, ◀ thu nhỏ, ▶ phóng to bản đồ (ở màn nhạc là bài trước / bài sau).</li>
-      <li><b>Phím ảo</b> trong app và trên <b>thanh thông báo</b>.</li>
-      <li><b>Remote Bluetooth gắn tay lái</b> (loại điều khiển nhạc) hoặc <b>nút tai nghe</b>. Dạy lại nút ở thẻ đồng hồ Zontes › Nút điều khiển.</li>
+      <li><b>Phím ảo</b> ngay trên Trang chủ trong app và trên <b>thanh thông báo</b>.</li>
+      <li><b>Remote Bluetooth gắn tay lái</b> (loại điều khiển nhạc, học nút trên Android) hoặc <b>nút tai nghe</b>.</li>
     </ul>
     <p>Còn dưới 300&nbsp;m tới chỗ rẽ, bản đồ hiện thẻ rẽ; tin nhắn mới hiện thành băng trên cùng.</p>
   </section>
@@ -182,7 +224,32 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guide · Zontes</div>
   <h1>Using NConnect on a Zontes</h1>
   <p class="lead">From installing the app to the map on your dash, on Android and iPhone, plus bike control (unlock, lock), tyre pressure and the things to watch out for. For Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#en-1">1. Install</a><a href="#en-2">2. First time: map</a><a href="#en-3">3. Bike control</a><a href="#en-4">4. Every ride</a><a href="#en-5">5. Controlling NConnect</a><a href="#en-6">6. Zontes features</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
+  <div class="toc"><a href="#en-video">Video guides</a><a href="#en-1">1. Install</a><a href="#en-2">2. First time: map</a><a href="#en-3">3. Bike control</a><a href="#en-4">4. Every ride</a><a href="#en-5">5. Controls & 368G V1 Unlock</a><a href="#en-6">6. Zontes features</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
+
+  <section class="box" id="en-video">
+    <h2>Step-by-Step Video Guides (English Audio · คำบรรยายภาษาไทย / Thai Sub)</h2>
+    <p>Watch the real walkthroughs on Zontes 368G V1 for first-time setup and the free Bike Unlock (English narration with Thai subtitles; Vietnamese originals also linked below).</p>
+    <div class="vids">
+      <div class="vid-card">
+        <h3>1. First-Time Setup & Connection (Map QR + Bike Control QR)</h3>
+        <p>App permissions, picking Zontes 368G V1, scanning the map QR and Bluetooth bike-control QR.</p>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/9bNGFlJZ8Q8" title="First-Time Setup & Connection Guide for Zontes 368G V1 (EN / Thai Sub)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links">
+          <a href="https://youtu.be/9bNGFlJZ8Q8" target="_blank" rel="noopener">Watch on YouTube (EN / ไทย) ›</a>
+          <a href="https://youtu.be/Pt188METyfM" target="_blank" rel="noopener">Vietnamese (VI) ›</a>
+        </div>
+      </div>
+      <div class="vid-card">
+        <h3>2. Free Bike Unlock (Page 4 City) & SET / MOD Controls</h3>
+        <p>Exclusively for Zontes 368G V1 (2024–2025, 2-button SET/MOD): turns Interface page 4 into full-screen NConnect with fast auto Wi-Fi, live OEM telemetry, and handlebar SET/MOD controls.</p>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/fx_o9TUpY74" title="Free Bike Unlock Guide for Zontes 368G V1 & SET / MOD Controls (EN / Thai Sub)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links">
+          <a href="https://youtu.be/fx_o9TUpY74" target="_blank" rel="noopener">Watch on YouTube (EN / ไทย) ›</a>
+          <a href="https://youtu.be/Qna6lsgNro4" target="_blank" rel="noopener">Vietnamese (VI) ›</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="box" id="en-1">
     <h2>1. Install the app</h2>
@@ -230,12 +297,22 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   </section>
 
   <section class="box" id="en-5">
-    <h2>5. Controlling NConnect while riding</h2>
-    <p>The Zontes dash projection is <b>one-way</b>: the bike's switch keys cannot control NConnect. Change screen, OK, zoom with one of these:</p>
+    <h2>5. Controlling NConnect & Free Bike Unlock (Zontes 368G V1)</h2>
+    <h3>Zontes 368G V1 only (2024–2025, 2-button SET / MOD) — Free Bike Unlock</h3>
+    <p><b>Zontes 368G V1</b> supports <b>Free Bike Unlock</b> (Android & iOS, zero ECU modification, keeps the other 3 stock screens Adventure / Sport / Style untouched with 1-tap factory restore). Not for Zontes 368G V2 (5-way joystick) or other Zontes models.</p>
+    <ol class="steps">
+      <li>Connect your phone to the bike's <b>ZT_…</b> <span class="nw">Wi-Fi</span> in NConnect.</li>
+      <li>On the dash hold <b>SET</b> › <b>Menu</b> › <b>Interface</b> › switch to <b>page 4 (City)</b>.</li>
+      <li>Verify the bike <span class="nw">Wi-Fi</span> is still stably connected and tap <b>Bike Unlock</b> in NConnect (~15s; keep ignition ON).</li>
+      <li>Turn ignition completely OFF for 5s then back ON. Seeing the new NConnect interface on page 4 (City) confirms success — control NConnect directly with the stock keys: <b>1× SET</b> Up / Prev · <b>2× SET</b> Back · <b>1× MOD</b> Down / Next · <b>2× MOD</b> OK / Select · <b>Hold SET / MOD</b> stays 100% stock bike Menu.</li>
+    </ol>
+    <p><a href="https://youtu.be/fx_o9TUpY74" target="_blank" rel="noopener"><b>Watch the Unlock & SET / MOD video guide on YouTube (EN / ไทย Sub) ›</b></a></p>
+    <h3>Other Zontes models (one-way projection)</h3>
+    <p>On other Zontes models without Bike Unlock, projection is one-way so handlebar keys do not control NConnect directly. Change screen, OK, zoom with one of these:</p>
     <ul class="dots">
       <li><b>Home-screen widget</b> <span class="tag t-and">Android</span>: Zontes card › <b>Add widget to home screen</b>. One tap, no need to open the app. ◀ zooms out, ▶ zooms in (on the music screen: previous / next track).</li>
-      <li><b>On-screen keys</b> in the app and in the <b>notification</b>.</li>
-      <li>A <b>handlebar Bluetooth remote</b> (music-control type) or <b>headset buttons</b>. Teach the buttons in the Zontes card › control buttons.</li>
+      <li><b>On-screen keys</b> on the Home screen and in the <b>notification</b>.</li>
+      <li>A <b>handlebar Bluetooth remote</b> (music-control type; button mapping on Android) or <b>headset buttons</b>.</li>
     </ul>
     <p>Under 300&nbsp;m before a turn the map shows the turn card; new messages show as a banner at the top.</p>
   </section>
@@ -282,7 +359,24 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guía · Zontes</div>
   <h1>Usar NConnect en una Zontes</h1>
   <p class="lead">Desde instalar la app hasta el mapa en el tablero, en Android y iPhone, más el control de la moto (desbloquear, bloquear), la presión de neumáticos y lo que hay que tener en cuenta. Para Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#es-1">1. Instalar</a><a href="#es-2">2. Primera vez: mapa</a><a href="#es-3">3. Control de la moto</a><a href="#es-4">4. Cada salida</a><a href="#es-5">5. Controlar NConnect</a><a href="#es-6">6. Funciones Zontes</a><a href="#es-7">7. A tener en cuenta</a><a href="#es-8">8. Problemas</a></div>
+  <div class="toc"><a href="#es-video">Videos guía</a><a href="#es-1">1. Instalar</a><a href="#es-2">2. Primera vez: mapa</a><a href="#es-3">3. Control de la moto</a><a href="#es-4">4. Cada salida</a><a href="#es-5">5. Controlar NConnect</a><a href="#es-6">6. Funciones Zontes</a><a href="#es-7">7. A tener en cuenta</a><a href="#es-8">8. Problemas</a></div>
+
+  <section class="box" id="es-video">
+    <h2>Videos paso a paso (Zontes 368G V1 · Audio EN / Sub ไทย)</h2>
+    <p>Guías reales en video para la primera conexión y el desbloqueo gratuito de la Zontes 368G V1 (exclusivo para 368G V1 2024–2025 con 2 botones SET/MOD).</p>
+    <div class="vids">
+      <div class="vid-card">
+        <h3>1. Primera conexión (QR del mapa + QR de control)</h3>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/9bNGFlJZ8Q8" title="First-Time Setup & Connection Guide for Zontes 368G V1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links"><a href="https://youtu.be/9bNGFlJZ8Q8" target="_blank" rel="noopener">Ver en YouTube (EN / ไทย) ›</a><a href="https://youtu.be/Pt188METyfM" target="_blank" rel="noopener">VI ›</a></div>
+      </div>
+      <div class="vid-card">
+        <h3>2. Bike Unlock gratuito (Página 4 City) y botones SET / MOD</h3>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/fx_o9TUpY74" title="Free Bike Unlock Guide for Zontes 368G V1 & SET / MOD Controls" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links"><a href="https://youtu.be/fx_o9TUpY74" target="_blank" rel="noopener">Ver en YouTube (EN / ไทย) ›</a><a href="https://youtu.be/Qna6lsgNro4" target="_blank" rel="noopener">VI ›</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="box" id="es-1">
     <h2>1. Instalar la app</h2>
@@ -382,7 +476,24 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guida · Zontes</div>
   <h1>Usare NConnect su una Zontes</h1>
   <p class="lead">Dall'installazione dell'app alla mappa sul cruscotto, su Android e iPhone, più il controllo della moto (sblocco, blocco), la pressione gomme e i punti a cui fare attenzione. Per Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#it-1">1. Installazione</a><a href="#it-2">2. Prima volta: mappa</a><a href="#it-3">3. Controllo moto</a><a href="#it-4">4. A ogni uscita</a><a href="#it-5">5. Comandare NConnect</a><a href="#it-6">6. Funzioni Zontes</a><a href="#it-7">7. Da sapere</a><a href="#it-8">8. Problemi</a></div>
+  <div class="toc"><a href="#it-video">Video guida</a><a href="#it-1">1. Installazione</a><a href="#it-2">2. Prima volta: mappa</a><a href="#it-3">3. Controllo moto</a><a href="#it-4">4. A ogni uscita</a><a href="#it-5">5. Comandare NConnect</a><a href="#it-6">6. Funzioni Zontes</a><a href="#it-7">7. Da sapere</a><a href="#it-8">8. Problemi</a></div>
+
+  <section class="box" id="it-video">
+    <h2>Video guida passo-passo (Zontes 368G V1 · Audio EN / Sub ไทย)</h2>
+    <p>Video reali per la prima configurazione e lo sblocco gratuito su Zontes 368G V1 (solo 368G V1 2024–2025 con 2 tasti SET/MOD: pagina 4 City e comandi al manubrio SET/MOD).</p>
+    <div class="vids">
+      <div class="vid-card">
+        <h3>1. Prima configurazione e connessione (QR mappa + QR controllo)</h3>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/9bNGFlJZ8Q8" title="First-Time Setup & Connection Guide for Zontes 368G V1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links"><a href="https://youtu.be/9bNGFlJZ8Q8" target="_blank" rel="noopener">Guarda su YouTube (EN / ไทย) ›</a><a href="https://youtu.be/Pt188METyfM" target="_blank" rel="noopener">VI ›</a></div>
+      </div>
+      <div class="vid-card">
+        <h3>2. Bike Unlock gratuito (Pagina 4 City) e tasti SET / MOD</h3>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/fx_o9TUpY74" title="Free Bike Unlock Guide for Zontes 368G V1 & SET / MOD Controls" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links"><a href="https://youtu.be/fx_o9TUpY74" target="_blank" rel="noopener">Guarda su YouTube (EN / ไทย) ›</a><a href="https://youtu.be/Qna6lsgNro4" target="_blank" rel="noopener">VI ›</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="box" id="it-1">
     <h2>1. Installare l'app</h2>
@@ -482,7 +593,24 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guide · Zontes</div>
   <h1>Utiliser NConnect sur une Zontes</h1>
   <p class="lead">De l'installation de l'application à la carte sur le tableau de bord, sur Android et iPhone, avec le contrôle de la moto (déverrouillage, verrouillage), la pression des pneus et les points à surveiller. Pour Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#fr-1">1. Installation</a><a href="#fr-2">2. Première fois : carte</a><a href="#fr-3">3. Contrôle de la moto</a><a href="#fr-4">4. À chaque trajet</a><a href="#fr-5">5. Piloter NConnect</a><a href="#fr-6">6. Fonctions Zontes</a><a href="#fr-7">7. À savoir</a><a href="#fr-8">8. Dépannage</a></div>
+  <div class="toc"><a href="#fr-video">Vidéos guide</a><a href="#fr-1">1. Installation</a><a href="#fr-2">2. Première fois : carte</a><a href="#fr-3">3. Contrôle de la moto</a><a href="#fr-4">4. À chaque trajet</a><a href="#fr-5">5. Piloter NConnect</a><a href="#fr-6">6. Fonctions Zontes</a><a href="#fr-7">7. À savoir</a><a href="#fr-8">8. Dépannage</a></div>
+
+  <section class="box" id="fr-video">
+    <h2>Vidéos pas à pas (Zontes 368G V1 · Audio EN / Sous-titres ไทย)</h2>
+    <p>Guides vidéo réels pour la première connexion et le déverrouillage gratuit sur Zontes 368G V1 (exclusivement 368G V1 2024–2025 à 2 boutons SET/MOD : page 4 City et commandes SET/MOD).</p>
+    <div class="vids">
+      <div class="vid-card">
+        <h3>1. Première installation et connexion (QR carte + QR contrôle)</h3>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/9bNGFlJZ8Q8" title="First-Time Setup & Connection Guide for Zontes 368G V1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links"><a href="https://youtu.be/9bNGFlJZ8Q8" target="_blank" rel="noopener">Voir sur YouTube (EN / ไทย) ›</a><a href="https://youtu.be/Pt188METyfM" target="_blank" rel="noopener">VI ›</a></div>
+      </div>
+      <div class="vid-card">
+        <h3>2. Bike Unlock gratuit (Page 4 City) et touches SET / MOD</h3>
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/fx_o9TUpY74" title="Free Bike Unlock Guide for Zontes 368G V1 & SET / MOD Controls" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="vid-links"><a href="https://youtu.be/fx_o9TUpY74" target="_blank" rel="noopener">Voir sur YouTube (EN / ไทย) ›</a><a href="https://youtu.be/Qna6lsgNro4" target="_blank" rel="noopener">VI ›</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="box" id="fr-1">
     <h2>1. Installer l'application</h2>

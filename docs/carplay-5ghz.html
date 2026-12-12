@@ -1,0 +1,647 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NConnect · 5 GHz Wi-Fi module for CarPlay (ESP32-C5)</title>
+<meta name="description" content="Build your own on-bike 5 GHz Wi-Fi module for Apple CarPlay with NConnect on Yamaha XMAX, NMAX, MT and R9: which ESP32-C5 board to buy, how to flash the firmware, wire it, pair it with the iPhone, and fix common problems.">
+<meta property="og:title" content="NConnect · 5 GHz Wi-Fi module for CarPlay (ESP32-C5)">
+<meta property="og:description" content="Which ESP32-C5 board to buy, how to flash the NConnect firmware, mount it on the bike and pair it with the iPhone for Apple CarPlay.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b,td b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+code{font:600 13px ui-monospace,Consolas,monospace;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}.state .b{border-left-color:var(--blue)}.state .p{border-left-color:#a78bfa}
+.state>div>b:first-child{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.ok-no{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:600px){.ok-no{grid-template-columns:1fr}}
+.ok-no>div{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--ok);border-radius:12px;padding:12px 14px}
+.ok-no>div.no{border-top-color:var(--red)}
+.ok-no h3{margin:0 0 6px}
+.ok-no ul{margin:0 0 0 18px;color:#d8dce8;font-size:14px}
+.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(20,21,28,.96));border:1px solid rgba(56,189,248,.38);border-radius:16px;padding:16px 18px;margin:0 0 22px}
+.buy .info{flex:1;min-width:220px}
+.buy .info b{display:block;font-size:16px;margin-bottom:2px;color:var(--text)}
+.buy .info span{font-size:13.5px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:0;cursor:pointer;text-decoration:none;min-height:44px}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#d92633;text-decoration:none}
+.board{margin:12px auto 6px;max-width:420px;text-align:center}
+.board svg{width:100%;height:auto;display:block}
+.board figcaption{font-size:12.5px;color:#9aa3b5;margin-top:6px;line-height:1.45}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.legal{font-size:12.5px;color:#8b90a3;margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="fr"] [data-l="fr"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.nw{white-space:nowrap}
+</style>
+<script>
+(function(){var L=['vi','en','fr'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"en").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+<!-- Board drawing, used once per language below. Labels are the board's own silk-screen names. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="c5board" viewBox="0 0 420 600">
+    <rect x="0" y="0" width="420" height="600" rx="18" fill="#101118"/>
+    <!-- PCB 25.4 x 46.9 mm, antenna +6 mm -->
+    <rect x="133" y="48" width="154" height="470" rx="8" fill="#1d3b2a" stroke="#3e7d58" stroke-width="2"/>
+    <!-- USB-C x2 -->
+    <rect x="148" y="34" width="48" height="30" rx="7" fill="#b9bfcc" stroke="#e6e9f0" stroke-width="1.5"/>
+    <rect x="224" y="34" width="48" height="30" rx="7" fill="#b9bfcc" stroke="#e6e9f0" stroke-width="1.5"/>
+    <!-- buttons -->
+    <rect x="152" y="118" width="26" height="22" rx="4" fill="#2b2d36" stroke="#8a90a2"/><circle cx="165" cy="129" r="6" fill="#5b6070"/>
+    <rect x="232" y="118" width="26" height="22" rx="4" fill="#2b2d36" stroke="#8a90a2"/><circle cx="245" cy="129" r="6" fill="#5b6070"/>
+    <!-- RGB LED + power LED -->
+    <rect x="168" y="196" width="16" height="16" rx="3" fill="#f4f5f8"/><circle cx="176" cy="204" r="5" fill="#38bdf8"/>
+    <rect x="250" y="176" width="10" height="7" rx="1.5" fill="#ef3340"/>
+    <!-- ESP32-C5 module shield -->
+    <rect x="150" y="250" width="120" height="170" rx="6" fill="#9aa0ad" stroke="#d5d9e2" stroke-width="1.5"/>
+    <text x="210" y="330" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" fill="#1b1d25">ESP32-C5</text>
+    <text x="210" y="352" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="#2c2f3a">2.4 + 5 GHz</text>
+    <!-- antenna -->
+    <rect x="150" y="430" width="120" height="104" rx="4" fill="#163021" stroke="#3e7d58"/>
+    <path d="M162 515 h22 v-60 h18 v60 h18 v-60 h18 v60 h18 v-60" fill="none" stroke="#d8b25a" stroke-width="4"/>
+    <!-- header pins -->
+    <g fill="#c9a640"><circle cx="142" cy="90" r="3"/><circle cx="142" cy="118" r="3"/><circle cx="142" cy="146" r="3"/><circle cx="142" cy="174" r="3"/><circle cx="142" cy="202" r="3"/><circle cx="142" cy="230" r="3"/><circle cx="142" cy="258" r="3"/><circle cx="142" cy="286" r="3"/><circle cx="142" cy="314" r="3"/><circle cx="142" cy="342" r="3"/><circle cx="142" cy="370" r="3"/><circle cx="142" cy="398" r="3"/><circle cx="142" cy="426" r="3"/><circle cx="142" cy="454" r="3"/><circle cx="142" cy="482" r="3"/>
+    <circle cx="278" cy="90" r="3"/><circle cx="278" cy="118" r="3"/><circle cx="278" cy="146" r="3"/><circle cx="278" cy="174" r="3"/><circle cx="278" cy="202" r="3"/><circle cx="278" cy="230" r="3"/><circle cx="278" cy="258" r="3"/><circle cx="278" cy="286" r="3"/><circle cx="278" cy="314" r="3"/><circle cx="278" cy="342" r="3"/><circle cx="278" cy="370" r="3"/><circle cx="278" cy="398" r="3"/><circle cx="278" cy="426" r="3"/><circle cx="278" cy="454" r="3"/><circle cx="278" cy="482" r="3"/></g>
+    <!-- callouts -->
+    <g font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f5f8" stroke-linecap="round">
+      <line x1="148" y1="49" x2="100" y2="49" stroke="#7dd3fc" stroke-width="1.5"/><text x="96" y="44" text-anchor="end">USB</text><text x="96" y="61" text-anchor="end" font-size="11" font-weight="500" fill="#a3a8b8">USB-C</text>
+      <line x1="272" y1="49" x2="320" y2="49" stroke="#7dd3fc" stroke-width="1.5"/><text x="324" y="44">UART</text><text x="324" y="61" font-size="11" font-weight="500" fill="#a3a8b8">USB-C</text>
+      <line x1="152" y1="129" x2="100" y2="129" stroke="#7dd3fc" stroke-width="1.5"/><text x="96" y="134" text-anchor="end">BOOT</text>
+      <line x1="258" y1="129" x2="320" y2="129" stroke="#7dd3fc" stroke-width="1.5"/><text x="324" y="134">RST</text>
+      <line x1="168" y1="204" x2="100" y2="204" stroke="#7dd3fc" stroke-width="1.5"/><text x="96" y="200" text-anchor="end">RGB</text><text x="96" y="216" text-anchor="end" font-size="11" font-weight="500" fill="#a3a8b8">GPIO27</text>
+      <line x1="260" y1="179" x2="320" y2="179" stroke="#7dd3fc" stroke-width="1.5"/><text x="324" y="184">PWR</text>
+      <line x1="270" y1="335" x2="320" y2="335" stroke="#7dd3fc" stroke-width="1.5"/><text x="324" y="330">ESP32-C5</text><text x="324" y="347" font-size="11" font-weight="500" fill="#a3a8b8">4 MB+ flash</text>
+      <line x1="270" y1="485" x2="320" y2="485" stroke="#7dd3fc" stroke-width="1.5"/><text x="324" y="480">ANT</text><text x="324" y="497" font-size="11" font-weight="500" fill="#a3a8b8">2.4 / 5 GHz</text>
+      <text x="210" y="570" text-anchor="middle" font-size="12" font-weight="600" fill="#a3a8b8">≈ 25.4 × 54 mm · 30 pin</text>
+    </g>
+  </symbol>
+</svg>
+
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="fr">FR</button></div>
+</nav>
+
+<!-- ============================== VI ============================== -->
+<div data-l="vi">
+  <div class="eyebrow">Hướng dẫn · Tự làm · iPhone</div>
+  <h1>Bộ phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz cho CarPlay: tự mua mạch ESP32-C5 và tự lắp</h1>
+  <p class="lead">Trên xe chỉ có Bluetooth (XMAX, NMAX, MT, R9), Apple CarPlay cần iPhone luôn nối một mạng <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Một mạch ESP32-C5 giá rẻ nạp firmware NConnect sẽ làm việc đó: cắm vào cổng USB trên xe, bật khoá là phát <span class="nw">Wi-Fi</span>, iPhone vẫn dùng <span class="nw">4G/5G</span> như thường. Trang này chỉ cách mua đúng mạch, nạp firmware, gắn lên xe và ghép với NConnect.</p>
+  <div class="buy">
+    <div class="info"><b>Firmware NConnect 5&nbsp;GHz · 5&nbsp;USD</b><span>Mua một lần trên Ko-fi, tải file nạp về máy tính, cập nhật sau đó qua app.</span></div>
+    <a class="btn btn-red" href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Mua trên Ko-fi</a>
+  </div>
+  <div class="toc"><a href="#vi-1">1. Dùng để làm gì</a><a href="#vi-2">2. Xe nào dùng được</a><a href="#vi-3">3. Mua đúng mạch</a><a href="#vi-4">4. Nạp firmware</a><a href="#vi-5">5. Gắn lên xe</a><a href="#vi-6">6. Ghép với NConnect</a><a href="#vi-7">7. Dùng hằng ngày</a><a href="#vi-8">8. Gỡ rối</a></div>
+
+  <section class="box" id="vi-1">
+    <h2>1. Mạch này dùng để làm gì</h2>
+    <p>iOS chỉ chạy CarPlay không dây khi iPhone đang nối một mạng <span class="nw">Wi-Fi</span> 5&nbsp;GHz. TMAX, Tracer 9 GT hay BMW 10.25" có sẵn <span class="nw">Wi-Fi</span> trên đồng hồ, còn XMAX, NMAX, MT và R9 thì không. Trước đây phải mang theo điện thoại phụ hoặc router bỏ túi; mạch này thay chúng, nhỏ bằng hai đốt ngón tay và tự bật theo khoá xe.</p>
+    <h3>Firmware làm được gì</h3>
+    <ul class="dots">
+      <li><b>Phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz</b> (kênh 36, WPA2) với tên và mật khẩu riêng cho từng mạch: <code>NConnect-5G-XXXX</code>.</li>
+      <li><b>iPhone giữ <span class="nw">4G/5G</span></b>: mạch không giả làm Internet, nên bản đồ, nhạc và tin nhắn vẫn đi qua mạng di động trong khi CarPlay chạy trên <span class="nw">Wi-Fi</span>.</li>
+      <li><b>Nối một chạm</b>: NConnect tìm mạch qua Bluetooth, tự điền tên và mật khẩu <span class="nw">Wi-Fi</span>, không phải gõ.</li>
+      <li><b>Thông báo và nhạc</b>: khi ghép Bluetooth, mạch chuyển thông báo iPhone (tin nhắn, cuộc gọi, Zalo, Messenger…) và cho điều khiển nhạc của mọi app (Spotify, YouTube Music…) từ phím tay lái, kể cả khi iPhone khoá màn hình.</li>
+      <li><b>Cập nhật qua app</b>: bản firmware mới cài từ NConnect qua <span class="nw">Wi-Fi</span>, không cần máy tính.</li>
+      <li><b>Bền trên xe</b>: tự hạ công suất khi chip quá 80&nbsp;°C, tự khởi động lại nếu điện xe chập chờn, tự tắt <span class="nw">Wi-Fi</span> sau 60 phút không ai dùng.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="vi-2">
+    <h2>2. Xe nào dùng được</h2>
+    <div class="ok-no">
+      <div><h3>Cần mạch này</h3><ul>
+        <li>Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 (đồng hồ <span class="nw">Y-Connect</span> chỉ có Bluetooth)</li>
+        <li>Dùng <b>iPhone</b> và muốn chạy <b>Apple CarPlay</b> trên đồng hồ</li>
+      </ul></div>
+      <div class="no"><h3>Không cần</h3><ul>
+        <li><b>Android</b>: bản đồ và Android&nbsp;Auto chạy thẳng qua Bluetooth</li>
+        <li>Bản đồ NConnect trên iPhone (không dùng CarPlay)</li>
+        <li>Xe có <span class="nw">Wi-Fi</span> 5&nbsp;GHz trên đồng hồ: TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT / GT+, BMW 10.25"…</li>
+        <li>NVX / Aerox V3: đồng hồ chỉ nhận mũi tên, không hiện hình CarPlay</li>
+      </ul></div>
+    </div>
+    <p>Xe có <span class="nw">Wi-Fi</span> đồng hồ chỉ 2.4&nbsp;GHz (một số CFMOTO, Zontes, WMoto): chúng mình chưa thử mạch này trên các xe đó, hỏi trong <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> trước khi mua.</p>
+    <div class="tip"><b>CarPlay trong NConnect</b> cần mã kích hoạt và có dùng thử. Hình CarPlay trên đồng hồ Bluetooth chạy ở vài khung mỗi giây, đủ để xem bản đồ và chọn bài; đó là giới hạn của đường Bluetooth tới đồng hồ, mạch này không đổi được. Xem thêm <a href="android-auto-carplay.html?lang=vi">hướng dẫn Android&nbsp;Auto và CarPlay</a>.</div>
+  </section>
+
+  <section class="box" id="vi-3">
+    <h2>3. Mua đúng mạch</h2>
+    <figure class="board"><svg viewBox="0 0 420 600" role="img" aria-label="Mạch phát triển ESP32-C5 30 chân, hai cổng USB-C"><use href="#c5board"/></svg><figcaption>Hình minh hoạ mạch ESP32-C5 30 chân đã thử (DOIT ESP32-C5): hai cổng USB-C, nút BOOT và RST, đèn RGB, ăng-ten trên mạch.</figcaption></figure>
+    <table class="keys">
+      <thead><tr><th>Mục</th><th>Cần mua</th></tr></thead>
+      <tbody>
+        <tr><td>Chip</td><td><b>ESP32-C5</b>. Đây là chip ESP32 duy nhất có <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Tìm "ESP32-C5 development board" hoặc "ESP32-C5-DevKitC-1".</td></tr>
+        <tr><td>Bộ nhớ flash</td><td>Từ <b>4&nbsp;MB</b> trở lên (mã N4, N8, N16 đều được). PSRAM (R4, R8) không cần, có cũng không sao.</td></tr>
+        <tr><td>Ăng-ten</td><td>Ăng-ten in trên mạch là đủ. Bản có đầu IPEX thì phải gắn ăng-ten <b>băng kép 2.4 / 5&nbsp;GHz</b>; ăng-ten chỉ 2.4&nbsp;GHz sẽ phát yếu.</td></tr>
+        <tr><td>Cổng</td><td>USB-C, loại mạch phát triển có sẵn cổng (không mua module trần). Mạch có hai cổng thì cổng nào cũng nạp được.</td></tr>
+        <tr><td>Mạch đã thử</td><td><b>DOIT ESP32-C5</b> 30 chân, 4&nbsp;MB, hai cổng USB-C (USB và UART), đèn RGB ở GPIO27. Các mạch ESP32-C5-DevKitC-1 khác có cùng chip nên firmware chạy được, nhưng chúng mình chưa thử từng loại; đèn trạng thái có thể khác.</td></tr>
+      </tbody>
+    </table>
+    <h3>Dễ mua nhầm</h3>
+    <ul class="dots">
+      <li><b>ESP32-C3, C6, C61, S3, ESP32 thường</b>: chỉ có 2.4&nbsp;GHz, không dùng được dù trông giống hệt. Xem kỹ chữ <b>C5</b> trên tên và trên vỏ module.</li>
+      <li>Module trần ESP32-C5 (không có cổng USB): phải tự hàn mạch nạp, không nên.</li>
+      <li>Dây USB-C chỉ sạc: máy tính không thấy mạch. Dùng dây có truyền dữ liệu.</li>
+    </ul>
+    <h3>Phụ kiện</h3>
+    <ul class="dots">
+      <li><b>Dây USB-C có dữ liệu</b> để nạp firmware từ máy tính.</li>
+      <li><b>Nguồn 5&nbsp;V trên xe</b>: cổng USB của xe, hoặc bộ đổi 12&nbsp;V sang USB (từ 1&nbsp;A), nối vào nguồn <b>có điện khi bật khoá</b>. Mạch dùng chưa tới 1&nbsp;W.</li>
+      <li><b>Dây USB-C ngắn</b> (15–30&nbsp;cm) từ nguồn tới mạch.</li>
+      <li><b>Hộp nhựa nhỏ</b> (khoảng 58 × 30 × 11&nbsp;mm, có khe thoáng). Không dùng hộp kim loại hay nhựa pha sợi carbon: chặn sóng 5&nbsp;GHz.</li>
+      <li>Băng keo 3M VHB hoặc dây rút để cố định.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="vi-4">
+    <h2>4. Nạp firmware (một lần, bằng máy tính)</h2>
+    <p>Cần máy tính Windows, macOS hoặc Linux với <b>Chrome</b> hoặc <b>Edge</b> (Safari và Firefox không nạp được qua trình duyệt).</p>
+    <ol class="steps">
+      <li>Mua firmware trên <a href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Ko-fi</a>, tải file zip và giải nén. Bên trong có <code>nconnect-5g-ap-1.10-full.bin</code>.</li>
+      <li>Cắm mạch vào máy tính bằng dây USB-C có dữ liệu. Windows không nhận cổng UART thì cài driver CP210x hoặc CH340 (in trên chip cạnh cổng), hoặc thử cổng USB-C còn lại.</li>
+      <li>Mở <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">espressif.github.io/esptool-js</a> (công cụ nạp chính thức của Espressif, chạy trong trình duyệt). Để baudrate <b>921600</b>, bấm <b>Connect</b> và chọn cổng của mạch. Trang hiện <b>ESP32-C5</b> là đúng chip.</li>
+      <li>Không kết nối được: giữ nút <b>BOOT</b>, bấm rồi thả <b>RST</b>, thả <b>BOOT</b>, rồi bấm <b>Connect</b> lại.</li>
+      <li>Nên bấm <b>Erase Flash</b> một lần (xoá sạch, khoảng 30 giây).</li>
+      <li>Ở ô <b>Flash Address</b> nhập <code>0x0</code>, chọn file <code>nconnect-5g-ap-1.10-full.bin</code>, bấm <b>Program</b>. Chờ tới 100&nbsp;%.</li>
+      <li>Bấm <b>Disconnect</b>, rồi bấm nút <b>RST</b> trên mạch. Đèn sáng đỏ một chút rồi chuyển <b>xanh dương</b>: mạch đang phát <span class="nw">Wi-Fi</span>. Trên iPhone, <span class="path">Cài đặt › <span class="nw">Wi-Fi</span></span> sẽ thấy <code>NConnect-5G-XXXX</code>.</li>
+    </ol>
+    <div class="tip"><b>Dùng dòng lệnh?</b> Với esptool của Espressif: <code>esptool.py --chip esp32c5 write_flash 0x0 nconnect-5g-ap-1.10-full.bin</code>. Chỉ cần nạp bằng máy tính lần đầu; các bản sau cập nhật trong app (mục 7).</div>
+  </section>
+
+  <section class="box" id="vi-5">
+    <h2>5. Gắn lên xe</h2>
+    <ol class="steps">
+      <li><b>Nguồn</b>: cắm mạch vào cổng USB hoặc bộ đổi 12&nbsp;V sang USB <b>có điện khi bật khoá</b>, để mạch tắt cùng xe. Nếu chỉ có nguồn luôn có điện, mạch tự tắt <span class="nw">Wi-Fi</span> sau 60 phút không ai dùng nhưng vẫn tốn một ít điện ắc quy.</li>
+      <li><b>Chỗ đặt</b>: trong hộc đồ trước hoặc dưới ốp nhựa gần đồng hồ, cách iPhone dưới khoảng 1&nbsp;m, không bị kim loại che. Đầu ăng-ten (đầu xa cổng USB) quay ra ngoài, không ép sát khung sắt.</li>
+      <li><b>Cố định</b>: cho mạch vào hộp nhựa, dán 3M VHB hoặc buộc dây rút. Tránh chỗ nắng chiếu thẳng hay gần ống xả.</li>
+      <li><b>Chống nước</b>: hộc đồ hoặc dưới ốp là đủ khô; nếu đặt chỗ có thể dính nước, bọc hộp thêm một lớp và để cổng USB quay xuống.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="vi-6">
+    <h2>6. Ghép với NConnect</h2>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <ol class="steps">
+      <li>Cài NConnect bản mới nhất (<a href="ios-install.html">hướng dẫn cài trên iPhone</a>) và kết nối với xe như bình thường.</li>
+      <li>Bật khoá xe, chờ đèn mạch chuyển xanh dương. Mở NConnect › <span class="path">Cài đặt › CarPlay</span>. App tự tìm mạch qua Bluetooth và hiện thẻ <b>Bộ phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz · Đang bật</b> kèm tên mạng, nhiệt độ chip và số phiên bản.</li>
+      <li>Bấm <b>Điền &amp; Nối <span class="nw">Wi-Fi</span></b>, iPhone hỏi vào mạng <code>NConnect-5G-XXXX</code>: chọn <b>Kết nối</b>. Đèn mạch chuyển <b>xanh lá</b>.</li>
+      <li>iPhone hỏi ghép đôi Bluetooth với <code>NC-5G-XXXX</code>: chọn <b>Ghép đôi</b>. Sau đó vào <span class="path">Cài đặt iPhone › Bluetooth › NC-5G-XXXX › (i)</span> và bật <b>Chia sẻ thông báo hệ thống</b> để nhận thông báo và điều khiển nhạc.</li>
+      <li>Quay lại NConnect, bấm <b>Kích hoạt CarPlay</b>. Từ lần sau, bật khoá là iPhone tự vào <span class="nw">Wi-Fi</span> của mạch và CarPlay tự lên.</li>
+    </ol>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <p>Không cần mạch này. Trên XMAX, NMAX, MT và R9, bản đồ NConnect và Android&nbsp;Auto chạy thẳng qua Bluetooth của xe.</p>
+  </section>
+
+  <section class="box" id="vi-7">
+    <h2>7. Dùng hằng ngày</h2>
+    <p>Bật khoá, đợi vài giây, mở NConnect như mọi khi: iPhone tự vào <span class="nw">Wi-Fi</span> của mạch, CarPlay tự lên. Tắt khoá là mạch tắt theo.</p>
+    <h3>Đèn trên mạch</h3>
+    <div class="state">
+      <div class="r"><b>Đỏ</b>Vừa có điện, đang khởi động (1–2 giây).</div>
+      <div class="b"><b>Xanh dương</b><span class="nw">Wi-Fi</span> 5&nbsp;GHz đã phát, đang chờ iPhone.</div>
+      <div class="g"><b>Xanh lá</b>iPhone đã vào <span class="nw">Wi-Fi</span> của mạch.</div>
+      <div class="a"><b>Vàng cam mờ</b><span class="nw">Wi-Fi</span> đang tắt cho mát, Bluetooth vẫn chờ. Mở NConnect hoặc giữ BOOT 1,2 giây để bật lại.</div>
+      <div class="p"><b>Tím nháy 3 lần</b>Đã xoá các ghép đôi Bluetooth (sau khi giữ BOOT 5 giây).</div>
+    </div>
+    <h3>Nút BOOT</h3>
+    <table class="keys">
+      <thead><tr><th>Bấm</th><th>Việc</th></tr></thead>
+      <tbody>
+        <tr><td>Bấm nhanh</td><td>Tắt / bật đèn (để tối ban đêm)</td></tr>
+        <tr><td>Giữ 1,2 giây</td><td>Tắt / bật <span class="nw">Wi-Fi</span> của mạch</td></tr>
+        <tr><td>Giữ 5 giây</td><td>Xoá mọi ghép đôi Bluetooth (dùng khi đổi iPhone)</td></tr>
+      </tbody>
+    </table>
+    <h3>Trong app</h3>
+    <ul class="dots">
+      <li><span class="path">Cài đặt › CarPlay</span>: <b>Tắt <span class="nw">Wi-Fi</span> mạch</b>, <b>Tắt đèn LED</b>, và tuỳ chọn <b>Tự tắt <span class="nw">Wi-Fi</span> mạch khi dừng CarPlay cho mát</b>.</li>
+      <li><b>Cập nhật phần mềm bộ phát (OTA)</b>: khi có bản mới, app báo và cài qua <span class="nw">Wi-Fi</span> trong khoảng một phút. Để xe bật khoá tới khi xong.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="vi-8">
+    <h2>8. Gỡ rối</h2>
+    <details><summary>Trình duyệt không thấy cổng của mạch</summary>
+      <p>Đổi sang dây USB-C có dữ liệu, thử cổng USB-C còn lại trên mạch, cài driver CP210x / CH340 trên Windows. Vẫn không được: giữ BOOT, bấm RST, thả BOOT rồi Connect lại.</p></details>
+    <details><summary>Nạp xong mà không thấy mạng NConnect-5G</summary>
+      <p>Đèn xanh dương mà iPhone không thấy mạng: kiểm tra chip có đúng ESP32-C5 không (chip khác không phát được 5&nbsp;GHz). Đèn vàng cam: <span class="nw">Wi-Fi</span> đang tắt, giữ BOOT 1,2 giây. Không có đèn: kiểm tra nguồn, nạp lại với địa chỉ <code>0x0</code>.</p></details>
+    <details><summary>iPhone báo "Không có kết nối Internet" trên mạng của mạch</summary>
+      <p>Bình thường: mạch cố tình không có Internet để iPhone dùng <span class="nw">4G/5G</span>. Đừng bấm "Quên mạng này". Nếu ở nhà iPhone ưu tiên <span class="nw">Wi-Fi</span> nhà, NConnect tự kéo iPhone sang mạch khi bật xe; vẫn không sang thì bấm <b>Điền &amp; Nối <span class="nw">Wi-Fi</span></b> lần nữa.</p></details>
+    <details><summary>NConnect không tìm thấy mạch</summary>
+      <p>Bật Bluetooth, cho NConnect quyền Bluetooth trong Cài đặt iPhone. Trong <span class="path">Cài đặt › CarPlay</span> bấm <b>Kết nối BLE</b> hoặc <b>Đồng bộ lại</b>. Mạch chỉ nối với một iPhone một lúc: tắt Bluetooth trên máy khác đã ghép.</p></details>
+    <details><summary>Không có thông báo hoặc không chỉnh được nhạc</summary>
+      <p>Vào <span class="path">Cài đặt iPhone › Bluetooth › NC-5G-XXXX › (i)</span>, bật <b>Chia sẻ thông báo hệ thống</b>. Nếu trước đó đã ghép với firmware cũ hoặc đổi iPhone: bấm "Quên thiết bị này" trên iPhone, giữ BOOT 5 giây trên mạch, rồi ghép lại (mục 6).</p></details>
+    <details><summary>CarPlay tắt giữa đường</summary>
+      <p>Thường do iPhone rời <span class="nw">Wi-Fi</span> của mạch: đặt mạch gần iPhone hơn, không bị kim loại che, xem nguồn USB có chập chờn không. Mạch nóng quá 80&nbsp;°C sẽ hạ công suất: tránh nắng chiếu thẳng vào hộp.</p></details>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào <span class="path">Cài đặt › Hỗ trợ › Gửi báo lỗi</span> và gửi mã báo lỗi trong <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+  <div class="buy">
+    <div class="info"><b>Firmware NConnect 5&nbsp;GHz · 5&nbsp;USD</b><span>Một lần mua dùng cho mạch của bạn. Cập nhật miễn phí qua app.</span></div>
+    <a class="btn btn-red" href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Mua trên Ko-fi</a>
+  </div>
+  <p class="legal">Firmware NConnect là phần mềm độc quyền. Mua để dùng trên mạch của chính bạn; không chia sẻ lại file, không dịch ngược hay sao chép. Mạch ESP32-C5 do bạn tự mua từ người bán; NConnect không bán phần cứng.</p>
+</div>
+
+<!-- ============================== EN ============================== -->
+<div data-l="en">
+  <div class="eyebrow">Guide · DIY · iPhone</div>
+  <h1>A 5&nbsp;GHz <span class="nw">Wi-Fi</span> module for CarPlay: buy an ESP32-C5 board and set it up yourself</h1>
+  <p class="lead">On Bluetooth-only bikes (XMAX, NMAX, MT, R9), Apple CarPlay needs the iPhone to stay on a 5&nbsp;GHz <span class="nw">Wi-Fi</span> network. A cheap ESP32-C5 board running the NConnect firmware does exactly that: plug it into a USB socket on the bike, it broadcasts <span class="nw">Wi-Fi</span> when you turn the key, and the iPhone keeps using <span class="nw">4G/5G</span>. This page shows which board to buy, how to flash it, where to mount it and how to pair it with NConnect.</p>
+  <div class="buy">
+    <div class="info"><b>NConnect 5&nbsp;GHz firmware · 5&nbsp;USD</b><span>Buy once on Ko-fi, download the flash file to your computer, update later from the app.</span></div>
+    <a class="btn btn-red" href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Buy on Ko-fi</a>
+  </div>
+  <div class="toc"><a href="#en-1">1. What it does</a><a href="#en-2">2. Which bikes</a><a href="#en-3">3. Buy the right board</a><a href="#en-4">4. Flash the firmware</a><a href="#en-5">5. Mount it</a><a href="#en-6">6. Pair with NConnect</a><a href="#en-7">7. Everyday use</a><a href="#en-8">8. Troubleshooting</a></div>
+
+  <section class="box" id="en-1">
+    <h2>1. What the module does</h2>
+    <p>iOS only runs wireless CarPlay while the iPhone is joined to a 5&nbsp;GHz <span class="nw">Wi-Fi</span> network. The TMAX, Tracer 9 GT and BMW 10.25" dashes have their own <span class="nw">Wi-Fi</span>; the XMAX, NMAX, MT and R9 do not. Until now that meant carrying a spare phone or a pocket router. This board replaces them: it is the size of two fingertips and switches on with the bike.</p>
+    <h3>What the firmware does</h3>
+    <ul class="dots">
+      <li><b>5&nbsp;GHz <span class="nw">Wi-Fi</span></b> (channel 36, WPA2) with a name and password unique to each board: <code>NConnect-5G-XXXX</code>.</li>
+      <li><b>The iPhone keeps <span class="nw">4G/5G</span></b>: the module does not pretend to be the internet, so maps, music and messages keep using mobile data while CarPlay runs over <span class="nw">Wi-Fi</span>.</li>
+      <li><b>One-tap join</b>: NConnect finds the module over Bluetooth and fills in the <span class="nw">Wi-Fi</span> name and password for you.</li>
+      <li><b>Notifications and music</b>: once paired over Bluetooth, the module forwards iPhone notifications (messages, calls, WhatsApp, Messenger…) and lets the handlebar buttons control music in any app (Spotify, YouTube Music…), even with the iPhone locked.</li>
+      <li><b>Updates from the app</b>: new firmware installs from NConnect over <span class="nw">Wi-Fi</span>, no computer needed.</li>
+      <li><b>Built for the bike</b>: lowers its power above 80&nbsp;°C, restarts itself after a power glitch, and turns its <span class="nw">Wi-Fi</span> off after 60 minutes with nobody connected.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="en-2">
+    <h2>2. Which bikes</h2>
+    <div class="ok-no">
+      <div><h3>You need it</h3><ul>
+        <li>Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 (Bluetooth-only <span class="nw">Y-Connect</span> dash)</li>
+        <li>You use an <b>iPhone</b> and want <b>Apple CarPlay</b> on the dash</li>
+      </ul></div>
+      <div class="no"><h3>You don't</h3><ul>
+        <li><b>Android</b>: maps and Android&nbsp;Auto run straight over Bluetooth</li>
+        <li>NConnect maps on iPhone (without CarPlay)</li>
+        <li>Bikes with 5&nbsp;GHz dash <span class="nw">Wi-Fi</span>: TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT / GT+, BMW 10.25"…</li>
+        <li>NVX / Aerox V3: the dash only takes arrows, it cannot show CarPlay</li>
+      </ul></div>
+    </div>
+    <p>Bikes whose dash <span class="nw">Wi-Fi</span> is 2.4&nbsp;GHz only (some CFMOTO, Zontes, WMoto): we have not tried the module on them yet. Ask in <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> before you buy.</p>
+    <div class="tip"><b>CarPlay in NConnect</b> needs an activation code, and there is a trial. On Bluetooth dashes CarPlay runs at a few frames per second, enough to follow the map and pick a song; that is the limit of the Bluetooth link to the dash, and the module does not change it. See also the <a href="android-auto-carplay.html?lang=en">Android&nbsp;Auto and CarPlay guide</a>.</div>
+  </section>
+
+  <section class="box" id="en-3">
+    <h2>3. Buy the right board</h2>
+    <figure class="board"><svg viewBox="0 0 420 600" role="img" aria-label="ESP32-C5 30-pin development board with two USB-C ports"><use href="#c5board"/></svg><figcaption>Drawing of the 30-pin ESP32-C5 board we tested (DOIT ESP32-C5): two USB-C ports, BOOT and RST buttons, RGB light, antenna on the board.</figcaption></figure>
+    <table class="keys">
+      <thead><tr><th>Item</th><th>What to buy</th></tr></thead>
+      <tbody>
+        <tr><td>Chip</td><td><b>ESP32-C5</b>. It is the only ESP32 with 5&nbsp;GHz <span class="nw">Wi-Fi</span>. Search for "ESP32-C5 development board" or "ESP32-C5-DevKitC-1".</td></tr>
+        <tr><td>Flash memory</td><td><b>4&nbsp;MB</b> or more (N4, N8 and N16 all work). PSRAM (R4, R8) is not needed and does no harm.</td></tr>
+        <tr><td>Antenna</td><td>The antenna printed on the board is enough. If you pick a board with an IPEX socket, fit a <b>dual-band 2.4 / 5&nbsp;GHz</b> antenna; a 2.4&nbsp;GHz-only antenna gives a weak signal.</td></tr>
+        <tr><td>Ports</td><td>USB-C, on a development board (not a bare module). If the board has two ports, either one can flash it.</td></tr>
+        <tr><td>Tested board</td><td><b>DOIT ESP32-C5</b>, 30 pins, 4&nbsp;MB, two USB-C ports (USB and UART), RGB light on GPIO27. Other ESP32-C5-DevKitC-1 boards use the same chip, so the firmware runs, but we have not tried every one and the status light may differ.</td></tr>
+      </tbody>
+    </table>
+    <h3>Easy to get wrong</h3>
+    <ul class="dots">
+      <li><b>ESP32-C3, C6, C61, S3 or the plain ESP32</b>: 2.4&nbsp;GHz only. They look the same but will not work. Check for <b>C5</b> in the listing title and on the module itself.</li>
+      <li>A bare ESP32-C5 module (no USB port): you would have to wire a programmer yourself. Skip it.</li>
+      <li>A charge-only USB-C cable: the computer will not see the board. Use a data cable.</li>
+    </ul>
+    <h3>Accessories</h3>
+    <ul class="dots">
+      <li><b>USB-C data cable</b> to flash the firmware from a computer.</li>
+      <li><b>5&nbsp;V on the bike</b>: the bike's USB socket, or a 12&nbsp;V to USB adapter (1&nbsp;A or more) wired to a supply that is <b>live only with the key on</b>. The board draws less than 1&nbsp;W.</li>
+      <li><b>Short USB-C cable</b> (15–30&nbsp;cm) from the supply to the board.</li>
+      <li><b>Small plastic case</b> (about 58 × 30 × 11&nbsp;mm, with vents). No metal or carbon-fibre-filled plastic: both block 5&nbsp;GHz.</li>
+      <li>3M VHB tape or cable ties to hold it in place.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="en-4">
+    <h2>4. Flash the firmware (once, from a computer)</h2>
+    <p>You need a Windows, macOS or Linux computer with <b>Chrome</b> or <b>Edge</b> (Safari and Firefox cannot flash from the browser).</p>
+    <ol class="steps">
+      <li>Buy the firmware on <a href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Ko-fi</a>, download the zip and unzip it. Inside is <code>nconnect-5g-ap-1.10-full.bin</code>.</li>
+      <li>Plug the board into the computer with a USB-C data cable. If Windows does not see the UART port, install the CP210x or CH340 driver (the name is printed on the chip next to the port), or try the other USB-C port.</li>
+      <li>Open <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">espressif.github.io/esptool-js</a> (Espressif's own flasher, runs in the browser). Leave the baud rate at <b>921600</b>, click <b>Connect</b> and pick the board's port. The page should say <b>ESP32-C5</b>.</li>
+      <li>If it will not connect: hold <b>BOOT</b>, press and release <b>RST</b>, release <b>BOOT</b>, then click <b>Connect</b> again.</li>
+      <li>Click <b>Erase Flash</b> once (wipes the board, about 30 seconds).</li>
+      <li>Set <b>Flash Address</b> to <code>0x0</code>, choose <code>nconnect-5g-ap-1.10-full.bin</code> and click <b>Program</b>. Wait for 100&nbsp;%.</li>
+      <li>Click <b>Disconnect</b>, then press <b>RST</b> on the board. The light turns red for a moment, then <b>blue</b>: the module is broadcasting. On the iPhone, <span class="path">Settings › <span class="nw">Wi-Fi</span></span> now lists <code>NConnect-5G-XXXX</code>.</li>
+    </ol>
+    <div class="tip"><b>Prefer the command line?</b> With Espressif's esptool: <code>esptool.py --chip esp32c5 write_flash 0x0 nconnect-5g-ap-1.10-full.bin</code>. You only need the computer the first time; later versions install from the app (section 7).</div>
+  </section>
+
+  <section class="box" id="en-5">
+    <h2>5. Mount it on the bike</h2>
+    <ol class="steps">
+      <li><b>Power</b>: plug the board into a USB socket or 12&nbsp;V to USB adapter that is <b>live only with the key on</b>, so it switches off with the bike. On an always-live supply the module turns its <span class="nw">Wi-Fi</span> off after 60 minutes unused, but still draws a little from the battery.</li>
+      <li><b>Where</b>: in the front pocket or under a plastic panel near the dash, within about 1&nbsp;m of the iPhone, with no metal in between. Point the antenna end (away from the USB ports) outward, not pressed against the frame.</li>
+      <li><b>Hold it</b>: put the board in a plastic case and fix it with 3M VHB or cable ties. Keep it out of direct sun and away from the exhaust.</li>
+      <li><b>Water</b>: a pocket or a spot under a panel is dry enough. If it could get wet, wrap the case once more and keep the USB end pointing down.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="en-6">
+    <h2>6. Pair with NConnect</h2>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <ol class="steps">
+      <li>Install the latest NConnect (<a href="ios-install.html">iPhone install guide</a>) and connect to the bike as usual.</li>
+      <li>Turn the key on and wait for the blue light. In NConnect open <span class="path">Settings › CarPlay</span>. The app finds the module over Bluetooth and shows <b>5&nbsp;GHz <span class="nw">Wi-Fi</span> Dongle · On</b> with the network name, chip temperature and version.</li>
+      <li>Tap <b>Fill &amp; Join <span class="nw">Wi-Fi</span></b>. The iPhone asks to join <code>NConnect-5G-XXXX</code>: tap <b>Join</b>. The module light turns <b>green</b>.</li>
+      <li>The iPhone asks to pair with <code>NC-5G-XXXX</code> over Bluetooth: tap <b>Pair</b>. Then open <span class="path">iPhone Settings › Bluetooth › NC-5G-XXXX › (i)</span> and turn on <b>Share System Notifications</b> for notifications and music control.</li>
+      <li>Back in NConnect, tap <b>Activate CarPlay</b>. From then on, turning the key is enough: the iPhone joins the module and CarPlay starts.</li>
+    </ol>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <p>Not needed. On the XMAX, NMAX, MT and R9, NConnect maps and Android&nbsp;Auto run straight over the bike's Bluetooth.</p>
+  </section>
+
+  <section class="box" id="en-7">
+    <h2>7. Everyday use</h2>
+    <p>Turn the key, wait a few seconds and open NConnect as usual: the iPhone joins the module and CarPlay comes up. Turn the key off and the module goes off too.</p>
+    <h3>The light on the board</h3>
+    <div class="state">
+      <div class="r"><b>Red</b>Power just came on, starting (1–2 seconds).</div>
+      <div class="b"><b>Blue</b>5&nbsp;GHz <span class="nw">Wi-Fi</span> is on, waiting for the iPhone.</div>
+      <div class="g"><b>Green</b>The iPhone is on the module's <span class="nw">Wi-Fi</span>.</div>
+      <div class="a"><b>Dim amber</b><span class="nw">Wi-Fi</span> is off to stay cool, Bluetooth still listening. Open NConnect or hold BOOT for 1.2 s to turn it back on.</div>
+      <div class="p"><b>Purple, three flashes</b>Bluetooth pairings cleared (after holding BOOT for 5 s).</div>
+    </div>
+    <h3>The BOOT button</h3>
+    <table class="keys">
+      <thead><tr><th>Press</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Short press</td><td>Light off / on (for night riding)</td></tr>
+        <tr><td>Hold 1.2&nbsp;s</td><td>Module <span class="nw">Wi-Fi</span> off / on</td></tr>
+        <tr><td>Hold 5&nbsp;s</td><td>Clear all Bluetooth pairings (when you change iPhone)</td></tr>
+      </tbody>
+    </table>
+    <h3>In the app</h3>
+    <ul class="dots">
+      <li><span class="path">Settings › CarPlay</span>: <b>Turn module <span class="nw">Wi-Fi</span> off</b>, <b>LED Off</b>, and the option to turn the module's <span class="nw">Wi-Fi</span> off when CarPlay stops.</li>
+      <li><b>Dongle firmware update (OTA)</b>: when a new version is out, the app tells you and installs it over <span class="nw">Wi-Fi</span> in about a minute. Keep the key on until it is done.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="en-8">
+    <h2>8. Troubleshooting</h2>
+    <details><summary>The browser does not see the board</summary>
+      <p>Use a USB-C data cable, try the board's other USB-C port, install the CP210x / CH340 driver on Windows. Still nothing: hold BOOT, press RST, release BOOT and click Connect again.</p></details>
+    <details><summary>Flashed, but no NConnect-5G network</summary>
+      <p>Blue light but the iPhone sees no network: make sure the chip really is an ESP32-C5 (other chips cannot do 5&nbsp;GHz). Amber light: <span class="nw">Wi-Fi</span> is off, hold BOOT for 1.2 s. No light: check the power and flash again at address <code>0x0</code>.</p></details>
+    <details><summary>The iPhone says "No Internet Connection" on the module's network</summary>
+      <p>That is expected: the module has no internet on purpose so the iPhone keeps using <span class="nw">4G/5G</span>. Do not tap "Forget This Network". If the iPhone prefers your home <span class="nw">Wi-Fi</span> when parked at home, NConnect moves it to the module when the bike turns on; if it does not, tap <b>Fill &amp; Join <span class="nw">Wi-Fi</span></b> again.</p></details>
+    <details><summary>NConnect does not find the module</summary>
+      <p>Turn Bluetooth on and allow Bluetooth for NConnect in iPhone Settings. In <span class="path">Settings › CarPlay</span> tap <b>Connect BLE</b> or <b>Re-sync</b>. The module talks to one iPhone at a time: turn Bluetooth off on any other phone that paired with it.</p></details>
+    <details><summary>No notifications, or the music buttons do nothing</summary>
+      <p>Open <span class="path">iPhone Settings › Bluetooth › NC-5G-XXXX › (i)</span> and turn on <b>Share System Notifications</b>. If you paired with older firmware or changed iPhone: tap "Forget This Device" on the iPhone, hold BOOT for 5 s on the board, then pair again (section 6).</p></details>
+    <details><summary>CarPlay drops while riding</summary>
+      <p>Usually the iPhone left the module's <span class="nw">Wi-Fi</span>: move the module closer to the iPhone, away from metal, and check the USB supply is steady. Above 80&nbsp;°C the module lowers its power: keep the case out of direct sun.</p></details>
+    <p style="margin-top:12px">Still stuck? In NConnect go to <span class="path">Settings › Support › Send bug report</span> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+  <div class="buy">
+    <div class="info"><b>NConnect 5&nbsp;GHz firmware · 5&nbsp;USD</b><span>One purchase for your own board. Updates are free from the app.</span></div>
+    <a class="btn btn-red" href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Buy on Ko-fi</a>
+  </div>
+  <p class="legal">The NConnect firmware is proprietary software. It is licensed for use on your own board; do not share the file, decompile, reverse engineer or copy it. You buy the ESP32-C5 board from any seller; NConnect does not sell hardware.</p>
+</div>
+
+<!-- ============================== FR ============================== -->
+<div data-l="fr">
+  <div class="eyebrow">Guide · À faire soi-même · iPhone</div>
+  <h1>Un module <span class="nw">Wi-Fi</span> 5&nbsp;GHz pour CarPlay&nbsp;: acheter une carte ESP32-C5 et l'installer soi-même</h1>
+  <p class="lead">Sur les motos uniquement Bluetooth (XMAX, NMAX, MT, R9), Apple CarPlay exige que l'iPhone reste connecté à un réseau <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Une carte ESP32-C5 bon marché avec le firmware NConnect s'en charge&nbsp;: branchée sur une prise USB de la moto, elle émet le <span class="nw">Wi-Fi</span> dès que vous mettez le contact, et l'iPhone garde la <span class="nw">4G/5G</span>. Cette page explique quelle carte acheter, comment la flasher, où la fixer et comment l'associer à NConnect.</p>
+  <div class="buy">
+    <div class="info"><b>Firmware NConnect 5&nbsp;GHz · 5&nbsp;USD</b><span>Achat unique sur Ko-fi, fichier à flasher depuis un ordinateur, mises à jour ensuite depuis l'app.</span></div>
+    <a class="btn btn-red" href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Acheter sur Ko-fi</a>
+  </div>
+  <div class="toc"><a href="#fr-1">1. À quoi ça sert</a><a href="#fr-2">2. Quelles motos</a><a href="#fr-3">3. La bonne carte</a><a href="#fr-4">4. Flasher</a><a href="#fr-5">5. Fixer sur la moto</a><a href="#fr-6">6. Associer à NConnect</a><a href="#fr-7">7. Au quotidien</a><a href="#fr-8">8. Dépannage</a></div>
+
+  <section class="box" id="fr-1">
+    <h2>1. À quoi sert le module</h2>
+    <p>iOS ne lance CarPlay sans fil que si l'iPhone est connecté à un réseau <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Les compteurs TMAX, Tracer 9 GT et BMW 10.25" ont leur propre <span class="nw">Wi-Fi</span>&nbsp;; XMAX, NMAX, MT et R9 non. Jusqu'ici il fallait emporter un second téléphone ou un routeur de poche. Cette carte les remplace&nbsp;: elle tient sur deux bouts de doigt et s'allume avec la moto.</p>
+    <h3>Ce que fait le firmware</h3>
+    <ul class="dots">
+      <li><b><span class="nw">Wi-Fi</span> 5&nbsp;GHz</b> (canal 36, WPA2) avec un nom et un mot de passe propres à chaque carte&nbsp;: <code>NConnect-5G-XXXX</code>.</li>
+      <li><b>L'iPhone garde la <span class="nw">4G/5G</span></b>&nbsp;: le module ne se fait pas passer pour Internet, donc cartes, musique et messages passent par les données mobiles pendant que CarPlay utilise le <span class="nw">Wi-Fi</span>.</li>
+      <li><b>Connexion en un geste</b>&nbsp;: NConnect trouve le module en Bluetooth et remplit le nom et le mot de passe <span class="nw">Wi-Fi</span> pour vous.</li>
+      <li><b>Notifications et musique</b>&nbsp;: une fois associé en Bluetooth, le module transmet les notifications de l'iPhone (messages, appels, WhatsApp, Messenger…) et permet de piloter la musique de n'importe quelle app (Spotify, YouTube Music…) depuis les commandes au guidon, même iPhone verrouillé.</li>
+      <li><b>Mises à jour depuis l'app</b>&nbsp;: les nouvelles versions s'installent depuis NConnect par <span class="nw">Wi-Fi</span>, sans ordinateur.</li>
+      <li><b>Pensé pour la moto</b>&nbsp;: baisse sa puissance au-delà de 80&nbsp;°C, redémarre seul après une coupure d'alimentation et coupe son <span class="nw">Wi-Fi</span> après 60 minutes sans personne connecté.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="fr-2">
+    <h2>2. Quelles motos</h2>
+    <div class="ok-no">
+      <div><h3>Utile pour vous</h3><ul>
+        <li>Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 (compteur <span class="nw">Y-Connect</span> uniquement Bluetooth)</li>
+        <li>Vous avez un <b>iPhone</b> et voulez <b>Apple CarPlay</b> sur le compteur</li>
+      </ul></div>
+      <div class="no"><h3>Inutile</h3><ul>
+        <li><b>Android</b>&nbsp;: cartes et Android&nbsp;Auto passent directement par le Bluetooth</li>
+        <li>Les cartes NConnect sur iPhone (sans CarPlay)</li>
+        <li>Motos avec <span class="nw">Wi-Fi</span> 5&nbsp;GHz au compteur&nbsp;: TMAX&nbsp;560, Tracer&nbsp;9&nbsp;GT / GT+, BMW 10.25"…</li>
+        <li>NVX / Aerox V3&nbsp;: le compteur n'affiche que des flèches, pas CarPlay</li>
+      </ul></div>
+    </div>
+    <p>Motos dont le <span class="nw">Wi-Fi</span> du compteur est uniquement 2,4&nbsp;GHz (certaines CFMOTO, Zontes, WMoto)&nbsp;: nous n'avons pas encore essayé le module dessus. Demandez sur <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> avant d'acheter.</p>
+    <div class="tip"><b>CarPlay dans NConnect</b> demande un code d'activation, avec un essai. Sur les compteurs Bluetooth, CarPlay tourne à quelques images par seconde, assez pour suivre la carte et choisir un morceau&nbsp;; c'est la limite de la liaison Bluetooth vers le compteur, le module n'y change rien. Voir aussi le <a href="android-auto-carplay.html?lang=fr">guide Android&nbsp;Auto et CarPlay</a>.</div>
+  </section>
+
+  <section class="box" id="fr-3">
+    <h2>3. Acheter la bonne carte</h2>
+    <figure class="board"><svg viewBox="0 0 420 600" role="img" aria-label="Carte de développement ESP32-C5 30 broches avec deux ports USB-C"><use href="#c5board"/></svg><figcaption>Schéma de la carte ESP32-C5 30 broches testée (DOIT ESP32-C5)&nbsp;: deux ports USB-C, boutons BOOT et RST, voyant RGB, antenne sur la carte.</figcaption></figure>
+    <table class="keys">
+      <thead><tr><th>Élément</th><th>À acheter</th></tr></thead>
+      <tbody>
+        <tr><td>Puce</td><td><b>ESP32-C5</b>. C'est le seul ESP32 avec du <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Cherchez «&nbsp;ESP32-C5 development board&nbsp;» ou «&nbsp;ESP32-C5-DevKitC-1&nbsp;».</td></tr>
+        <tr><td>Mémoire flash</td><td><b>4&nbsp;Mo</b> ou plus (N4, N8 et N16 conviennent). La PSRAM (R4, R8) n'est pas nécessaire et ne gêne pas.</td></tr>
+        <tr><td>Antenne</td><td>L'antenne imprimée sur la carte suffit. Sur une carte avec connecteur IPEX, montez une antenne <b>bi-bande 2,4 / 5&nbsp;GHz</b>&nbsp;; une antenne 2,4&nbsp;GHz seule donne un signal faible.</td></tr>
+        <tr><td>Ports</td><td>USB-C, sur une carte de développement (pas un module nu). Si la carte a deux ports, les deux permettent de la flasher.</td></tr>
+        <tr><td>Carte testée</td><td><b>DOIT ESP32-C5</b>, 30 broches, 4&nbsp;Mo, deux ports USB-C (USB et UART), voyant RGB sur GPIO27. Les autres cartes ESP32-C5-DevKitC-1 ont la même puce, donc le firmware tourne, mais nous ne les avons pas toutes essayées et le voyant peut différer.</td></tr>
+      </tbody>
+    </table>
+    <h3>Erreurs fréquentes</h3>
+    <ul class="dots">
+      <li><b>ESP32-C3, C6, C61, S3 ou ESP32 classique</b>&nbsp;: 2,4&nbsp;GHz seulement. Ils se ressemblent mais ne fonctionneront pas. Vérifiez <b>C5</b> dans le titre de l'annonce et sur le module.</li>
+      <li>Un module ESP32-C5 nu (sans port USB)&nbsp;: il faudrait câbler un programmateur. À éviter.</li>
+      <li>Un câble USB-C de charge seule&nbsp;: l'ordinateur ne voit pas la carte. Prenez un câble de données.</li>
+    </ul>
+    <h3>Accessoires</h3>
+    <ul class="dots">
+      <li><b>Câble USB-C de données</b> pour flasher depuis un ordinateur.</li>
+      <li><b>5&nbsp;V sur la moto</b>&nbsp;: la prise USB de la moto, ou un adaptateur 12&nbsp;V vers USB (1&nbsp;A ou plus) branché sur une alimentation <b>présente seulement contact mis</b>. La carte consomme moins de 1&nbsp;W.</li>
+      <li><b>Câble USB-C court</b> (15–30&nbsp;cm) de l'alimentation à la carte.</li>
+      <li><b>Petit boîtier plastique</b> (environ 58 × 30 × 11&nbsp;mm, avec aérations). Pas de métal ni de plastique chargé de fibre de carbone&nbsp;: ils bloquent le 5&nbsp;GHz.</li>
+      <li>Adhésif 3M VHB ou colliers pour la fixer.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="fr-4">
+    <h2>4. Flasher le firmware (une fois, depuis un ordinateur)</h2>
+    <p>Il faut un ordinateur Windows, macOS ou Linux avec <b>Chrome</b> ou <b>Edge</b> (Safari et Firefox ne peuvent pas flasher depuis le navigateur).</p>
+    <ol class="steps">
+      <li>Achetez le firmware sur <a href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Ko-fi</a>, téléchargez le zip et décompressez-le. Il contient <code>nconnect-5g-ap-1.10-full.bin</code>.</li>
+      <li>Branchez la carte à l'ordinateur avec un câble USB-C de données. Si Windows ne voit pas le port UART, installez le pilote CP210x ou CH340 (le nom est inscrit sur la puce près du port), ou essayez l'autre port USB-C.</li>
+      <li>Ouvrez <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">espressif.github.io/esptool-js</a> (l'outil officiel d'Espressif, dans le navigateur). Laissez le débit à <b>921600</b>, cliquez sur <b>Connect</b> et choisissez le port de la carte. La page doit indiquer <b>ESP32-C5</b>.</li>
+      <li>Si la connexion échoue&nbsp;: maintenez <b>BOOT</b>, appuyez puis relâchez <b>RST</b>, relâchez <b>BOOT</b>, puis cliquez à nouveau sur <b>Connect</b>.</li>
+      <li>Cliquez une fois sur <b>Erase Flash</b> (efface la carte, environ 30 secondes).</li>
+      <li>Mettez <b>Flash Address</b> à <code>0x0</code>, choisissez <code>nconnect-5g-ap-1.10-full.bin</code> et cliquez sur <b>Program</b>. Attendez 100&nbsp;%.</li>
+      <li>Cliquez sur <b>Disconnect</b>, puis appuyez sur <b>RST</b> sur la carte. Le voyant passe au rouge un instant, puis au <b>bleu</b>&nbsp;: le module émet. Sur l'iPhone, <span class="path">Réglages › <span class="nw">Wi-Fi</span></span> affiche <code>NConnect-5G-XXXX</code>.</li>
+    </ol>
+    <div class="tip"><b>En ligne de commande&nbsp;?</b> Avec l'esptool d'Espressif&nbsp;: <code>esptool.py --chip esp32c5 write_flash 0x0 nconnect-5g-ap-1.10-full.bin</code>. L'ordinateur ne sert que la première fois&nbsp;; les versions suivantes s'installent depuis l'app (section 7).</div>
+  </section>
+
+  <section class="box" id="fr-5">
+    <h2>5. Fixer le module sur la moto</h2>
+    <ol class="steps">
+      <li><b>Alimentation</b>&nbsp;: branchez la carte sur une prise USB ou un adaptateur 12&nbsp;V vers USB <b>alimenté seulement contact mis</b>, pour qu'elle s'éteigne avec la moto. Sur une alimentation permanente, le module coupe son <span class="nw">Wi-Fi</span> après 60 minutes sans usage, mais consomme encore un peu sur la batterie.</li>
+      <li><b>Emplacement</b>&nbsp;: dans le vide-poche avant ou sous un carénage plastique près du compteur, à moins d'1&nbsp;m environ de l'iPhone, sans métal entre les deux. Orientez le bout antenne (à l'opposé des ports USB) vers l'extérieur, pas collé au cadre.</li>
+      <li><b>Fixation</b>&nbsp;: mettez la carte dans un boîtier plastique et fixez-la avec du 3M VHB ou des colliers. Évitez le plein soleil et la proximité de l'échappement.</li>
+      <li><b>Eau</b>&nbsp;: un vide-poche ou un emplacement sous carénage reste assez sec. S'il peut être mouillé, protégez le boîtier une fois de plus et orientez les ports USB vers le bas.</li>
+    </ol>
+  </section>
+
+  <section class="box" id="fr-6">
+    <h2>6. Associer à NConnect</h2>
+    <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
+    <ol class="steps">
+      <li>Installez la dernière version de NConnect (<a href="ios-install.html">guide d'installation iPhone</a>) et connectez-vous à la moto comme d'habitude.</li>
+      <li>Mettez le contact et attendez le voyant bleu. Dans NConnect, ouvrez <span class="path">Réglages › CarPlay</span>. L'app trouve le module en Bluetooth et affiche <b>Émetteur <span class="nw">Wi-Fi</span> 5&nbsp;GHz · Activé</b> avec le nom du réseau, la température de la puce et la version.</li>
+      <li>Touchez <b>Remplir et connecter</b>. L'iPhone propose de rejoindre <code>NConnect-5G-XXXX</code>&nbsp;: touchez <b>Rejoindre</b>. Le voyant passe au <b>vert</b>.</li>
+      <li>L'iPhone propose d'associer <code>NC-5G-XXXX</code> en Bluetooth&nbsp;: touchez <b>Associer</b>. Ouvrez ensuite <span class="path">Réglages iPhone › Bluetooth › NC-5G-XXXX › (i)</span> et activez <b>Partager les notifications système</b> pour les notifications et la musique.</li>
+      <li>De retour dans NConnect, touchez <b>Activer CarPlay</b>. Ensuite, il suffit de mettre le contact&nbsp;: l'iPhone rejoint le module et CarPlay démarre.</li>
+    </ol>
+    <h3>Android <span class="tag t-and">Android</span></h3>
+    <p>Inutile. Sur XMAX, NMAX, MT et R9, les cartes NConnect et Android&nbsp;Auto passent directement par le Bluetooth de la moto.</p>
+  </section>
+
+  <section class="box" id="fr-7">
+    <h2>7. Au quotidien</h2>
+    <p>Mettez le contact, attendez quelques secondes et ouvrez NConnect comme d'habitude&nbsp;: l'iPhone rejoint le module et CarPlay s'affiche. Contact coupé, le module s'éteint aussi.</p>
+    <h3>Le voyant de la carte</h3>
+    <div class="state">
+      <div class="r"><b>Rouge</b>Mise sous tension, démarrage (1–2 secondes).</div>
+      <div class="b"><b>Bleu</b><span class="nw">Wi-Fi</span> 5&nbsp;GHz actif, en attente de l'iPhone.</div>
+      <div class="g"><b>Vert</b>L'iPhone est connecté au <span class="nw">Wi-Fi</span> du module.</div>
+      <div class="a"><b>Orange faible</b><span class="nw">Wi-Fi</span> coupé pour refroidir, Bluetooth toujours à l'écoute. Ouvrez NConnect ou maintenez BOOT 1,2 s pour le rallumer.</div>
+      <div class="p"><b>Violet, trois clignotements</b>Associations Bluetooth effacées (après BOOT maintenu 5 s).</div>
+    </div>
+    <h3>Le bouton BOOT</h3>
+    <table class="keys">
+      <thead><tr><th>Appui</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Appui court</td><td>Voyant éteint / allumé (pour rouler de nuit)</td></tr>
+        <tr><td>Maintenir 1,2&nbsp;s</td><td><span class="nw">Wi-Fi</span> du module coupé / actif</td></tr>
+        <tr><td>Maintenir 5&nbsp;s</td><td>Effacer toutes les associations Bluetooth (changement d'iPhone)</td></tr>
+      </tbody>
+    </table>
+    <h3>Dans l'app</h3>
+    <ul class="dots">
+      <li><span class="path">Réglages › CarPlay</span>&nbsp;: <b>Couper le <span class="nw">Wi-Fi</span> du boîtier</b>, <b>LED éteinte</b>, et l'option pour couper le <span class="nw">Wi-Fi</span> du module à l'arrêt de CarPlay.</li>
+      <li><b>Mise à jour du boîtier (OTA)</b>&nbsp;: quand une nouvelle version sort, l'app vous prévient et l'installe par <span class="nw">Wi-Fi</span> en une minute environ. Gardez le contact jusqu'à la fin.</li>
+    </ul>
+  </section>
+
+  <section class="box faq" id="fr-8">
+    <h2>8. Dépannage</h2>
+    <details><summary>Le navigateur ne voit pas la carte</summary>
+      <p>Utilisez un câble USB-C de données, essayez l'autre port USB-C de la carte, installez le pilote CP210x / CH340 sous Windows. Toujours rien&nbsp;: maintenez BOOT, appuyez sur RST, relâchez BOOT et cliquez à nouveau sur Connect.</p></details>
+    <details><summary>Flashé, mais pas de réseau NConnect-5G</summary>
+      <p>Voyant bleu mais aucun réseau sur l'iPhone&nbsp;: vérifiez que la puce est bien un ESP32-C5 (les autres ne font pas de 5&nbsp;GHz). Voyant orange&nbsp;: le <span class="nw">Wi-Fi</span> est coupé, maintenez BOOT 1,2 s. Aucun voyant&nbsp;: vérifiez l'alimentation et reflashez à l'adresse <code>0x0</code>.</p></details>
+    <details><summary>L'iPhone indique «&nbsp;Pas de connexion Internet&nbsp;» sur le réseau du module</summary>
+      <p>C'est normal&nbsp;: le module n'a volontairement pas d'Internet pour que l'iPhone garde la <span class="nw">4G/5G</span>. Ne touchez pas «&nbsp;Oublier ce réseau&nbsp;». Si l'iPhone préfère le <span class="nw">Wi-Fi</span> de la maison quand la moto est garée, NConnect le bascule sur le module au démarrage&nbsp;; sinon, touchez à nouveau <b>Remplir et connecter</b>.</p></details>
+    <details><summary>NConnect ne trouve pas le module</summary>
+      <p>Activez le Bluetooth et autorisez-le pour NConnect dans les Réglages de l'iPhone. Dans <span class="path">Réglages › CarPlay</span>, touchez <b>Connect BLE</b> ou <b>Resynchroniser</b>. Le module ne parle qu'à un iPhone à la fois&nbsp;: coupez le Bluetooth de tout autre téléphone déjà associé.</p></details>
+    <details><summary>Pas de notifications, ou les touches musique ne font rien</summary>
+      <p>Ouvrez <span class="path">Réglages iPhone › Bluetooth › NC-5G-XXXX › (i)</span> et activez <b>Partager les notifications système</b>. Si vous aviez associé un ancien firmware ou changé d'iPhone&nbsp;: touchez «&nbsp;Oublier cet appareil&nbsp;» sur l'iPhone, maintenez BOOT 5 s sur la carte, puis associez à nouveau (section 6).</p></details>
+    <details><summary>CarPlay se coupe en roulant</summary>
+      <p>En général l'iPhone a quitté le <span class="nw">Wi-Fi</span> du module&nbsp;: rapprochez le module de l'iPhone, loin du métal, et vérifiez que l'alimentation USB est stable. Au-delà de 80&nbsp;°C le module baisse sa puissance&nbsp;: évitez le plein soleil sur le boîtier.</p></details>
+    <p style="margin-top:12px">Toujours bloqué&nbsp;? Dans NConnect, allez dans <span class="path">Réglages › Assistance › Envoyer un rapport</span> et postez le code du rapport sur notre <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+  </section>
+
+  <div class="buy">
+    <div class="info"><b>Firmware NConnect 5&nbsp;GHz · 5&nbsp;USD</b><span>Un achat pour votre propre carte. Mises à jour gratuites depuis l'app.</span></div>
+    <a class="btn btn-red" href="https://ko-fi.com/nampham21/shop" target="_blank" rel="noopener">Acheter sur Ko-fi</a>
+  </div>
+  <p class="legal">Le firmware NConnect est un logiciel propriétaire. Sa licence couvre l'usage sur votre propre carte&nbsp;; ne partagez pas le fichier, ne le décompilez pas, ne le désassemblez pas et ne le copiez pas. La carte ESP32-C5 s'achète chez n'importe quel vendeur&nbsp;; NConnect ne vend pas de matériel.</p>
+</div>
+
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="ios-install.html">iPhone</a>
+  <a href="android-auto-carplay.html">Android Auto / CarPlay</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="tmax-tracer.html">TMAX / Tracer</a>
+  <a href="bmw.html">BMW</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll(".langs button");
+  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  set(document.documentElement.dataset.lang);
+})();
+</script>
+</body>
+</html>

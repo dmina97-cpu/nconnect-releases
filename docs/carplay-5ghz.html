@@ -138,33 +138,32 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 
 <!-- ============================== VI ============================== -->
 <div data-l="vi">
-  <div class="eyebrow">Hướng dẫn · Tự làm · iPhone</div>
-  <h1>Bộ phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz cho CarPlay: tự mua mạch ESP32-C5 và tự lắp</h1>
-  <p class="lead">Trên xe chỉ có Bluetooth (XMAX, NMAX, MT, R9), Apple CarPlay cần iPhone luôn nối một mạng <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Một mạch ESP32-C5 giá rẻ nạp firmware NConnect sẽ làm việc đó: cắm vào cổng USB trên xe, bật khoá là phát <span class="nw">Wi-Fi</span>, iPhone vẫn dùng <span class="nw">4G/5G</span> như thường. Trang này chỉ cách mua đúng mạch, nạp firmware, gắn lên xe và ghép với NConnect.</p>
+  <div class="eyebrow">Hướng dẫn · Mua sẵn · iPhone</div>
+  <h1>Bộ phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz NConnect cho CarPlay</h1>
+  <p class="lead">Trên xe chỉ có Bluetooth (XMAX, NMAX, MT, R9), Apple CarPlay cần iPhone luôn nối một mạng <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Bộ phát NConnect làm việc đó: một hộp nhỏ đã nạp sẵn firmware và đóng sẵn vỏ, cắm vào cổng USB trên xe, bật khoá là phát <span class="nw">Wi-Fi</span>, iPhone vẫn dùng <span class="nw">4G/5G</span> như thường. Trang này chỉ cách mua, gắn lên xe, ghép với NConnect và xử lý khi có lỗi.</p>
   <div class="buy">
-    <div class="info"><b>Firmware NConnect 5&nbsp;GHz · 7&nbsp;USD</b><span>Mua một lần trên Ko-fi, tải file nạp về máy tính, cập nhật sau đó qua app. Tặng kèm khi mua gói Android&nbsp;Auto Lifetime.</span></div>
-    <a class="btn btn-red" href="https://ko-fi.com/s/c8f2acce8c" target="_blank" rel="noopener">Mua trên Ko-fi</a>
+    <div class="info"><b>Bộ phát Wi&#8209;Fi 5&nbsp;GHz NConnect</b><span>Mạch đã nạp sẵn firmware, có vỏ, cắm là dùng. Không cần máy tính. Sắp mở bán: hỏi mua trong nhóm NConnect trên Facebook.</span></div>
+    <a class="btn btn-red" data-shop-vn href="https://www.facebook.com/groups/nconnectapp/" target="_blank" rel="noopener">Hỏi mua trong nhóm NConnect</a>
   </div>
-  <div class="toc"><a href="#vi-1">1. Dùng để làm gì</a><a href="#vi-2">2. Xe nào dùng được</a><a href="#vi-3">3. Mua đúng mạch</a><a href="#vi-4">4. Nạp firmware</a><a href="#vi-5">5. Gắn lên xe</a><a href="#vi-6">6. Ghép với NConnect</a><a href="#vi-7">7. Dùng hằng ngày</a><a href="#vi-8">8. Gỡ rối</a></div>
+  <div class="toc"><a href="#vi-1">1. Dùng để làm gì</a><a href="#vi-2">2. Xe nào dùng được</a><a href="#vi-3">3. Trong hộp có gì</a><a href="#vi-4">4. Gắn lên xe</a><a href="#vi-5">5. Ghép với NConnect</a><a href="#vi-6">6. Dùng hằng ngày</a><a href="#vi-7">7. Gỡ rối</a></div>
 
   <section class="box" id="vi-1">
-    <h2>1. Mạch này dùng để làm gì</h2>
-    <p>iOS chỉ chạy CarPlay không dây khi iPhone đang nối một mạng <span class="nw">Wi-Fi</span> 5&nbsp;GHz. TMAX, Tracer 9 GT hay BMW 10.25" có sẵn <span class="nw">Wi-Fi</span> trên đồng hồ, còn XMAX, NMAX, MT và R9 thì không. Trước đây phải mang theo điện thoại phụ hoặc router bỏ túi; mạch này thay chúng, nhỏ bằng hai đốt ngón tay và tự bật theo khoá xe.</p>
-    <h3>Firmware làm được gì</h3>
+    <h2>1. Bộ phát dùng để làm gì</h2>
+    <p>iOS chỉ chạy CarPlay không dây khi iPhone đang nối một mạng <span class="nw">Wi-Fi</span> 5&nbsp;GHz. TMAX, Tracer 9 GT hay BMW 10.25" có sẵn <span class="nw">Wi-Fi</span> trên đồng hồ, còn XMAX, NMAX, MT và R9 thì không. Trước đây phải mang theo điện thoại phụ hoặc router bỏ túi; bộ phát này thay chúng, nhỏ gọn và tự bật theo khoá xe.</p>
     <ul class="dots">
-      <li><b>Phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz</b> (kênh 36, WPA2) với tên và mật khẩu riêng cho từng mạch: <code>NConnect-5G-XXXX</code>.</li>
-      <li><b>iPhone giữ <span class="nw">4G/5G</span></b>: mạch không giả làm Internet, nên bản đồ, nhạc và tin nhắn vẫn đi qua mạng di động trong khi CarPlay chạy trên <span class="nw">Wi-Fi</span>.</li>
-      <li><b>Nối một chạm</b>: NConnect tìm mạch qua Bluetooth, tự điền tên và mật khẩu <span class="nw">Wi-Fi</span>, không phải gõ.</li>
-      <li><b>Thông báo và nhạc</b>: khi ghép Bluetooth, mạch chuyển thông báo iPhone (tin nhắn, cuộc gọi, Zalo, Messenger…) và cho điều khiển nhạc của mọi app (Spotify, YouTube Music…) từ phím tay lái, kể cả khi iPhone khoá màn hình.</li>
+      <li><b>Phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz</b> với tên và mật khẩu riêng cho từng bộ: <code>NConnect-5G-XXXX</code>.</li>
+      <li><b>iPhone giữ <span class="nw">4G/5G</span></b>: bộ phát không giả làm Internet, nên bản đồ, nhạc và tin nhắn vẫn đi qua mạng di động trong khi CarPlay chạy trên <span class="nw">Wi-Fi</span>.</li>
+      <li><b>Nối một chạm</b>: NConnect tìm bộ phát qua Bluetooth, tự điền tên và mật khẩu <span class="nw">Wi-Fi</span>, không phải gõ.</li>
+      <li><b>Thông báo và nhạc</b>: khi ghép Bluetooth, bộ phát chuyển thông báo iPhone (tin nhắn, cuộc gọi, Zalo, Messenger…) và cho điều khiển nhạc của mọi app (Spotify, YouTube Music…) từ phím tay lái, kể cả khi iPhone khoá màn hình.</li>
       <li><b>Cập nhật qua app</b>: bản firmware mới cài từ NConnect qua <span class="nw">Wi-Fi</span>, không cần máy tính.</li>
-      <li><b>Bền trên xe</b>: tự hạ công suất khi chip quá 80&nbsp;°C, tự khởi động lại nếu điện xe chập chờn, tự tắt <span class="nw">Wi-Fi</span> sau 60 phút không ai dùng.</li>
+      <li><b>Bền trên xe</b>: tự hạ công suất khi quá 80&nbsp;°C, tự khởi động lại nếu điện xe chập chờn, tự tắt <span class="nw">Wi-Fi</span> sau 60 phút không ai dùng.</li>
     </ul>
   </section>
 
   <section class="box" id="vi-2">
     <h2>2. Xe nào dùng được</h2>
     <div class="ok-no">
-      <div><h3>Cần mạch này</h3><ul>
+      <div><h3>Cần bộ phát</h3><ul>
         <li>Yamaha XMAX&nbsp;300, NMAX&nbsp;155, <span class="nw">MT-07</span>, <span class="nw">MT-09</span>, R9 (đồng hồ <span class="nw">Y-Connect</span> chỉ có Bluetooth)</li>
         <li>Dùng <b>iPhone</b> và muốn chạy <b>Apple CarPlay</b> trên đồng hồ</li>
       </ul></div>
@@ -175,95 +174,63 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
         <li>NVX / Aerox V3: đồng hồ chỉ nhận mũi tên, không hiện hình CarPlay</li>
       </ul></div>
     </div>
-    <p>Xe có <span class="nw">Wi-Fi</span> đồng hồ chỉ 2.4&nbsp;GHz (một số CFMOTO, Zontes, WMoto): chúng mình chưa thử mạch này trên các xe đó, hỏi trong <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> trước khi mua.</p>
-    <div class="tip"><b>CarPlay trong NConnect</b> cần mã kích hoạt và có dùng thử. Hình CarPlay trên đồng hồ Bluetooth chạy ở vài khung mỗi giây, đủ để xem bản đồ và chọn bài; đó là giới hạn của đường Bluetooth tới đồng hồ, mạch này không đổi được. Xem thêm <a href="android-auto-carplay.html?lang=vi">hướng dẫn Android&nbsp;Auto và CarPlay</a>.</div>
+    <p>Xe có <span class="nw">Wi-Fi</span> đồng hồ chỉ 2.4&nbsp;GHz (một số CFMOTO, Zontes, WMoto): chúng mình chưa thử bộ phát trên các xe đó, hỏi trong <a href="https://www.facebook.com/groups/nconnectapp/" target="_blank" rel="noopener">nhóm NConnect</a> trước khi mua.</p>
+    <div class="tip"><b>CarPlay trong NConnect</b> cần mã kích hoạt và có dùng thử. Hình CarPlay trên đồng hồ Bluetooth chạy ở vài khung mỗi giây, đủ để xem bản đồ và chọn bài; đó là giới hạn của đường Bluetooth tới đồng hồ, bộ phát không đổi được. Xem thêm <a href="android-auto-carplay.html?lang=vi">hướng dẫn Android&nbsp;Auto và CarPlay</a>.</div>
   </section>
 
   <section class="box" id="vi-3">
-    <h2>3. Mua đúng mạch</h2>
-    <figure class="board"><svg viewBox="0 0 420 600" role="img" aria-label="Mạch phát triển ESP32-C5 30 chân, hai cổng USB-C"><use href="#c5board"/></svg><figcaption>Hình minh hoạ mạch ESP32-C5 30 chân đã thử (DOIT ESP32-C5): hai cổng USB-C, nút BOOT và RST, đèn RGB, ăng-ten trên mạch.</figcaption></figure>
-    <table class="keys">
-      <thead><tr><th>Mục</th><th>Cần mua</th></tr></thead>
-      <tbody>
-        <tr><td>Chip</td><td><b>ESP32-C5</b>. Đây là chip ESP32 duy nhất có <span class="nw">Wi-Fi</span> 5&nbsp;GHz. Tìm "ESP32-C5 development board" hoặc "ESP32-C5-DevKitC-1".</td></tr>
-        <tr><td>Bộ nhớ flash</td><td>Từ <b>4&nbsp;MB</b> trở lên (mã N4, N8, N16 đều được). PSRAM (R4, R8) không cần, có cũng không sao.</td></tr>
-        <tr><td>Ăng-ten</td><td>Ăng-ten in trên mạch là đủ. Bản có đầu IPEX thì phải gắn ăng-ten <b>băng kép 2.4 / 5&nbsp;GHz</b>; ăng-ten chỉ 2.4&nbsp;GHz sẽ phát yếu.</td></tr>
-        <tr><td>Cổng</td><td>USB-C, loại mạch phát triển có sẵn cổng (không mua module trần). Mạch có hai cổng thì cổng nào cũng nạp được.</td></tr>
-        <tr><td>Mạch đã thử</td><td><b>DOIT ESP32-C5</b> 30 chân, 4&nbsp;MB, hai cổng USB-C (USB và UART), đèn RGB ở GPIO27. Các mạch ESP32-C5-DevKitC-1 khác có cùng chip nên firmware chạy được, nhưng chúng mình chưa thử từng loại; đèn trạng thái có thể khác.</td></tr>
-      </tbody>
-    </table>
-    <h3>Dễ mua nhầm</h3>
+    <h2>3. Trong hộp có gì</h2>
     <ul class="dots">
-      <li><b>ESP32-C3, C6, C61, S3, ESP32 thường</b>: chỉ có 2.4&nbsp;GHz, không dùng được dù trông giống hệt. Xem kỹ chữ <b>C5</b> trên tên và trên vỏ module.</li>
-      <li>Module trần ESP32-C5 (không có cổng USB): phải tự hàn mạch nạp, không nên.</li>
-      <li>Dây USB-C chỉ sạc: máy tính không thấy mạch. Dùng dây có truyền dữ liệu.</li>
+      <li><b>Bộ phát</b> trong vỏ nhựa đen: mạch ESP32-C5 đã nạp sẵn firmware NConnect, không cần máy tính hay cài đặt gì thêm.</li>
+      <li><b>Trên nắp</b>: lỗ đèn báo, lỗ nút bấm và khe thoáng nhiệt.</li>
+      <li><b>Một đầu</b>: hai cổng USB-C, cắm nguồn vào cổng nào cũng được.</li>
+      <li><b>Mặt đáy</b>: hai rãnh để luồn dây rút, hoặc dán băng keo hai mặt.</li>
     </ul>
-    <h3>Phụ kiện</h3>
-    <ul class="dots">
-      <li><b>Dây USB-C có dữ liệu</b> để nạp firmware từ máy tính.</li>
-      <li><b>Nguồn 5&nbsp;V trên xe</b>: cổng USB của xe, hoặc bộ đổi 12&nbsp;V sang USB (từ 1&nbsp;A), nối vào nguồn <b>có điện khi bật khoá</b>. Mạch dùng chưa tới 1&nbsp;W.</li>
-      <li><b>Dây USB-C ngắn</b> (15–30&nbsp;cm) từ nguồn tới mạch.</li>
-      <li><b>Hộp nhựa nhỏ</b> (khoảng 58 × 30 × 11&nbsp;mm, có khe thoáng). Không dùng hộp kim loại hay nhựa pha sợi carbon: chặn sóng 5&nbsp;GHz.</li>
-      <li>Băng keo 3M VHB hoặc dây rút để cố định.</li>
-    </ul>
+    <p>Bạn chuẩn bị thêm: <b>dây USB-C ngắn</b> (15–30&nbsp;cm) từ nguồn trên xe tới bộ phát, và <b>băng keo 3M VHB hoặc dây rút</b> để cố định.</p>
   </section>
 
   <section class="box" id="vi-4">
-    <h2>4. Nạp firmware (một lần, bằng máy tính)</h2>
-    <p>Cần máy tính Windows, macOS hoặc Linux với <b>Chrome</b> hoặc <b>Edge</b> (Safari và Firefox không nạp được qua trình duyệt).</p>
+    <h2>4. Gắn lên xe</h2>
     <ol class="steps">
-      <li>Mua firmware trên <a href="https://ko-fi.com/s/c8f2acce8c" target="_blank" rel="noopener">Ko-fi</a>, tải file zip và giải nén. Bên trong có <code>nconnect-5g-ap-1.10-full.bin</code>.</li>
-      <li>Cắm mạch vào máy tính bằng dây USB-C có dữ liệu. Windows không nhận cổng UART thì cài driver CP210x hoặc CH340 (in trên chip cạnh cổng), hoặc thử cổng USB-C còn lại.</li>
-      <li>Mở <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">espressif.github.io/esptool-js</a> (công cụ nạp chính thức của Espressif, chạy trong trình duyệt). Để baudrate <b>921600</b>, bấm <b>Connect</b> và chọn cổng của mạch. Trang hiện <b>ESP32-C5</b> là đúng chip.</li>
-      <li>Không kết nối được: giữ nút <b>BOOT</b>, bấm rồi thả <b>RST</b>, thả <b>BOOT</b>, rồi bấm <b>Connect</b> lại.</li>
-      <li>Nên bấm <b>Erase Flash</b> một lần (xoá sạch, khoảng 30 giây).</li>
-      <li>Ở ô <b>Flash Address</b> nhập <code>0x0</code>, chọn file <code>nconnect-5g-ap-1.10-full.bin</code>, bấm <b>Program</b>. Chờ tới 100&nbsp;%.</li>
-      <li>Bấm <b>Disconnect</b>, rồi bấm nút <b>RST</b> trên mạch. Đèn sáng đỏ một chút rồi chuyển <b>xanh dương</b>: mạch đang phát <span class="nw">Wi-Fi</span>. Trên iPhone, <span class="path">Cài đặt › <span class="nw">Wi-Fi</span></span> sẽ thấy <code>NConnect-5G-XXXX</code>.</li>
+      <li><b>Nguồn</b>: cắm vào cổng USB của xe, hoặc bộ đổi 12&nbsp;V sang USB (từ 1&nbsp;A) nối vào nguồn <b>có điện khi bật khoá</b>, để bộ phát tắt cùng xe. Bộ phát dùng chưa tới 1&nbsp;W. Nếu chỉ có nguồn luôn có điện, bộ phát tự tắt <span class="nw">Wi-Fi</span> sau 60 phút không ai dùng nhưng vẫn tốn một ít điện ắc quy.</li>
+      <li><b>Chỗ đặt</b>: trong hộc đồ trước hoặc dưới ốp nhựa gần đồng hồ, cách iPhone dưới khoảng 1&nbsp;m, không bị kim loại che. Không ép sát khung sắt.</li>
+      <li><b>Cố định</b>: dán băng keo hai mặt dưới đáy, hoặc luồn dây rút qua hai rãnh dưới đáy. Để khe thoáng trên nắp không bị bịt, tránh chỗ nắng chiếu thẳng hay gần ống xả.</li>
+      <li><b>Chống nước</b>: hộc đồ hoặc dưới ốp là đủ khô; nếu đặt chỗ có thể dính nước, bọc thêm một lớp và để cổng USB-C quay xuống.</li>
     </ol>
-    <div class="tip"><b>Dùng dòng lệnh?</b> Với esptool của Espressif: <code>esptool.py --chip esp32c5 write_flash 0x0 nconnect-5g-ap-1.10-full.bin</code>. Chỉ cần nạp bằng máy tính lần đầu; các bản sau cập nhật trong app (mục 7).</div>
   </section>
 
   <section class="box" id="vi-5">
-    <h2>5. Gắn lên xe</h2>
-    <ol class="steps">
-      <li><b>Nguồn</b>: cắm mạch vào cổng USB hoặc bộ đổi 12&nbsp;V sang USB <b>có điện khi bật khoá</b>, để mạch tắt cùng xe. Nếu chỉ có nguồn luôn có điện, mạch tự tắt <span class="nw">Wi-Fi</span> sau 60 phút không ai dùng nhưng vẫn tốn một ít điện ắc quy.</li>
-      <li><b>Chỗ đặt</b>: trong hộc đồ trước hoặc dưới ốp nhựa gần đồng hồ, cách iPhone dưới khoảng 1&nbsp;m, không bị kim loại che. Đầu ăng-ten (đầu xa cổng USB) quay ra ngoài, không ép sát khung sắt.</li>
-      <li><b>Cố định</b>: cho mạch vào hộp nhựa, dán 3M VHB hoặc buộc dây rút. Tránh chỗ nắng chiếu thẳng hay gần ống xả.</li>
-      <li><b>Chống nước</b>: hộc đồ hoặc dưới ốp là đủ khô; nếu đặt chỗ có thể dính nước, bọc hộp thêm một lớp và để cổng USB quay xuống.</li>
-    </ol>
-  </section>
-
-  <section class="box" id="vi-6">
-    <h2>6. Ghép với NConnect</h2>
+    <h2>5. Ghép với NConnect</h2>
     <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
     <ol class="steps">
       <li>Cài NConnect bản mới nhất (<a href="ios-install.html">hướng dẫn cài trên iPhone</a>) và kết nối với xe như bình thường.</li>
-      <li>Bật khoá xe, chờ đèn mạch chuyển xanh dương. Mở NConnect › <span class="path">Cài đặt › CarPlay</span>. App tự tìm mạch qua Bluetooth và hiện thẻ <b>Bộ phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz · Đang bật</b> kèm tên mạng, nhiệt độ chip và số phiên bản.</li>
-      <li>Bấm <b>Điền &amp; Nối <span class="nw">Wi-Fi</span></b>, iPhone hỏi vào mạng <code>NConnect-5G-XXXX</code>: chọn <b>Kết nối</b>. Đèn mạch chuyển <b>xanh lá</b>.</li>
+      <li>Bật khoá xe, đèn bộ phát sáng đỏ rồi chuyển <b>xanh dương</b>. Mở NConnect › <span class="path">Cài đặt › CarPlay</span>. App tự tìm bộ phát qua Bluetooth và hiện thẻ <b>Bộ phát <span class="nw">Wi-Fi</span> 5&nbsp;GHz · Đang bật</b> kèm tên mạng và số phiên bản.</li>
+      <li>Bấm <b>Điền &amp; Nối <span class="nw">Wi-Fi</span></b>, iPhone hỏi vào mạng <code>NConnect-5G-XXXX</code>: chọn <b>Kết nối</b>. Đèn bộ phát chuyển <b>xanh lá</b>.</li>
       <li>iPhone hỏi ghép đôi Bluetooth với <code>NC-5G-XXXX</code>: chọn <b>Ghép đôi</b>. Sau đó vào <span class="path">Cài đặt iPhone › Bluetooth › NC-5G-XXXX › (i)</span> và bật <b>Chia sẻ thông báo hệ thống</b> để nhận thông báo và điều khiển nhạc.</li>
-      <li>Quay lại NConnect, bấm <b>Kích hoạt CarPlay</b>. Từ lần sau, bật khoá là iPhone tự vào <span class="nw">Wi-Fi</span> của mạch và CarPlay tự lên.</li>
+      <li>Quay lại NConnect, bấm <b>Kích hoạt CarPlay</b>. Từ lần sau, bật khoá là iPhone tự vào <span class="nw">Wi-Fi</span> của bộ phát và CarPlay tự lên.</li>
     </ol>
     <h3>Android <span class="tag t-and">Android</span></h3>
-    <p>Không cần mạch này. Trên XMAX, NMAX, MT và R9, bản đồ NConnect và Android&nbsp;Auto chạy thẳng qua Bluetooth của xe.</p>
+    <p>Không cần bộ phát. Trên XMAX, NMAX, MT và R9, bản đồ NConnect và Android&nbsp;Auto chạy thẳng qua Bluetooth của xe.</p>
   </section>
 
-  <section class="box" id="vi-7">
-    <h2>7. Dùng hằng ngày</h2>
-    <p>Bật khoá, đợi vài giây, mở NConnect như mọi khi: iPhone tự vào <span class="nw">Wi-Fi</span> của mạch, CarPlay tự lên. Tắt khoá là mạch tắt theo.</p>
-    <h3>Đèn trên mạch</h3>
+  <section class="box" id="vi-6">
+    <h2>6. Dùng hằng ngày</h2>
+    <p>Bật khoá, đợi vài giây, mở NConnect như mọi khi: iPhone tự vào <span class="nw">Wi-Fi</span> của bộ phát, CarPlay tự lên. Tắt khoá là bộ phát tắt theo.</p>
+    <h3>Đèn báo trên nắp</h3>
     <div class="state">
       <div class="r"><b>Đỏ</b>Vừa có điện, đang khởi động (1–2 giây).</div>
       <div class="b"><b>Xanh dương</b><span class="nw">Wi-Fi</span> 5&nbsp;GHz đã phát, đang chờ iPhone.</div>
-      <div class="g"><b>Xanh lá</b>iPhone đã vào <span class="nw">Wi-Fi</span> của mạch.</div>
-      <div class="a"><b>Vàng cam mờ</b><span class="nw">Wi-Fi</span> đang tắt cho mát, Bluetooth vẫn chờ. Mở NConnect hoặc giữ BOOT 1,2 giây để bật lại.</div>
-      <div class="p"><b>Tím nháy 3 lần</b>Đã xoá các ghép đôi Bluetooth (sau khi giữ BOOT 5 giây).</div>
+      <div class="g"><b>Xanh lá</b>iPhone đã vào <span class="nw">Wi-Fi</span> của bộ phát.</div>
+      <div class="a"><b>Vàng cam mờ</b><span class="nw">Wi-Fi</span> đang tắt cho mát, Bluetooth vẫn chờ. Mở NConnect hoặc giữ nút 1,2 giây để bật lại.</div>
+      <div class="p"><b>Tím nháy 3 lần</b>Đã xoá các ghép đôi Bluetooth (sau khi giữ nút 5 giây).</div>
     </div>
-    <h3>Nút BOOT</h3>
+    <h3>Nút trên nắp</h3>
+    <p>Bấm bằng đầu bút bi hoặc que nhỏ qua lỗ trên nắp.</p>
     <table class="keys">
       <thead><tr><th>Bấm</th><th>Việc</th></tr></thead>
       <tbody>
         <tr><td>Bấm nhanh</td><td>Tắt / bật đèn (để tối ban đêm)</td></tr>
-        <tr><td>Giữ 1,2 giây</td><td>Tắt / bật <span class="nw">Wi-Fi</span> của mạch</td></tr>
+        <tr><td>Giữ 1,2 giây</td><td>Tắt / bật <span class="nw">Wi-Fi</span> của bộ phát</td></tr>
         <tr><td>Giữ 5 giây</td><td>Xoá mọi ghép đôi Bluetooth (dùng khi đổi iPhone)</td></tr>
       </tbody>
     </table>
@@ -274,28 +241,26 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
     </ul>
   </section>
 
-  <section class="box faq" id="vi-8">
-    <h2>8. Gỡ rối</h2>
-    <details><summary>Trình duyệt không thấy cổng của mạch</summary>
-      <p>Đổi sang dây USB-C có dữ liệu, thử cổng USB-C còn lại trên mạch, cài driver CP210x / CH340 trên Windows. Vẫn không được: giữ BOOT, bấm RST, thả BOOT rồi Connect lại.</p></details>
-    <details><summary>Nạp xong mà không thấy mạng NConnect-5G</summary>
-      <p>Đèn xanh dương mà iPhone không thấy mạng: kiểm tra chip có đúng ESP32-C5 không (chip khác không phát được 5&nbsp;GHz). Đèn vàng cam: <span class="nw">Wi-Fi</span> đang tắt, giữ BOOT 1,2 giây. Không có đèn: kiểm tra nguồn, nạp lại với địa chỉ <code>0x0</code>.</p></details>
-    <details><summary>iPhone báo "Không có kết nối Internet" trên mạng của mạch</summary>
-      <p>Bình thường: mạch cố tình không có Internet để iPhone dùng <span class="nw">4G/5G</span>. Đừng bấm "Quên mạng này". Nếu ở nhà iPhone ưu tiên <span class="nw">Wi-Fi</span> nhà, NConnect tự kéo iPhone sang mạch khi bật xe; vẫn không sang thì bấm <b>Điền &amp; Nối <span class="nw">Wi-Fi</span></b> lần nữa.</p></details>
-    <details><summary>NConnect không tìm thấy mạch</summary>
-      <p>Bật Bluetooth, cho NConnect quyền Bluetooth trong Cài đặt iPhone. Trong <span class="path">Cài đặt › CarPlay</span> bấm <b>Kết nối BLE</b> hoặc <b>Đồng bộ lại</b>. Mạch chỉ nối với một iPhone một lúc: tắt Bluetooth trên máy khác đã ghép.</p></details>
+  <section class="box faq" id="vi-7">
+    <h2>7. Gỡ rối</h2>
+    <details><summary>Không có đèn hoặc không thấy mạng NConnect-5G</summary>
+      <p>Không có đèn: kiểm tra nguồn và dây USB-C, thử cổng USB-C còn lại trên bộ phát. Đèn vàng cam: <span class="nw">Wi-Fi</span> đang tắt, giữ nút 1,2 giây. Vẫn không được: rút điện rồi cắm lại, đèn đỏ rồi xanh dương là bộ phát đã sẵn sàng.</p></details>
+    <details><summary>iPhone báo "Không có kết nối Internet" trên mạng của bộ phát</summary>
+      <p>Bình thường: bộ phát cố tình không có Internet để iPhone dùng <span class="nw">4G/5G</span>. Đừng bấm "Quên mạng này". Nếu ở nhà iPhone ưu tiên <span class="nw">Wi-Fi</span> nhà, NConnect tự kéo iPhone sang bộ phát khi bật xe; vẫn không sang thì bấm <b>Điền &amp; Nối <span class="nw">Wi-Fi</span></b> lần nữa.</p></details>
+    <details><summary>NConnect không tìm thấy bộ phát</summary>
+      <p>Bật Bluetooth, cho NConnect quyền Bluetooth trong Cài đặt iPhone, để iPhone gần bộ phát. Trong <span class="path">Cài đặt › CarPlay</span> bấm <b>Tìm lại</b>. Bộ phát chỉ nối với một iPhone một lúc: tắt Bluetooth trên máy khác đã ghép.</p></details>
     <details><summary>Không có thông báo hoặc không chỉnh được nhạc</summary>
-      <p>Vào <span class="path">Cài đặt iPhone › Bluetooth › NC-5G-XXXX › (i)</span>, bật <b>Chia sẻ thông báo hệ thống</b>. Nếu trước đó đã ghép với firmware cũ hoặc đổi iPhone: bấm "Quên thiết bị này" trên iPhone, giữ BOOT 5 giây trên mạch, rồi ghép lại (mục 6).</p></details>
+      <p>Vào <span class="path">Cài đặt iPhone › Bluetooth › NC-5G-XXXX › (i)</span>, bật <b>Chia sẻ thông báo hệ thống</b>. Nếu đổi iPhone: bấm "Quên thiết bị này" trên iPhone cũ, giữ nút 5 giây trên bộ phát, rồi ghép lại (mục 5).</p></details>
     <details><summary>CarPlay tắt giữa đường</summary>
-      <p>Thường do iPhone rời <span class="nw">Wi-Fi</span> của mạch: đặt mạch gần iPhone hơn, không bị kim loại che, xem nguồn USB có chập chờn không. Mạch nóng quá 80&nbsp;°C sẽ hạ công suất: tránh nắng chiếu thẳng vào hộp.</p></details>
-    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào <span class="path">Cài đặt › Hỗ trợ › Gửi báo lỗi</span> và gửi mã báo lỗi trong <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+      <p>Thường do iPhone rời <span class="nw">Wi-Fi</span> của bộ phát: đặt bộ phát gần iPhone hơn, không bị kim loại che, xem nguồn USB có chập chờn không. Bộ phát nóng quá 80&nbsp;°C sẽ hạ công suất: tránh nắng chiếu thẳng và đừng bịt khe thoáng.</p></details>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào <span class="path">Cài đặt › Hỗ trợ › Gửi báo lỗi</span> và gửi mã báo lỗi trong <a href="https://www.facebook.com/groups/nconnectapp/" target="_blank" rel="noopener">nhóm NConnect</a> hoặc <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
   </section>
 
   <div class="buy">
-    <div class="info"><b>Firmware NConnect 5&nbsp;GHz · 7&nbsp;USD</b><span>Một lần mua dùng cho mạch của bạn. Cập nhật miễn phí qua app. Đã mua gói Android&nbsp;Auto Lifetime trên Ko-fi thì firmware được tặng kèm, tải trong email mua hàng.</span></div>
-    <a class="btn btn-red" href="https://ko-fi.com/s/c8f2acce8c" target="_blank" rel="noopener">Mua trên Ko-fi</a>
+    <div class="info"><b>Bộ phát Wi&#8209;Fi 5&nbsp;GHz NConnect</b><span>Đã nạp sẵn firmware, có vỏ, cắm là dùng; cập nhật miễn phí qua app. Sắp mở bán: hỏi mua trong nhóm NConnect trên Facebook.</span></div>
+    <a class="btn btn-red" data-shop-vn href="https://www.facebook.com/groups/nconnectapp/" target="_blank" rel="noopener">Hỏi mua trong nhóm NConnect</a>
   </div>
-  <p class="legal">Firmware NConnect là phần mềm độc quyền. Mua để dùng trên mạch của chính bạn; không chia sẻ lại file, không dịch ngược hay sao chép. Mạch ESP32-C5 do bạn tự mua từ người bán; NConnect không bán phần cứng.</p>
+  <p class="legal">Firmware trong bộ phát là phần mềm độc quyền của NConnect; không dịch ngược, sao chép hay nạp lại sang mạch khác.</p>
 </div>
 
 <!-- ============================== EN ============================== -->

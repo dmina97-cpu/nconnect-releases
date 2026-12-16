@@ -41,6 +41,8 @@
 <link rel="alternate" hreflang="el" href="https://nconnectapp.com/el/">
 <link rel="alternate" hreflang="nl" href="https://nconnectapp.com/nl/">
 <link rel="alternate" hreflang="ro" href="https://nconnectapp.com/ro/">
+<link rel="alternate" hreflang="ar" href="https://nconnectapp.com/ar/">
+<link rel="alternate" hreflang="fil" href="https://nconnectapp.com/fil/">
 <link rel="alternate" hreflang="x-default" href="https://nconnectapp.com/en/">
 <meta name="theme-color" content="#f1f2f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
@@ -1049,6 +1051,32 @@ footer .legal{max-width:580px}
 @media (prefers-color-scheme:dark) and (max-width:760px){
   :root:not([data-theme="light"]) .nav.solid .wrap{background:rgba(16,20,30,.86)}
 }
+/* Arabic (06/12): <html dir="rtl"> from i18n.js apply(); flex, grid and text follow it, these rules mirror the fixed left / right ones */
+[dir=rtl] .indent{margin-left:0;margin-right:254px}
+@media(max-width:900px){[dir=rtl] .indent{margin-right:0}}
+[dir=rtl] .guide-link:hover{transform:translateX(-3px)}
+[dir=rtl] .nav-links{margin-left:0;margin-right:auto}
+[dir=rtl] .lang-dropdown{right:auto;left:0}
+[dir=rtl] .lang-opt{text-align:right}
+[dir=rtl] .tile li{padding-left:0;padding-right:18px}
+[dir=rtl] .tile li::before{left:auto;right:1px}
+[dir=rtl] .badge{margin-left:0;margin-right:8px}
+[dir=rtl] .bikes span em{margin-left:0;margin-right:6px}
+[dir=rtl] .log{padding-left:0;padding-right:34px}
+[dir=rtl] .log::before{left:auto;right:6px}
+[dir=rtl] .rel::before{left:auto;right:-34px}
+[dir=rtl] .rel ul{padding-left:0;padding-right:18px}
+[dir=rtl] .hint[style*="text-align:left"]{text-align:right!important}
+[dir=rtl] #phonesTrack{direction:ltr}
+[dir=rtl] #phonesTrack>*{direction:rtl}
+@media(max-width:900px){
+  [dir=rtl] .theme-btn{margin-left:0;margin-right:auto}
+  [dir=rtl] .chip{text-align:right;padding:11px 23px 11px 11px}
+  [dir=rtl] .chip::before{left:auto;right:10px}
+  [dir=rtl] .log{padding-left:0;padding-right:22px}
+  [dir=rtl] .log::before{left:auto;right:5px}
+  [dir=rtl] .rel::before{left:auto;right:-22px}
+}
 </style>
 </head>
 <body>
@@ -1104,6 +1132,8 @@ footer .legal{max-width:580px}
         <button class="lang-opt" type="button" role="option" data-lang="el"><span class="name">Ελληνικά</span><span class="code">EL</span></button>
         <button class="lang-opt" type="button" role="option" data-lang="nl"><span class="name">Nederlands</span><span class="code">NL</span></button>
         <button class="lang-opt" type="button" role="option" data-lang="ro"><span class="name">Română</span><span class="code">RO</span></button>
+        <button class="lang-opt" type="button" role="option" data-lang="ar"><span class="name">العربية</span><span class="code">AR</span></button>
+        <button class="lang-opt" type="button" role="option" data-lang="fil"><span class="name">Filipino</span><span class="code">FIL</span></button>
       </div>
     </div>
     <a class="btn btn-red dl-primary" href="#cai-dat" data-dl>Tải NConnect</a>
@@ -1122,9 +1152,9 @@ footer .legal{max-width:580px}
           <span id="dlMainText">Tải cho Android</span>
         </a>
         <a class="btn btn-ghost" id="dlAlt" data-dl href="#cai-dat"><span id="dlAltText">Tải cho iPhone</span></a>
-        <a class="btn btn-ghost" data-play-modal href="https://play.google.com/apps/testing/vn.tftlink.store" target="_blank" rel="noopener" style="border-color:rgba(74,222,128,.45)">
+        <a class="btn btn-ghost" data-play-modal href="https://play.google.com/store/apps/details?id=vn.tftlink.store" target="_blank" rel="noopener" style="border-color:rgba(74,222,128,.55)">
           <svg viewBox="0 0 24 24" fill="#4ade80" style="width:16px;height:16px"><path d="M3.6 2.3A1.5 1.5 0 0 0 3 3.5v17a1.5 1.5 0 0 0 .6 1.2l9.6-9.7L3.6 2.3Zm10.7 10.8 2.8 2.8-11.5 6.4 8.7-9.2Zm3.9-2.2-2.7-1.5-2.8 2.8 2.8 2.8 2.7-1.5a1.5 1.5 0 0 0 0-2.6ZM5.6 1.7l11.5 6.4-2.8 2.8L5.6 1.7Z"/></svg>
-          <span>Google Play (Thử nghiệm)</span>
+          <span>Google Play Store</span>
         </a>
       </div>
       <button class="guide-link" data-dl data-guide>Xem hướng dẫn cài (Android, iPhone) ›</button>
@@ -1296,7 +1326,7 @@ footer .legal{max-width:580px}
         <p>Trên Android. Bản đồ chiếu qua Wi-Fi của đồng hồ.</p>
         <ul>
           <li>KOVE 450 Rally · 800X · 625X · 350RR</li>
-          <li>VOGE DS800X · 800 Rally · 900DSX · DS525X</li>
+          <li>VOGE DS800X · 800 Rally · 900DSX · DS525X · SR450X</li>
           <li>Chọn Dòng xe: KOVE hoặc VOGE rồi làm theo hướng dẫn kết nối trong app</li>
           <li><a href="/carbit.html?lang=vi" data-intl-href="/carbit.html" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Xem hướng dẫn chi tiết QJMotor, Benelli, Morbidelli, Moto Morini, KOVE, VOGE: ghép Bluetooth, quét mã QR, phím, gỡ rối →</a></li>
           <li>Đổi màn, phóng to bằng phím ảo trên app, thanh thông báo hoặc widget</li>
@@ -1551,13 +1581,13 @@ footer .legal{max-width:580px}
       </div>
       <div class="cta" style="margin-top:26px">
         <a class="btn btn-red" id="dlApk" data-dl href="https://github.com/dmina97-cpu/nconnect-releases/releases/download/v0.14.3/NConnect-0.14.3.apk">Tải APK đầy đủ (Khuyên dùng)</a>
-        <a class="btn btn-ghost" data-play-modal href="https://play.google.com/apps/testing/vn.tftlink.store" target="_blank" rel="noopener">Google Play Store (Thử nghiệm)</a>
+        <a class="btn btn-ghost" data-play-modal href="https://play.google.com/store/apps/details?id=vn.tftlink.store" target="_blank" rel="noopener">Google Play Store</a>
       </div>
-      <p class="ipa-note">Bản Google Play Store đã được duyệt vào giai đoạn thử nghiệm nhưng bị cắt giảm nhiều tính năng do quy định của Google. Muốn dùng đầy đủ tính năng (Android Auto, Waze/Maps trực tiếp, thông số ECU…), hãy tải bản APK trực tiếp ở nút màu đỏ phía trên.</p>
+      <p class="ipa-note">NConnect đã chính thức phát hành công khai trên Google Play Store (cài 1 chạm, không cần tắt Play Protect). Tuy nhiên bản Play Store bị lược bỏ một số tính năng do quy định của Google; muốn dùng đủ 100% tính năng (Waze/Maps trực tiếp, cuộc gọi, tự kết nối nền, nạp theme Zontes 368G…), hãy tải bản APK ở nút màu đỏ phía trên.</p>
     </div>
     <div class="pane" id="pane-ios">
       <div class="ways">
-        <div class="way"><h3>Cách 1: Cài qua máy tính</h3><div class="price">Miễn phí</div><p>Dùng Sideloadly trên máy tính. Cứ 7 ngày phải cài lại 1 lần, và lần nào cũng cần máy tính.</p><a href="https://www.youtube.com/watch?v=r5UW4oY0Sx4" data-intl-href="https://www.youtube.com/watch?v=_mALij9UEjk" target="_blank" rel="noopener">Xem video cài qua máy tính ›</a></div>
+        <div class="way"><h3>Cách 1: Cài qua máy tính</h3><div class="price">Miễn phí</div><p>Dùng Sideloadly trên máy tính. Cứ 7 ngày phải cài lại 1 lần, và lần nào cũng cần máy tính.</p><a href="https://www.youtube.com/watch?v=r5UW4oY0Sx4" data-intl-href="https://www.youtube.com/watch?v=_mALij9UEjk" data-th-href="https://www.facebook.com/reel/4201088856859092" target="_blank" rel="noopener">Xem video cài qua máy tính ›</a></div>
         <div class="way"><h3>Cách 2: Cài trực tiếp trên điện thoại</h3><div class="price">69.000đ một năm</div><p>Dùng chứng chỉ trả phí, cài ngay trên iPhone, không cần máy tính.</p><a href="https://www.youtube.com/watch?v=2IMK44rT-Lg" target="_blank" rel="noopener">Xem video cài trực tiếp trên điện thoại ›</a></div>
       </div>
       <div class="install">
@@ -1566,7 +1596,7 @@ footer .legal{max-width:580px}
         <div class="s"><div class="n">03</div><h3>Cấp quyền &amp; Siri</h3><p>Bluetooth, Vị trí "Luôn luôn", Mạng cục bộ (Local Network). Bật Siri nếu dùng Apple CarPlay và bật "Chia sẻ thông báo hệ thống" cho xe trong Cài đặt Bluetooth.</p></div>
         <div class="s"><div class="n">04</div><h3>Kết nối &amp; Apple CarPlay</h3><p>Bật xe kết nối lần đầu. Muốn dùng Apple CarPlay: bấm ô <b>CarPlay</b> ở Trang chủ → Kích hoạt MFi trực tuyến → nhập Wi-Fi 5 GHz đang nối (lấy 1 chạm từ mã QR với xe Wi-Fi 5 GHz, hoặc nối nguồn phát Wi-Fi 5 GHz mang theo xe với xe Bluetooth / 2.4 GHz) → bấm Kích hoạt CarPlay!</p></div>
       </div>
-      <div class="cta" style="margin-top:26px"><a class="btn btn-red" id="dlIpa" data-dl href="https://github.com/dmina97-cpu/nconnect-releases/releases/download/v0.14.3/NConnect-0.14.3.ipa">Tải IPA cho iPhone</a><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=_mALij9UEjk" target="_blank" rel="noopener">Video hướng dẫn cài IPA (Sideloadly) ›</a></div>
+      <div class="cta" style="margin-top:26px"><a class="btn btn-red" id="dlIpa" data-dl href="https://github.com/dmina97-cpu/nconnect-releases/releases/download/v0.14.3/NConnect-0.14.3.ipa">Tải IPA cho iPhone</a><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=_mALij9UEjk" data-th-href="https://www.facebook.com/reel/4201088856859092" target="_blank" rel="noopener">Video hướng dẫn cài IPA (Sideloadly) ›</a></div>
       <p class="ipa-note">Cách 1 nên tải IPA trên máy tính. Trên iPhone, file IPA được lưu vào app Tệp (Files).</p>
     </div>
     <div>
@@ -1601,7 +1631,7 @@ footer .legal{max-width:580px}
       <details><summary>MT-09, R9 có dùng được không?</summary><p>Có. Các xe này dùng cùng kiểu đồng hồ với XMAX, NMAX (Garmin StreetCross qua Bluetooth): từ bản 0.9.7 trong app vào mục Dòng xe, chọn Yamaha có ghi MT-09 (2024 trở lên), R9 rồi kết nối như bình thường. Mục riêng này để chuẩn bị gán phím trái / phải của xe. MT-09 đời 2024 trở lên đã chạy thật: bản đồ, chỉ dẫn rẽ, biển giới hạn tốc độ hiện trên đồng hồ. R9 chưa có người thử, anh em đi xe này thử và gửi báo lỗi giúp. <a href="/yamaha.html?lang=vi" data-intl-href="/yamaha.html" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Xem hướng dẫn chi tiết XMAX / NMAX / MT‑09 / R9: ghép đôi, kết nối, phím, gỡ rối →</a></p></details>
       <details><summary>Xe Zontes có dùng được không?</summary><p>Có, chính thức từ bản 0.9.7, trên Android và iPhone. Trong app vào mục Dòng xe, chọn Zontes, rồi quét mã QR bản đồ hiện ngay trên màn hình chính của đồng hồ. Muốn mở, khoá xe bằng điện thoại thì giữ phím SET ở cùm tay lái bên trái để vào Setting, chọn Information rồi quét mã QR trong mục này. Wi-Fi của đồng hồ khởi động khoảng 40 giây đến 1 phút sau khi bật xe, chờ một chút là bản đồ tự lên. Trên iPhone, nếu máy không tự vào Wi-Fi của đồng hồ thì vào tay một lần trong Cài đặt › Wi-Fi (app có nút sao chép mật khẩu). <a href="/zontes.html?lang=vi" data-intl-href="/zontes.html" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Xem hướng dẫn chi tiết Zontes: cài app, quét mã QR, điều khiển xe, gỡ rối →</a></p></details>
       <details><summary>Xe CFMOTO có dùng được không?</summary><p>Đang thử nghiệm, trên Android và iPhone. Xe cần có màn chiếu điện thoại MotoPlay: 450SR-S, 450MT bản có T-Box, và từ bản 0.11.0 cả 700MT, 450MT đời mới. Ghép Bluetooth điện thoại với xe một lần, trong app chọn Dòng xe: CFMOTO, mở MotoPlay trên đồng hồ rồi quét mã QR hiện trên đó. Chưa nối được thì gửi báo cáo lỗi ngay trong app để được sửa.</p></details>
-      <details><summary>NConnect có trên Google Play Store không?</summary><p>Có — NConnect đã chính thức được Google Play duyệt và bước vào giai đoạn thử nghiệm (Testing) tại play.google.com/apps/testing/vn.tftlink.store. Tuy nhiên, phiên bản trên Play Store bị cắt giảm nhiều tính năng do quy định của Google; để dùng đầy đủ 100% tính năng, bạn vẫn nên tải bản APK trực tiếp tại nconnectapp.com.</p></details>
+      <details><summary>NConnect có trên Google Play Store không?</summary><p>Có — NConnect đã chính thức phát hành công khai trên Google Play Store tại <a href="https://play.google.com/store/apps/details?id=vn.tftlink.store" target="_blank" rel="noopener">play.google.com/store/apps/details?id=vn.tftlink.store</a> (cài trực tiếp, không cần đăng ký thử nghiệm). Lưu ý bản Play Store bị lược bỏ một số tính năng do quy định của Google; để dùng đầy đủ 100% tính năng, bạn vẫn nên tải bản APK gốc tại nconnectapp.com.</p></details>
       <details><summary>Xe BMW có dùng được không?</summary><p>Có, hỗ trợ trên cả Android (Android Auto &amp; bản đồ NConnect) và iPhone (Apple CarPlay không dây &amp; bản đồ NConnect) cho các dòng BMW Motorrad màn hình TFT 10.25 inch: R 1250 RT, R 1300 RT, K 1600 GT / GTL / B / Grand America, CE 04, C 400 GT, R 18 B / Transcontinental. App kết nối Bluetooth đọc thông số xe và chiếu bản đồ qua Wi-Fi sẵn của đồng hồ, điều khiển trực tiếp bằng núm xoay Wonder Wheel zin. Lưu ý: các dòng màn 6.5 inch như R 1250/1300 GS và S 1000 XR không thuộc nhóm 10.25 inch này. <a href="/bmw.html?lang=vi" data-intl-href="/bmw.html" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Xem hướng dẫn chi tiết BMW 10.25": ghép đôi, núm Wonder Wheel, gỡ rối →</a></p></details>
       <details><summary>App có những ngôn ngữ nào?</summary><p>16 ngôn ngữ trong app: Tiếng Việt, Anh, Ý, Pháp, Đức, Tây Ban Nha, Indonesia, Bồ Đào Nha (Brazil), Hungary, Thái, Mã Lai, Nhật, Hàn, Trung (giản thể &amp; phồn thể), Thổ Nhĩ Kỳ và Ba Lan — đổi ngay trong Cài đặt. Chữ trên đồng hồ và giọng đọc dẫn đường tự đổi theo.</p></details>
       <details><summary>TMAX, Tracer 9 GT / GT+ khác XMAX ở đâu?</summary><p>XMAX, NMAX, MT-07, MT-09, R9 nhận bản đồ qua Bluetooth (vài khung mỗi giây, không cần thiết bị phụ cho bản đồ full và Android Auto; riêng Apple CarPlay trên iPhone cần mang theo nguồn phát Wi-Fi 5 GHz). TMAX 560 và Tracer 9 GT / GT+ có sẵn Wi-Fi 5 GHz và USB trên đồng hồ nên chạy mượt tới 30 khung mỗi giây, kể cả Apple CarPlay không dây trực tiếp không cần thiết bị phụ, trong khi điện thoại vẫn dùng 4G / 5G bình thường. Lưu ý: bản Tracer 9 thường không có kênh truyền hình ảnh hay Wi-Fi nên không dùng được. <a href="/tmax-tracer.html?lang=vi" data-intl-href="/tmax-tracer.html" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Xem hướng dẫn chi tiết TMAX / Tracer: cài app, kết nối lần đầu, phím, gỡ rối →</a></p></details>
@@ -1669,7 +1699,7 @@ footer .legal{max-width:580px}
         <li><span>Nếu máy hỏi, cho phép <b>"Cài ứng dụng không rõ nguồn"</b> cho trình duyệt (Chrome…).</span></li>
         <li><span>Nếu vẫn hiện cảnh báo của Play Protect: bấm <b>Thêm chi tiết</b> → <b>Vẫn cài đặt</b>.</span></li>
         <li><span>Mở NConnect, cấp quyền theo hướng dẫn lần đầu, gỡ hoặc tắt Y-Connect. Về sau app tự báo khi có bản mới.</span></li>
-        <li><span><b>Tuỳ chọn Google Play Store (Thử nghiệm):</b> nếu muốn cài qua CH Play, hãy gửi Gmail đăng ký trước tại <a href="https://forms.gle/tAStxTaEujLNYeR76" target="_blank" rel="noopener">Form đăng ký thử nghiệm ›</a>, sau khi được thêm thì tham gia tại <a href="https://play.google.com/apps/testing/vn.tftlink.store" target="_blank" rel="noopener">Google Play Testing ›</a> (lưu ý: bản này bị cắt giảm nhiều tính năng theo quy định Google; bản APK trên web vẫn là bản đầy đủ nhất).</span></li>
+        <li><span><b>Tuỳ chọn Google Play Store:</b> muốn cài nhanh từ CH Play không cần tắt Play Protect, tải trực tiếp tại <a href="https://play.google.com/store/apps/details?id=vn.tftlink.store" target="_blank" rel="noopener">Google Play Store ›</a> (lưu ý: bản APK trên web vẫn có đầy đủ tính năng nhất).</span></li>
       </ol>
     </div>
     <div id="dlIos" hidden>
@@ -1677,9 +1707,9 @@ footer .legal{max-width:580px}
         <li class="key"><span>NConnect cho iPhone <b>chưa có trên App Store</b>, chọn 1 trong 2 cách cài file IPA:
           <span class="way-line vi-only"><b>Cách 1, miễn phí:</b> cài qua máy tính bằng Sideloadly, cứ 7 ngày phải cài lại 1 lần. <a href="https://www.youtube.com/watch?v=r5UW4oY0Sx4" target="_blank" rel="noopener">Xem video cài qua máy tính ›</a> · <a href="https://www.youtube.com/watch?v=_mALij9UEjk" target="_blank" rel="noopener">Video hướng dẫn cài IPA (EN) ›</a></span>
           <span class="way-line vi-only"><b>Cách 2, 69.000đ một năm:</b> dùng chứng chỉ trả phí, cài trực tiếp trên điện thoại, không cần máy tính. <a href="https://www.youtube.com/watch?v=2IMK44rT-Lg" target="_blank" rel="noopener">Xem video cài trực tiếp trên điện thoại ›</a></span>
-          <span class="way-line intl-only" hidden><b>Option 1 (Free · PC / Mac — Sideloadly):</b> install in 3 min via USB (<a href="https://sideloadly.io/" target="_blank" rel="noopener">sideloadly.io</a>). <a href="https://www.youtube.com/watch?v=_mALij9UEjk" target="_blank" rel="noopener">Watch video guide (EN) ›</a></span>
+          <span class="way-line intl-only" hidden><b>Option 1 (Free · PC / Mac — Sideloadly):</b> install in 3 min via USB (<a href="https://sideloadly.io/" target="_blank" rel="noopener">sideloadly.io</a>). <a href="https://www.youtube.com/watch?v=_mALij9UEjk" data-th-href="https://www.facebook.com/reel/4201088856859092" target="_blank" rel="noopener">Watch video guide (EN) ›</a></span>
           <span class="way-line intl-only" hidden><b>Option 2 (Free · Refresh on iPhone — SideStore):</b> one-time PC setup, then refresh over Wi-Fi with no computer. <a href="https://docs.sidestore.io/docs/installation/prerequisites" target="_blank" rel="noopener">Official guide ›</a> · <a href="https://www.youtube.com/watch?v=OZ_Hy9HyhIs" target="_blank" rel="noopener">Watch video (EN) ›</a></span>
-          <span class="way-line intl-only" hidden><b>Option 3 (No PC · 1 Year — Signulous / AltStore):</b> <a href="/ios-install.html" target="_blank" rel="noopener">Open full step-by-step iPhone IPA guide &amp; videos (EN) ›</a></span></span></li>
+          <span class="way-line intl-only" hidden><b>Option 3 (No PC · 1 Year — Signulous / AltStore):</b> <a href="/ios-install.html" data-th-href="/ios-install.html?lang=th" target="_blank" rel="noopener">Open full step-by-step iPhone IPA guide &amp; videos (EN) ›</a></span></span></li>
         <li><span>Bấm <b>Tải IPA</b> bên dưới (Cách 1 nên tải trên máy tính, hoặc lưu vào app Tệp).</span></li>
         <li><span>Cách 1, cài xong: <b>Cài đặt → Cài đặt chung → Quản lý VPN &amp; thiết bị</b> → chọn Apple ID của bạn → <b>Tin cậy</b>.</span></li>
         <li><span>Cách 1, iOS 16 trở lên: <b>Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển</b> → bật, máy khởi động lại.</span></li>
@@ -1694,18 +1724,13 @@ footer .legal{max-width:580px}
 <div class="modal" id="playModal" role="dialog" aria-modal="true" aria-labelledby="playTitle">
   <div class="box">
     <button class="close" id="playClose" aria-label="Đóng">×</button>
-    <h3 id="playTitle">Google Play Store (Thử nghiệm)</h3>
-    <p class="sub">Ứng dụng đang ở giai đoạn thử nghiệm trên CH Play. Cần đăng ký làm người thử nghiệm trước rồi mới tải được.</p>
+    <h3 id="playTitle">Google Play Store</h3>
+    <p class="sub">NConnect đã chính thức phát hành công khai trên CH Play — cài trực tiếp trong 1 chạm, không cần tắt Play Protect.</p>
     <ol>
-      <li class="key"><span><b>Bước 1 — Gửi Gmail đăng ký:</b> bấm nút màu xanh dương bên dưới và điền đúng Gmail đang đăng nhập CH Play trên điện thoại (khoảng 15 giây). Gmail sẽ được thêm vào danh sách thử nghiệm trong vòng 24 giờ.</span></li>
-      <li><span><b>Bước 2 — Xác nhận tham gia:</b> sau khi Gmail được thêm, bấm nút màu xanh lá, đăng nhập đúng Gmail đã gửi rồi bấm "Trở thành người thử nghiệm" (Become a tester).</span></li>
-      <li><span><b>Bước 3 — Tải app từ CH Play:</b> bấm nút tải trên CH Play bên dưới (hoặc mở ứng dụng CH Play bằng đúng Gmail vừa đăng ký).</span></li>
-      <li><span><b>Lưu ý về tính năng &amp; cập nhật:</b> phiên bản trên Google Play Store bị <b>cắt giảm nhiều tính năng</b> do quy định của Google và có thể còn lỗi chậm được sửa vì Google duyệt cập nhật chậm. Nếu gặp lỗi hoặc muốn trải nghiệm đủ 100% tính năng và nhận bản sửa lỗi nhanh nhất, hãy chọn tải <b>bản APK gốc</b> từ trang web.</span></li>
-      <li><span>Nếu Google Play báo tài khoản chưa có quyền truy cập thử nghiệm, hãy gửi Gmail của bạn vào <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord NConnect</a> hoặc <a href="https://www.facebook.com/groups/nconnectapp/" target="_blank" rel="noopener">Nhóm Facebook</a> để được thêm vào danh sách thử nghiệm.</span></li>
+      <li class="key"><span><b>Cài nhanh &amp; tự động cập nhật qua CH Play:</b> đầy đủ bản đồ dẫn đường, Android Auto, đồng hồ thể thao, cảnh báo tốc độ / camera, OBD-II, TPMS BLE và 25+ hãng xe TFT.</span></li>
+      <li><span><b>So với bản APK đầy đủ trên web:</b> do quy định của Google Play, bản CH Play không có một số tính năng nâng cao (Waze/Maps trực tiếp, quản lý cuộc gọi, tự kết nối nền khi tắt màn hình, nạp giao diện Zontes 368G) và duyệt bản cập nhật chậm hơn. Muốn đủ 100% tính năng và cập nhật sớm nhất, hãy chọn bản APK gốc bên dưới.</span></li>
     </ol>
-    <a class="btn go" id="playForm" href="https://forms.gle/tAStxTaEujLNYeR76" target="_blank" rel="noopener" style="background:#2563eb;color:#fff;margin-bottom:10px">Bước 1: Gửi Gmail đăng ký thử nghiệm (15 giây) ›</a>
-    <a class="btn go" id="playGo" href="https://play.google.com/apps/testing/vn.tftlink.store" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;margin-bottom:10px">Bước 2: Xác nhận tham gia thử nghiệm trên web ›</a>
-    <a class="btn btn-ghost go" id="playStoreGo" href="https://play.google.com/store/apps/details?id=vn.tftlink.store" target="_blank" rel="noopener" style="border-color:rgba(74,222,128,.55);margin-bottom:10px">Bước 3: Tải trực tiếp trên CH Play (Android) ›</a>
+    <a class="btn go" id="playStoreGo" href="https://play.google.com/store/apps/details?id=vn.tftlink.store" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;margin-bottom:10px">Tải trên Google Play Store ›</a>
     <a class="btn btn-red go" id="playSwitchApk" href="https://github.com/dmina97-cpu/nconnect-releases/releases/download/v0.14.3/NConnect-0.14.3.apk">Tải APK đầy đủ (Khuyên dùng)</a>
   </div>
 </div>

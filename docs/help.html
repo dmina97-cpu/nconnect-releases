@@ -4,110 +4,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trợ giúp &amp; Hỗ trợ · NConnect</title>
-<meta name="description" content="Hướng dẫn kết nối nhanh, chế độ Demo mô phỏng, Android Auto và liên hệ hỗ trợ kỹ thuật NConnect.">
+<title>Hướng dẫn sử dụng &amp; Trợ giúp NConnect 1.0</title>
+<meta name="description" content="Hướng dẫn sử dụng NConnect 1.0 chuẩn theo giao diện mới (5 tab, 8 mục Cài đặt), hướng dẫn từng dòng xe Yamaha, BMW, Zontes, Suzuki, Ducati, CFMOTO, Android Auto, Apple CarPlay và hỗ trợ kỹ thuật.">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09090c;--card:#15151b;--line:#2a2a34;--text:#f4f4f6;--sub:#a0a0ad;--red:#ef3340;color-scheme:dark}
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--amber:#f59e0b;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--red)}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
-nav{display:flex;align-items:center;gap:10px;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:auto;color:var(--text);text-decoration:none}
-.brand img{width:30px;height:30px;border-radius:8px}
-.lang{font-size:13px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-decoration:none}
-h1{font-size:clamp(28px,6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:18px 0 8px}
-.date{color:var(--sub);font-size:14px;margin-bottom:22px}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
-h2{font-size:18px;font-weight:700;margin-bottom:6px}
-p,li{color:var(--sub);font-size:15px}
-ul,ol{padding-left:20px;margin-top:6px}
-li{margin-bottom:4px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 72px}
+nav{display:flex;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-right:auto;color:var(--text);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-size:13px;font-weight:700;color:var(--text);border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;text-decoration:none}
+.lang:hover{border-color:var(--blue);text-decoration:none}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5.5vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:4px 0 8px}
+.date{color:var(--sub);font-size:15px;margin-bottom:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+h2{font-size:19px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
+h3{font-size:15.5px;font-weight:700;margin:14px 0 6px;color:var(--text)}
+p,li{color:var(--sub);font-size:14.5px}
+p+p{margin-top:8px}
+ul,ol{padding-left:20px;margin-top:8px}
+li{margin-bottom:5px}
 b{color:var(--text);font-weight:600}
-hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+@media(max-width:620px){.grid-2{grid-template-columns:1fr}}
+.tile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:14.5px;margin-bottom:3px}
+.tile span{font-size:13px;color:var(--sub);display:block;line-height:1.45}
+.glink{display:block;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);text-decoration:none;transition:.15s}
+.glink:hover{border-color:var(--blue);text-decoration:none;transform:translateY(-1px)}
+.glink b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
+.glink span{display:block;font-size:12.5px;color:var(--sub);line-height:1.4}
+.shots{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px}
+.shot{flex:0 1 220px;text-align:center}
+.shot img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.shot figcaption{font-size:12.5px;color:var(--sub);margin-top:6px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.1),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.38);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="./"><img src="assets/logo.webp" alt="">NConnect</a><a class="lang" href="#en">EN</a></nav>
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <a class="lang" href="./">← Trang chủ</a>
+  <a class="lang" href="#en">English</a>
+</nav>
 
-<h1>Trợ giúp &amp; Hỗ trợ</h1>
-<p class="date">Hỗ trợ kỹ thuật chính thức cho NConnect</p>
+<div class="eyebrow">Hướng dẫn chuẩn NConnect 1.0</div>
+<h1>Hướng dẫn sử dụng &amp; Trợ giúp</h1>
+<p class="date">Cập nhật theo giao diện NConnect 1.0 (5 tab đáy · 8 mục Cài đặt · 100+ dòng xe Android &amp; iPhone)</p>
 
 <section>
-<h2>Trải nghiệm không cần xe (Chế độ Demo)</h2>
-<p>Tại Trang chủ, chọn <b>Bật chế độ Demo</b> để xem trước trực tiếp màn hình đồng hồ mô phỏng, bản đồ, dẫn đường và thử các phím cùm tay lái ảo ngay trên điện thoại.</p>
+<h2>1. Làm quen giao diện NConnect 1.0 (bấm gì, cài gì ở đâu)</h2>
+<p>Từ bản <b>NConnect 1.0</b>, toàn bộ ứng dụng được tổ chức gọn thành <b>5 tab ở thanh dưới cùng</b> và <b>8 mục Cài đặt</b> kèm thanh tìm kiếm nhanh ở đầu trang Cài đặt:</p>
+<div class="grid-2">
+  <div class="tile"><b>Tab 1 · Trang chủ</b><span>Thẻ xe đang chọn (ảnh nền, tên xe), nút <b>Kết nối với xe</b>, bật/tắt nhanh <b>Android Auto / CarPlay</b>, trạng thái kết nối, Chế độ Demo và phím mũi tên điều khiển nhanh.</span></div>
+  <div class="tile"><b>Tab 2 · Dẫn đường</b><span>Tìm điểm đến, chọn tuyến đường tránh trạm thu phí/cao tốc, quản lý <b>Yêu thích</b> (Nhà, Cơ quan), tìm <b>Cây xăng gần đây</b> và nhập/xuất tuyến <b>GPX / KML</b>.</span></div>
+  <div class="tile"><b>Tab 3 · Xe</b><span><b>Gara nhiều xe</b> (thêm/đổi nhiều xe trong cùng app), ODO, lịch bảo dưỡng (nhớt, lọc, lốp), mức xăng còn đi, nhật ký chuyến đi theo từng xe và chia sẻ ảnh/video chuyến đi.</span></div>
+  <div class="tile"><b>Tab 4 · Nhóm</b><span><b>Chat cộng đồng toàn cầu</b> (tự dịch ngôn ngữ, nhãn dán, thả cảm xúc), <b>Bộ đàm PTT</b>, <b>Đi đoàn &amp; Hẹn cà phê</b> và <b>Bảng xếp hạng cùng dòng xe</b>.</span></div>
+</div>
+
+<h3>8 mục trong tab Cài đặt (có thanh Tìm kiếm ở trên cùng)</h3>
+<div class="grid-2">
+  <div class="tile"><b>1. Xe và kết nối</b><span>Chọn dòng xe (24+ hãng, 100+ mẫu xe), Gara nhiều xe, tự động kết nối khi lại gần xe, kết nối TPMS / OBD-II / ActionCam / Đồng hồ thông minh.</span></div>
+  <div class="tile"><b>2. Màn hình trên xe</b><span>Chọn các màn hình hiển thị trên đồng hồ xe (Bản đồ, Đồng hồ tốc độ, Đường đua, Nhạc, Thông báo, Camera, Ảnh), bố cục hiển thị và ẩn/hiện tốc độ.</span></div>
+  <div class="tile"><b>3. Bản đồ trên xe</b><span>Chọn kiểu bản đồ (<b>NConnect / Android Auto / Apple CarPlay</b> / vệ tinh / 3D), phóng to/thu nhỏ, giao diện Android Auto chữ lớn, vị trí thanh Dock trái/phải.</span></div>
+  <div class="tile"><b>4. Dẫn đường</b><span>Chọn bộ định tuyến, tránh cao tốc/phà/đường thu phí, giọng đọc chỉ đường và công tắc tắt riêng giọng đọc Android Auto (vẫn giữ nhạc).</span></div>
+  <div class="tile"><b>5. Cảnh báo</b><span>Giới hạn tốc độ, cảnh báo camera phạt nguội, đơn vị áp suất lốp (<b>bar / PSI / kPa</b>) và bật/tắt ghi nhận vi phạm trong lịch sử chuyến đi.</span></div>
+  <div class="tile"><b>6. Thông báo, nhạc</b><span>Chọn ứng dụng được hiện tin nhắn trên đồng hồ (Zalo, Messenger, WhatsApp, SMS…), đọc tên bài hát (Spotify, YouTube Music) và cuộc gọi đến.</span></div>
+  <div class="tile"><b>7. Nút điều khiển</b><span>Đảo chiều Lên/Xuống, chế độ bấm đúp đổi màn, học nút <b>Remote Bluetooth gắn tay lái</b>, phím tai nghe và điều khiển từ đồng hồ thông minh.</span></div>
+  <div class="tile"><b>8. Ứng dụng, trợ giúp</b><span>Chọn <b>23 ngôn ngữ</b>, bật Chế độ Demo, sao lưu/khôi phục dữ liệu, <b>Gửi báo cáo lỗi</b> (nhận mã 8 ký tự gửi kỹ thuật) và mục <b>Về NConnect</b>.</span></div>
+</div>
+
+<div class="shots">
+  <figure class="shot"><img src="assets/app-v1-home.webp" alt="Giao diện Trang chủ NConnect 1.0" loading="lazy"><figcaption>Trang chủ NConnect 1.0 · chọn xe, kết nối và bật nhanh Android Auto / CarPlay.</figcaption></figure>
+  <figure class="shot"><img src="assets/app-v1-settings.webp" alt="8 mục Cài đặt NConnect 1.0" loading="lazy"><figcaption>8 mục Cài đặt trực quan kèm thanh tìm kiếm cài đặt ở trên cùng.</figcaption></figure>
+</div>
 </section>
 
 <section>
-<h2>Hướng dẫn kết nối nhanh</h2>
+<h2>2. Hướng dẫn chi tiết theo từng dòng xe &amp; tính năng</h2>
+<p>Chọn đúng dòng xe hoặc tính năng bạn đang dùng để xem từng bước ghép đôi, phim hướng dẫn và cách xử lý lỗi:</p>
+<div class="grid-3">
+  <a class="glink" href="yamaha.html"><b>Yamaha XMAX · NMAX · MT · R9</b><span>XMAX 300, NMAX 155, MT-07, MT-09, YZF-R9, R15, Ténéré 700, Tricity</span></a>
+  <a class="glink" href="tmax-tracer.html"><b>Yamaha TMAX 560 · Tracer 9</b><span>TMAX 560, Tracer 9 GT / GT+, Niken GT (Wi-Fi &amp; cáp USB, 30 fps)</span></a>
+  <a class="glink" href="nvx-aerox.html"><b>Yamaha NVX 155 · Aerox 155</b><span>Hướng dẫn kết nối Bluetooth, mũi tên dẫn đường &amp; thông số xe</span></a>
+  <a class="glink" href="bmw.html"><b>BMW Motorrad 10.25"</b><span>R 1300 RT, R 1250 RT, CE 04, K 1600, R 18, C 400 GT &amp; Wonder Wheel</span></a>
+  <a class="glink" href="zontes.html"><b>Zontes (368G · 703F · 350…)</b><span>Quét 2 mã QR, Studio &amp; Unlock 368G V1 miễn phí, phím SET/MOD</span></a>
+  <a class="glink" href="cfmoto.html"><b>CFMOTO (450 · 675 · 700 · 800)</b><span>450SR-S, 675NK/SR-R, 700MT, 800MT, 450MT, 500SR, 800NK</span></a>
+  <a class="glink" href="myspin.html"><b>Suzuki · Ducati · Kawasaki</b><span>GSX-S1000GT/GX, Multistrada V4, Ninja H2 SX (mySPIN + phím 4 hướng)</span></a>
+  <a class="glink" href="carbit.html"><b>QJMotor · Benelli · VOGE · KOVE…</b><span>Benelli TRK, VOGE DSX, KOVE, Morbidelli, Moto Morini, Brixton, ARIIC, WMoto</span></a>
+  <a class="glink" href="android-auto-carplay.html"><b>Android Auto &amp; Apple CarPlay</b><span>Cách bật trên màn hình zin, phím tay lái và danh sách xe hỗ trợ</span></a>
+  <a class="glink" href="ios-install.html"><b>Cài đặt trên iPhone (.ipa)</b><span>Hướng dẫn cài không cần jailbreak (Sideloadly, SideStore, Signulous)</span></a>
+  <a class="glink" href="carplay-5ghz.html"><b>Bộ phát Wi-Fi 5 GHz (ESP32-C5)</b><span>Tự làm bộ phát Wi-Fi 5 GHz cho CarPlay trên XMAX, NMAX, MT, R9</span></a>
+</div>
+</section>
+
+<section>
+<h2>3. Kết nối nhanh &amp; Chế độ Demo</h2>
 <ol>
-<li>Mở <b>Cài đặt → Xe và kết nối → Dòng xe</b> và chọn đúng mẫu xe của bạn.</li>
-<li>Cấp quyền <b>Bluetooth (Thiết bị ở gần)</b> và <b>Vị trí chính xác</b>.</li>
-<li>Đối với xe Bluetooth (Yamaha XMAX/NMAX/MT-09/R9/NVX V3): ghép nối Bluetooth với xe, sau đó bấm <b>Kết nối</b> trên Trang chủ.</li>
-<li>Đối với xe Wi-Fi đồng hồ (TMAX/Tracer 9 GT &amp; GT+/Zontes/CFMOTO/Benelli/QJMotor/Morbidelli/BMW): quét mã QR trên đồng hồ hoặc kết nối vào Wi-Fi đồng hồ theo hướng dẫn trong ứng dụng.</li>
+  <li><b>Chọn dòng xe:</b> vào <span class="path">Cài đặt › Xe và kết nối › Dòng xe</span> và chọn đúng mẫu xe của bạn.</li>
+  <li><b>Cấp đủ quyền:</b> cho phép <b>Bluetooth (Thiết bị ở gần)</b>, <b>Vị trí (Luôn cho phép)</b>, <b>Thông báo</b> (trên iPhone bật thêm <b>Mạng cục bộ</b>) và tắt tối ưu pin trên Android.</li>
+  <li><b>Tắt app chính hãng đang giữ kết nối:</b> buộc dừng Y-Connect, MyRide-Link, Zontes Smart, BMW Connected, SUZUKI mySPIN, CarbitLink… để đồng hồ không bị tranh kết nối.</li>
+  <li><b>Kết nối:</b> xe Bluetooth bấm <b>Kết nối với xe</b> sau khi ghép Bluetooth; xe Wi-Fi quét mã QR trên đồng hồ (nếu có 2 mã Android/iOS luôn quét <b>mã iOS</b>) rồi bấm <b>Kết nối với xe</b>.</li>
+  <li><b>Dùng thử không cần xe (Chế độ Demo):</b> ngay tại Trang chủ (hoặc <span class="path">Cài đặt › Ứng dụng, trợ giúp</span>), bật <b>Chế độ Demo</b> để xem trước màn đồng hồ, bản đồ và phím tay lái ảo ngay trên điện thoại.</li>
+</ol>
+<div class="tip"><b>Lưu ý quan trọng cho iPhone (CarPlay):</b> Nếu bạn dùng Apple CarPlay qua NConnect, hiện <b>chưa nên nâng cấp lên iOS 27.4</b> (bản 27.4 đang chặn CarPlay qua ứng dụng bên thứ ba; dẫn đường bản đồ NConnect tích hợp vẫn hoạt động bình thường). Nếu đang ở iOS 27.3 trở xuống, hãy giữ nguyên phiên bản đó.</div>
+</section>
+
+<section>
+<h2>4. Bật nhanh Android Auto™ (Android)</h2>
+<ol>
+  <li>Tại <b>Trang chủ</b> bấm ô <b>Android Auto</b> (hoặc vào <span class="path">Cài đặt › Bản đồ trên xe</span> chọn kiểu bản đồ <b>Android Auto</b>).</li>
+  <li>Mở ứng dụng Android Auto trên điện thoại › kéo xuống cuối chạm 10 lần vào mục <b>Phiên bản</b> để bật Chế độ nhà phát triển.</li>
+  <li>Chạm biểu tượng <b>⋮</b> góc trên phải › chọn <b>Bắt đầu máy chủ đầu thu (Start head unit server)</b>, sau đó quay lại NConnect và bấm <b>Kết nối với xe</b>.</li>
 </ol>
 </section>
 
 <section>
-<h2>Sử dụng tương thích Android Auto™</h2>
-<ol>
-<li>Chọn kiểu bản đồ <b>Android Auto</b> trong <b>Cài đặt → Bản đồ trên đồng hồ</b>.</li>
-<li>Mở ứng dụng Android Auto trên điện thoại → kéo xuống chạm 10 lần vào mục <b>Phiên bản</b> để bật Chế độ nhà phát triển.</li>
-<li>Chạm biểu tượng <b>⋮</b> góc trên phải → chọn <b>Khởi động máy chủ đầu phát (Start head unit server)</b>, sau đó quay lại NConnect và bấm <b>Kết nối</b>.</li>
-</ol>
-</section>
-
-<section>
-<h2>Liên hệ hỗ trợ kỹ thuật</h2>
-<p>Gặp sự cố kết nối? Hãy vào <b>Cài đặt → Hỗ trợ → Gửi báo cáo lỗi</b> hoặc liên hệ:</p>
+<h2>5. Liên hệ hỗ trợ kỹ thuật</h2>
+<p>Gặp sự cố kết nối hoặc cần kiểm tra log chi tiết? Vào <span class="path">Cài đặt › Ứng dụng, trợ giúp › Gửi báo cáo lỗi</span> để lấy mã 8 ký tự rồi gửi kèm ảnh/mô tả qua một trong các kênh sau:</p>
 <ul>
-<li>Email: <a href="mailto:support@nconnectapp.com">support@nconnectapp.com</a></li>
-<li>Discord cộng đồng: <a href="https://discord.gg/pXWQtGQHtd">discord.gg/pXWQtGQHtd</a></li>
-<li><a href="privacy.html">Chính sách quyền riêng tư</a> · <a href="terms.html">Điều khoản sử dụng</a></li>
+  <li>Email hỗ trợ: <a href="mailto:support@nconnectapp.com">support@nconnectapp.com</a></li>
+  <li>Discord cộng đồng (nhanh nhất): <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">discord.gg/pXWQtGQHtd</a></li>
+  <li>Nhóm Facebook: <a href="https://www.facebook.com/groups/nconnectcommunity" target="_blank" rel="noopener">NConnect - Community</a></li>
+  <li><a href="privacy.html">Chính sách quyền riêng tư</a> · <a href="terms.html">Điều khoản sử dụng</a></li>
 </ul>
 </section>
 
 <hr id="en">
 
-<h1>Help &amp; Support</h1>
-<p class="date">Official technical support for NConnect</p>
+<div class="eyebrow">NConnect 1.0 User Guide</div>
+<h1>Help &amp; User Guide</h1>
+<p class="date">Updated for the all-new NConnect 1.0 UI (5 bottom tabs · 8 Settings tiles · 100+ bikes on Android &amp; iPhone)</p>
 
 <section>
-<h2>Try Without a Motorcycle (Demo Mode)</h2>
-<p>On the Home screen, tap <b>Bật chế độ Demo</b> (Enable Demo Mode) to preview the live simulated TFT dashboard, navigation map, and virtual handlebar keys directly on your phone.</p>
+<h2>1. NConnect 1.0 Interface Map (Where Everything Lives)</h2>
+<p>NConnect 1.0 organizes every control into <b>5 bottom tabs</b> and <b>8 Settings tiles</b> with a built-in Settings search bar at the top:</p>
+<div class="grid-2">
+  <div class="tile"><b>Tab 1 · Home</b><span>Selected bike hero card, <b>Connect to bike</b> button, quick <b>Android Auto / CarPlay</b> toggles, live connection status, Demo Mode and on-screen arrow keypad.</span></div>
+  <div class="tile"><b>Tab 2 · Navigate</b><span>Destination search, toll/highway avoidance, <b>Favourites</b> (Home, Work), <b>Nearby fuel</b> and <b>GPX / KML</b> route import &amp; export.</span></div>
+  <div class="tile"><b>Tab 3 · Bike</b><span><b>My Garage (multi-bike)</b>, ODO, maintenance schedules (oil, filter, tyres), remaining fuel range, ride history filtered by bike and ride photo/video sharing.</span></div>
+  <div class="tile"><b>Tab 4 · Group</b><span><b>Global Community Chat</b> (live auto-translate, rider stickers, reactions), <b>PTT Intercom</b>, <b>Group Rides &amp; Coffee Meetups</b> and <b>Same-Bike Leaderboard</b>.</span></div>
+</div>
+
+<h3>8 Settings Tiles (with top Search bar)</h3>
+<div class="grid-2">
+  <div class="tile"><b>1. Bike and connection</b><span>Pick your motorcycle (24+ brands, 100+ models), My Garage, auto-connect, TPMS / OBD-II / Action Camera / Smartwatch pairing.</span></div>
+  <div class="tile"><b>2. Bike display</b><span>Choose dash pages (Map, Speedometer, Race Gauge, Music, Notifications, Camera, Photos), layout styles and hide/show speed readout.</span></div>
+  <div class="tile"><b>3. Map on the bike</b><span>Select map style (<b>NConnect / Android Auto / Apple CarPlay</b> / satellite / 3D), zoom level, large Android Auto UI and Left/Right app dock.</span></div>
+  <div class="tile"><b>4. Navigation</b><span>Routing engine, avoid tolls/motorways/ferries, voice guidance and voice-prompt-only mute for Android Auto (keeps music playing).</span></div>
+  <div class="tile"><b>5. Alerts</b><span>Speed limits, speed-camera warnings, TPMS pressure units (<b>bar / PSI / kPa</b>) and toggle for recording speeding alerts in ride logs.</span></div>
+  <div class="tile"><b>6. Notifications, music</b><span>Pick apps shown on the dash (WhatsApp, Messenger, Zalo, SMS…), now-playing info (Spotify, YouTube Music) and incoming caller banner.</span></div>
+  <div class="tile"><b>7. Controls</b><span>Swap Up/Down keys, double-tap screen switch, map a <b>handlebar Bluetooth remote</b>, helmet headset keys and smartwatch wrist controls.</span></div>
+  <div class="tile"><b>8. App and help</b><span><b>23 languages</b> (including Russian), Demo Mode, backup/restore, <b>Send bug report</b> (8-character log code) and <b>About NConnect</b>.</span></div>
+</div>
+
+<div class="shots">
+  <figure class="shot"><img src="assets/app-v1-home.webp" alt="NConnect 1.0 Home screen" loading="lazy"><figcaption>NConnect 1.0 Home · connect, switch bikes and launch Android Auto / CarPlay.</figcaption></figure>
+  <figure class="shot"><img src="assets/app-v1-settings.webp" alt="NConnect 1.0 8-tile Settings" loading="lazy"><figcaption>8-tile Settings with instant search across all preferences.</figcaption></figure>
+</div>
 </section>
 
 <section>
-<h2>Quick Setup</h2>
+<h2>2. Step-by-Step Guides by Bike &amp; Feature</h2>
+<div class="grid-3">
+  <a class="glink" href="yamaha.html?lang=en"><b>Yamaha XMAX · NMAX · MT · R9</b><span>XMAX 300, NMAX 155, MT-07, MT-09, YZF-R9, R15, Ténéré 700, Tricity</span></a>
+  <a class="glink" href="tmax-tracer.html?lang=en"><b>Yamaha TMAX 560 · Tracer 9</b><span>TMAX 560, Tracer 9 GT / GT+, Niken GT (Wi-Fi &amp; USB cable, 30 fps)</span></a>
+  <a class="glink" href="nvx-aerox.html?lang=en"><b>Yamaha NVX 155 · Aerox 155</b><span>Bluetooth setup, turn-by-turn arrows &amp; bike telemetry</span></a>
+  <a class="glink" href="bmw.html?lang=en"><b>BMW Motorrad 10.25"</b><span>R 1300 RT, R 1250 RT, CE 04, K 1600, R 18, C 400 GT &amp; Wonder Wheel</span></a>
+  <a class="glink" href="zontes.html?lang=en"><b>Zontes (368G · 703F · 350…)</b><span>Map &amp; Control QR codes, free 368G V1 Bike Unlock &amp; SET/MOD keys</span></a>
+  <a class="glink" href="cfmoto.html?lang=en"><b>CFMOTO (450 · 675 · 700 · 800)</b><span>450SR-S, 675NK/SR-R, 700MT, 800MT, 450MT, 500SR, 800NK</span></a>
+  <a class="glink" href="myspin.html?lang=en"><b>Suzuki · Ducati · Kawasaki</b><span>GSX-S1000GT/GX, Multistrada V4, Ninja H2 SX (mySPIN + 4-way controls)</span></a>
+  <a class="glink" href="carbit.html?lang=en"><b>QJMotor · Benelli · VOGE · KOVE…</b><span>Benelli TRK, VOGE DSX, KOVE, Morbidelli, Moto Morini, Brixton, ARIIC, WMoto</span></a>
+  <a class="glink" href="android-auto-carplay.html?lang=en"><b>Android Auto &amp; Apple CarPlay</b><span>Setup, handlebar controls and supported bike table</span></a>
+  <a class="glink" href="ios-install.html"><b>iPhone Installation (.ipa)</b><span>No-jailbreak guides with videos (Sideloadly, SideStore, Signulous)</span></a>
+  <a class="glink" href="carplay-5ghz.html?lang=en"><b>5 GHz Wi-Fi Dongle (ESP32-C5)</b><span>DIY 5 GHz Wi-Fi module for wireless CarPlay on XMAX, NMAX, MT, R9</span></a>
+</div>
+</section>
+
+<section>
+<h2>3. Quick Setup &amp; Demo Mode</h2>
 <ol>
-<li>Open <b>Settings → Bike &amp; Connection → Bike Model</b> and select your motorcycle.</li>
-<li>Grant <b>Bluetooth (Nearby Devices)</b> and <b>Precise Location</b> permissions.</li>
-<li>For Bluetooth motorcycles: pair your phone with the bike over Bluetooth, then tap <b>Connect</b> on Home.</li>
-<li>For dashboard Wi-Fi motorcycles: scan the pairing QR code on the cluster or join the cluster's local Wi-Fi as guided in-app.</li>
+  <li><b>Pick your bike:</b> open <span class="path">Settings › Bike and connection › Bike model</span> and select your motorcycle.</li>
+  <li><b>Grant permissions:</b> allow <b>Bluetooth (Nearby devices)</b>, <b>Location (Always)</b>, <b>Notifications</b> (plus <b>Local Network</b> on iPhone) and disable battery optimisation on Android.</li>
+  <li><b>Force-stop the stock OEM app:</b> close Y-Connect, MyRide-Link, Zontes Smart, BMW Connected, SUZUKI mySPIN or CarbitLink so the dash accepts NConnect.</li>
+  <li><b>Connect:</b> pair Bluetooth for Bluetooth bikes, or scan the dash QR code (always scan the <b>iOS QR</b> if both Android &amp; iOS codes appear) and tap <b>Connect to bike</b>.</li>
+  <li><b>Try without a bike (Demo Mode):</b> toggle <b>Demo Mode</b> on Home (or under <span class="path">Settings › App and help</span>) to preview the live simulated TFT dash and virtual handlebar keys on your phone.</li>
+</ol>
+<div class="tip"><b>Important iPhone CarPlay notice (iOS 27.4):</b> If you rely on Apple CarPlay via NConnect, please <b>hold off on updating to iOS 27.4</b> (iOS 27.4 blocks wireless CarPlay through third-party apps; NConnect's built-in navigation maps still work normally). Stay on iOS 27.3 or earlier if you need CarPlay.</div>
+</section>
+
+<section>
+<h2>4. Quick Android Auto™ Setup (Android)</h2>
+<ol>
+  <li>Tap the <b>Android Auto</b> tile on <b>Home</b> (or select <b>Android Auto</b> under <span class="path">Settings › Map on the bike</span>).</li>
+  <li>Open Android Auto settings on your phone, scroll to the bottom and tap <b>Version</b> 10 times to unlock Developer Settings.</li>
+  <li>Tap the top-right <b>⋮</b> menu › <b>Start head unit server</b>, then return to NConnect and tap <b>Connect to bike</b>.</li>
 </ol>
 </section>
 
 <section>
-<h2>Android Auto™ Compatibility</h2>
-<ol>
-<li>Select <b>Android Auto</b> under <b>Settings → Map on dashboard</b>.</li>
-<li>Open Android Auto settings on your phone, tap <b>Version</b> 10 times to enable Developer Settings.</li>
-<li>Tap the top-right <b>⋮</b> menu → <b>Start head unit server</b>, then return to NConnect and tap <b>Connect</b>.</li>
-</ol>
-</section>
-
-<section>
-<h2>Contact Technical Support</h2>
-<p>Having trouble connecting? Use <b>Settings → Support → Send bug report</b> in the app, or reach us at:</p>
+<h2>5. Contact Technical Support</h2>
+<p>Having trouble connecting? Open <span class="path">Settings › App and help › Send bug report</span> inside NConnect, copy the 8-character code and share it with us:</p>
 <ul>
-<li>Email: <a href="mailto:support@nconnectapp.com">support@nconnectapp.com</a></li>
-<li>Community Discord: <a href="https://discord.gg/pXWQtGQHtd">discord.gg/pXWQtGQHtd</a></li>
-<li><a href="privacy.html#en">Privacy Policy</a> · <a href="terms.html#en">Terms of Use</a></li>
+  <li>Email: <a href="mailto:support@nconnectapp.com">support@nconnectapp.com</a></li>
+  <li>Community Discord (fastest): <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">discord.gg/pXWQtGQHtd</a></li>
+  <li>Facebook Group: <a href="https://www.facebook.com/groups/nconnectcommunity" target="_blank" rel="noopener">NConnect - Community</a></li>
+  <li><a href="privacy.html#en">Privacy Policy</a> · <a href="terms.html#en">Terms of Use</a></li>
 </ul>
 </section>
 </div>

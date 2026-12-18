@@ -65,7 +65,7 @@ table.keys td{color:#d8dce8}
 .footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
 [data-l]{display:none}
 html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="fr"] [data-l="fr"]{display:block}
-h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}</style>
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--sub,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 18px}.shots .shot{flex:1 1 220px;margin:0}</style>
 <script>
 (function(){var q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=["vi","en","fr"].indexOf(q)>=0?q:(n==="vi"||n==="fr"?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
 </script>
@@ -81,8 +81,13 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 <div data-l="vi">
   <div class="eyebrow">Hướng dẫn · BMW Motorrad 10.25"</div>
   <h1>Dùng NConnect trên màn hình BMW Motorrad 10.25"</h1>
-  <p class="lead">Từ lần ghép đôi đầu tiên đến từng thao tác trên núm Wonder&nbsp;Wheel, cho cả Android và iPhone. Áp dụng cho xe BMW có màn hình TFT 10.25" <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, C&nbsp;400&nbsp;GT…).</p>
+  <p class="lead">Từ lần ghép đôi đầu tiên đến từng thao tác trên núm Wonder&nbsp;Wheel, cho cả Android và iPhone. Áp dụng cho xe BMW có màn hình TFT 10.25" <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, R&nbsp;18, C&nbsp;400&nbsp;GT…).</p>
   <div class="toc"><a href="#vi-1">1. Chuẩn bị</a><a href="#vi-2">2. Lần đầu</a><a href="#vi-3">3. Mỗi lần đi</a><a href="#vi-4">4. Núm Wonder&nbsp;Wheel</a><a href="#vi-5">5. Màn hình xe</a><a href="#vi-6">6. Android&nbsp;Auto · CarPlay</a><a href="#vi-7">7. Gỡ rối</a></div>
+  <div class="shots" data-real-gallery="1">
+    <figure class="shot"><img src="assets/real-bmw-rt-carplay.webp" alt="BMW R 1250 / R 1300 RT 10.25 inch chạy Apple CarPlay qua NConnect" loading="lazy"><figcaption>BMW R 1250 / R 1300 RT · Apple CarPlay trực tiếp trên màn zin 10.25".</figcaption></figure>
+    <figure class="shot"><img src="assets/real-bmw-r18-carplay.webp" alt="BMW R 18 Transcontinental 10.25 inch chạy Apple CarPlay" loading="lazy"><figcaption>BMW R 18 Transcontinental · Apple CarPlay trên màn 10.25".</figcaption></figure>
+    <figure class="shot"><img src="assets/real-bmw-ce04-ev.webp" alt="BMW CE 04 10.25 inch hiển thị bản đồ và thông số xe điện" loading="lazy"><figcaption>BMW CE 04 (xe điện) · Bản đồ NConnect và thông số xe.</figcaption></figure>
+  </div>
 
   <section class="box" id="vi-1">
     <h2>1. Cần chuẩn bị</h2>
@@ -154,7 +159,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
     <h2>6. Android&nbsp;Auto và Apple&nbsp;CarPlay trên màn BMW</h2>
     <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
     <ol class="steps">
-      <li>Trong NConnect, chọn kiểu bản đồ <b>Android&nbsp;Auto</b> ở Cài đặt › Bản đồ trên đồng hồ.</li>
+      <li>Trong NConnect, chọn kiểu bản đồ <b>Android&nbsp;Auto</b> ở Cài đặt › Bản đồ trên xe.</li>
       <li>Bật <b>Quyền truy cập thông báo</b> cho Android&nbsp;Auto (thiếu quyền này Android&nbsp;Auto sẽ tự ngắt trên xe BMW). Thẻ BMW có nút mở thẳng trang này.</li>
       <li>Trong app Android&nbsp;Auto, menu 3 chấm, bật <b>Start head unit server</b>.</li>
     </ol>
@@ -165,7 +170,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <tr><td>Giữ gạt phải</td><td>Bật zoom bản đồ, lăn để phóng to / thu nhỏ; giữ lần nữa để tắt (10&nbsp;giây không bấm tự tắt).</td></tr>
       <tr><td>Giữ gạt trái</td><td>Menu NConnect: bài đang phát, Trợ lý Google, camera, đổi kiểu bản đồ, chuyển sang màn Xe BMW…</td></tr>
     </tbody></table>
-    <p>Trên màn rộng có thêm 2 tuỳ chọn ở Cài đặt › Bản đồ trên đồng hồ › Nâng cao: <b>Giao diện Android&nbsp;Auto chữ lớn</b> và <b>Mở thẳng bản đồ toàn màn hình</b>.</p>
+    <p>Trên màn rộng có thêm 2 tuỳ chọn ở Cài đặt › Bản đồ trên xe › Nâng cao: <b>Giao diện Android&nbsp;Auto chữ lớn</b> và <b>Mở thẳng bản đồ toàn màn hình</b>.</p>
     <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
     <p>Chọn kiểu bản đồ <b>Apple&nbsp;CarPlay</b> trong NConnect. Hình CarPlay tự khớp tỉ lệ màn siêu rộng, cả khi màn xe chia đôi.</p>
     <table class="keys"><thead><tr><th>Núm</th><th>Trong CarPlay</th></tr></thead><tbody>
@@ -190,7 +195,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <p>Núm chỉ điều khiển khi màn hình xe đang hiện màn của NConnect (đã chọn Navigation). Ở các mục khác của BMW, núm vẫn điều khiển đồng hồ như bình thường.</p></details>
     <details><summary>Android&nbsp;Auto bị văng trên xe</summary>
       <p>Bật Quyền truy cập thông báo cho Android&nbsp;Auto và bật Start head unit server (mục 6).</p></details>
-    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Hỗ trợ › <b>Gửi báo cáo lỗi</b>, rồi báo mã báo cáo cho nhóm hỗ trợ trên <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> hoặc nhóm Zalo.</p>
+    <p style="margin-top:12px">Vẫn chưa được? Trong NConnect vào Cài đặt › Ứng dụng, trợ giúp › <b>Gửi báo cáo lỗi</b>, rồi báo mã báo cáo cho nhóm hỗ trợ trên <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a> hoặc nhóm Zalo.</p>
   </section>
 </div>
 
@@ -198,8 +203,13 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 <div data-l="en">
   <div class="eyebrow">Guide · BMW Motorrad 10.25"</div>
   <h1>Using NConnect on the BMW Motorrad 10.25" display</h1>
-  <p class="lead">From the first pairing to every move of the Wonder&nbsp;Wheel, on Android and iPhone. For BMW bikes with the 10.25" TFT display <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, C&nbsp;400&nbsp;GT…).</p>
+  <p class="lead">From the first pairing to every move of the Wonder&nbsp;Wheel, on Android and iPhone. For BMW bikes with the 10.25" TFT display <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, R&nbsp;18, C&nbsp;400&nbsp;GT…).</p>
   <div class="toc"><a href="#en-1">1. Before you start</a><a href="#en-2">2. First time</a><a href="#en-3">3. Every ride</a><a href="#en-4">4. Wonder&nbsp;Wheel</a><a href="#en-5">5. Bike screen</a><a href="#en-6">6. Android&nbsp;Auto · CarPlay</a><a href="#en-7">7. Troubleshooting</a></div>
+  <div class="shots" data-real-gallery="1">
+    <figure class="shot"><img src="assets/real-bmw-rt-carplay.webp" alt="BMW R 1250 / R 1300 RT 10.25 inch running Apple CarPlay via NConnect" loading="lazy"><figcaption>BMW R 1250 / R 1300 RT · Wireless Apple CarPlay right on the 10.25" TFT.</figcaption></figure>
+    <figure class="shot"><img src="assets/real-bmw-r18-carplay.webp" alt="BMW R 18 Transcontinental 10.25 inch running Apple CarPlay" loading="lazy"><figcaption>BMW R 18 Transcontinental · Apple CarPlay on the 10.25" screen.</figcaption></figure>
+    <figure class="shot"><img src="assets/real-bmw-ce04-ev.webp" alt="BMW CE 04 10.25 inch electric scooter with NConnect map" loading="lazy"><figcaption>BMW CE 04 (electric) · NConnect map and live telemetry.</figcaption></figure>
+  </div>
 
   <section class="box" id="en-1">
     <h2>1. Before you start</h2>
@@ -271,7 +281,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
     <h2>6. Android&nbsp;Auto and Apple&nbsp;CarPlay on the BMW display</h2>
     <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
     <ol class="steps">
-      <li>In NConnect choose the <b>Android&nbsp;Auto</b> map style under Settings › Map on the dash.</li>
+      <li>In NConnect choose the <b>Android&nbsp;Auto</b> map style under Settings › Map on the bike.</li>
       <li>Turn on <b>Notification access</b> for Android&nbsp;Auto (without it Android&nbsp;Auto drops out on the BMW). The BMW card has a button for it.</li>
       <li>In the Android&nbsp;Auto app, three-dot menu, turn on <b>Start head unit server</b>.</li>
     </ol>
@@ -282,7 +292,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <tr><td>Hold right</td><td>Map zoom on, roll to zoom; hold again to turn off (off by itself after 10&nbsp;seconds).</td></tr>
       <tr><td>Hold left</td><td>NConnect menu: now playing, Google Assistant, camera, map style, BMW bike screen…</td></tr>
     </tbody></table>
-    <p>Wide displays also get 2 options under Settings › Map on the dash › Advanced: <b>Large Android&nbsp;Auto UI</b> and <b>Open full-screen map at start</b>.</p>
+    <p>Wide displays also get 2 options under Settings › Map on the bike › Advanced: <b>Large Android&nbsp;Auto UI</b> and <b>Open full-screen map at start</b>.</p>
     <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
     <p>Choose the <b>Apple&nbsp;CarPlay</b> map style in NConnect. CarPlay matches the ultra-wide display, split screen included.</p>
     <table class="keys"><thead><tr><th>Wheel</th><th>In CarPlay</th></tr></thead><tbody>
@@ -307,7 +317,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <p>It does only while the display shows NConnect (Navigation chosen). In BMW's own menus the wheel works the display as usual.</p></details>
     <details><summary>Android&nbsp;Auto drops out on the bike</summary>
       <p>Turn on Notification access for Android&nbsp;Auto and Start head unit server (section 6).</p></details>
-    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › Support › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+    <p style="margin-top:12px">Still stuck? In NConnect go to Settings › App and help › <b>Send bug report</b> and post the report code in our <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
   </section>
 </div>
 
@@ -315,8 +325,13 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 <div data-l="fr">
   <div class="eyebrow">Guide · BMW Motorrad 10,25"</div>
   <h1>Utiliser NConnect sur l'écran BMW Motorrad 10,25"</h1>
-  <p class="lead">Du premier appairage à chaque geste de la Wonder&nbsp;Wheel, sur Android et iPhone. Pour les BMW équipées de l'écran TFT 10,25" <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, C&nbsp;400&nbsp;GT…).</p>
+  <p class="lead">Du premier appairage à chaque geste de la Wonder&nbsp;Wheel, sur Android et iPhone. Pour les BMW équipées de l'écran TFT 10,25" <span style="white-space:nowrap">(R&nbsp;1300</span>&nbsp;RT, R&nbsp;1250&nbsp;RT, CE&nbsp;04, K&nbsp;1600, R&nbsp;18, C&nbsp;400&nbsp;GT…).</p>
   <div class="toc"><a href="#fr-1">1. Avant de commencer</a><a href="#fr-2">2. Première fois</a><a href="#fr-3">3. À chaque trajet</a><a href="#fr-4">4. Wonder&nbsp;Wheel</a><a href="#fr-5">5. Écran de la moto</a><a href="#fr-6">6. Android&nbsp;Auto · CarPlay</a><a href="#fr-7">7. Dépannage</a></div>
+  <div class="shots" data-real-gallery="1">
+    <figure class="shot"><img src="assets/real-bmw-rt-carplay.webp" alt="BMW R 1250 / R 1300 RT 10,25 pouces avec Apple CarPlay" loading="lazy"><figcaption>BMW R 1250 / R 1300 RT · Apple CarPlay directement sur l'écran 10,25".</figcaption></figure>
+    <figure class="shot"><img src="assets/real-bmw-r18-carplay.webp" alt="BMW R 18 Transcontinental 10,25 pouces avec Apple CarPlay" loading="lazy"><figcaption>BMW R 18 Transcontinental · Apple CarPlay sur l'écran 10,25".</figcaption></figure>
+    <figure class="shot"><img src="assets/real-bmw-ce04-ev.webp" alt="BMW CE 04 10,25 pouces avec carte NConnect" loading="lazy"><figcaption>BMW CE 04 (électrique) · Carte NConnect et données en direct.</figcaption></figure>
+  </div>
 
   <section class="box" id="fr-1">
     <h2>1. Avant de commencer</h2>
@@ -388,7 +403,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
     <h2>6. Android&nbsp;Auto et Apple&nbsp;CarPlay sur l'écran BMW</h2>
     <h3>Android&nbsp;Auto <span class="tag t-and">Android</span></h3>
     <ol class="steps">
-      <li>Dans NConnect choisissez le style de carte <b>Android&nbsp;Auto</b> dans Réglages › Carte sur le tableau de bord.</li>
+      <li>Dans NConnect choisissez le style de carte <b>Android&nbsp;Auto</b> dans Réglages › Carte sur la moto.</li>
       <li>Activez l'<b>Accès aux notifications</b> pour Android&nbsp;Auto (sans lui Android&nbsp;Auto se coupe sur la BMW). La carte BMW a un bouton pour cela.</li>
       <li>Dans l'application Android&nbsp;Auto, menu à trois points, activez <b>Start head unit server</b>.</li>
     </ol>
@@ -399,7 +414,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <tr><td>Maintenir à droite</td><td>Active le zoom de la carte, tournez pour zoomer ; maintenez à nouveau pour arrêter (arrêt seul après 10&nbsp;secondes).</td></tr>
       <tr><td>Maintenir à gauche</td><td>Menu NConnect : lecture en cours, Assistant Google, caméra, style de carte, écran Moto BMW…</td></tr>
     </tbody></table>
-    <p>Les écrans larges ont aussi 2 options dans Réglages › Carte sur le tableau de bord › Avancé : <b>Grande interface Android&nbsp;Auto</b> et <b>Ouvrir la carte en plein écran au démarrage</b>.</p>
+    <p>Les écrans larges ont aussi 2 options dans Réglages › Carte sur la moto › Avancé : <b>Grande interface Android&nbsp;Auto</b> et <b>Ouvrir la carte en plein écran au démarrage</b>.</p>
     <h3>Apple&nbsp;CarPlay <span class="tag t-ios">iPhone</span></h3>
     <p>Choisissez le style de carte <b>Apple&nbsp;CarPlay</b> dans NConnect. CarPlay s'adapte à l'écran ultra-large, écran partagé compris.</p>
     <table class="keys"><thead><tr><th>Molette</th><th>Dans CarPlay</th></tr></thead><tbody>
@@ -424,7 +439,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <p>Seulement quand l'écran affiche NConnect (Navigation choisi). Dans les menus BMW la molette pilote l'écran comme d'habitude.</p></details>
     <details><summary>Android&nbsp;Auto se coupe sur la moto</summary>
       <p>Activez l'Accès aux notifications pour Android&nbsp;Auto et Start head unit server (section 6).</p></details>
-    <p style="margin-top:12px">Toujours bloqué ? Dans NConnect allez dans Réglages › Assistance › <b>Envoyer un rapport de bug</b> et indiquez le code du rapport sur <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
+    <p style="margin-top:12px">Toujours bloqué ? Dans NConnect allez dans Réglages › Application et aide › <b>Envoyer un rapport de bug</b> et indiquez le code du rapport sur <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>.</p>
   </section>
 </div>
 

@@ -415,7 +415,6 @@ ol.steps li b{color:var(--text)}
     Array.isArray(r.assets) && r.assets.some(a => /\.ipa$/i.test(a.name || ""));
   fetch("https://api.github.com/repos/dmina97-cpu/nconnect-releases/releases?per_page=15")
     .then(r => r.ok ? r.json() : Promise.reject())
-    .catch(() => fetch("/latest.json").then(r => r.ok ? r.json() : Promise.reject()))
     .then(list => {
       const rel = (Array.isArray(list) ? list : []).find(isAppRel);
       if (!rel) return;

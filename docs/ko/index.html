@@ -1928,7 +1928,7 @@ footer .legal{max-width:580px}
   function loadReleases() {
     const c = readCache();
     if (c && Array.isArray(c.list) && Date.now() - c.t < REL_TTL) return Promise.resolve(c.list);
-    return fetchReleases().catch(err => { if (c && Array.isArray(c.list) && c.list.length) return c.list; return fetch("/latest.json").then(r => r.ok ? r.json() : Promise.reject(err)); });
+    return fetchReleases().catch(err => { if (c && Array.isArray(c.list) && c.list.length) return c.list; throw err; });
   }
   const fmtNum = n => n.toLocaleString("vi-VN");
   // Releases before 0.8.7 were made drafts on 31/10 (owner: old builds may leak API keys). The public API no

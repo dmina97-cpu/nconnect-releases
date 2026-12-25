@@ -1,12 +1,13 @@
 <!doctype html>
 <!-- NConnect · proprietary © 2026 Phạm Nam 22s. -->
-<html lang="vi">
+<html lang="vi" data-guide="help" data-native="vi en" data-title-vi="Hướng dẫn sử dụng &amp; Trợ giúp NConnect 1.0" data-title-en="NConnect 1.0 Help &amp; User Guide">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hướng dẫn sử dụng &amp; Trợ giúp NConnect 1.0</title>
 <meta name="description" content="Hướng dẫn sử dụng NConnect 1.0 chuẩn theo giao diện mới (5 tab, 8 mục Cài đặt), hướng dẫn từng dòng xe Yamaha, BMW, Zontes, Suzuki, Ducati, CFMOTO, Android Auto, Apple CarPlay và hỗ trợ kỹ thuật.">
 <link rel="icon" href="assets/logo.webp">
+<script src="assets/guide-lang.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -39,6 +40,7 @@ b{color:var(--text);font-weight:600}
 @media(max-width:620px){.grid-2{grid-template-columns:1fr}}
 .tile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .tile b{display:block;font-size:14.5px;margin-bottom:3px}
+.tile span b{display:inline;font-size:inherit;margin:0}
 .tile span{font-size:13px;color:var(--sub);display:block;line-height:1.45}
 .glink{display:block;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);text-decoration:none;transition:.15s}
 .glink:hover{border-color:var(--blue);text-decoration:none;transform:translateY(-1px)}
@@ -57,9 +59,11 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 <div class="wrap">
 <nav>
   <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
-  <a class="lang" href="./">← Trang chủ</a>
-  <a class="lang" href="#en">English</a>
+  <a class="lang" href="./" data-ui="home">← Trang chủ</a>
+  <div class="langs"></div>
 </nav>
+
+<div data-l="vi">
 
 <div class="eyebrow">Hướng dẫn chuẩn NConnect 1.0</div>
 <h1>Hướng dẫn sử dụng &amp; Trợ giúp</h1>
@@ -143,7 +147,9 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 </ul>
 </section>
 
-<hr id="en">
+</div>
+
+<div data-l="en">
 
 <div class="eyebrow">NConnect 1.0 User Guide</div>
 <h1>Help &amp; User Guide</h1>
@@ -225,6 +231,7 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}
   <li><a href="privacy.html#en">Privacy Policy</a> · <a href="terms.html#en">Terms of Use</a></li>
 </ul>
 </section>
+</div>
 </div>
 </body>
 </html>

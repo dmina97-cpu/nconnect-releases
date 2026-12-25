@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
-<html lang="vi">
+<html lang="vi" data-guide="nvx-aerox" data-native="vi en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,15 +66,13 @@ table.keys td{color:#d8dce8}
 [data-l]{display:none}
 html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"]{display:block}
 h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
-<script>
-(function(){var L=['vi', 'en'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
-</script>
+<script src="assets/guide-lang.js"></script>
 </head>
 <body>
 <div class="wrap">
 <nav>
   <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
-  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button></div>
+  <div class="langs"></div>
 </nav>
 
 <!-- ============================== VI ============================== -->
@@ -273,14 +271,5 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <a href="privacy.html">Privacy</a>
 </div>
 </div>
-<script>
-(function(){
-  var btns=document.querySelectorAll(".langs button");
-  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
-    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
-  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
-  set(document.documentElement.dataset.lang);
-})();
-</script>
 </body>
 </html>

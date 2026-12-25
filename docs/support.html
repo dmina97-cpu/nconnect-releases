@@ -37,6 +37,13 @@ h2{font-size:19px;font-weight:700;margin-bottom:4px}
 .qr{display:block;width:min(100%,280px);margin:14px auto 12px;border-radius:12px;background:#fff;padding:8px}
 .bank{text-align:center;font-weight:600;color:var(--text)}
 .note{color:var(--sub);font-size:14px;text-align:center;padding:12px 8px 40px}
+.lang-picker{position:relative}
+.lang-dropdown{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;grid-template-columns:1fr;gap:2px;min-width:210px;max-height:70vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.lang-picker.open .lang-dropdown{display:grid}
+.lang-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;font:inherit;font-size:14px;color:var(--sub);background:transparent;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left}
+.lang-opt:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.lang-opt.active{color:var(--text);background:rgba(239,51,64,.16)}
+.lang-opt .code{font-size:11px;font-weight:700;color:var(--sub)}
 .btn:focus-visible,.lang-btn:focus-visible,.brand:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 </style>
 </head>
@@ -44,7 +51,33 @@ h2{font-size:19px;font-weight:700;margin-bottom:4px}
 <div class="wrap">
   <nav>
     <a class="brand" href="./"><img src="assets/logo.webp" alt="">NConnect</a>
-    <button class="lang-btn" id="langBtn" type="button" title="English" aria-label="English">EN</button>
+    <div class="lang-picker" id="langPicker">
+      <button class="lang-btn" id="langBtn" type="button" title="Ngôn ngữ / Language" aria-label="Ngôn ngữ / Language" aria-haspopup="listbox" aria-expanded="false"><span id="langCur">VI</span> ▾</button>
+      <div class="lang-dropdown" id="langMenu" role="listbox" aria-label="Ngôn ngữ / Language">
+      <button class="lang-opt" type="button" role="option" data-lang="vi"><span class="name">Tiếng Việt</span><span class="code">VI</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="en"><span class="name">English</span><span class="code">EN</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="it"><span class="name">Italiano</span><span class="code">IT</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="fr"><span class="name">Français</span><span class="code">FR</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="de"><span class="name">Deutsch</span><span class="code">DE</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="es"><span class="name">Español</span><span class="code">ES</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="id"><span class="name">Bahasa Indonesia</span><span class="code">ID</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="pt"><span class="name">Português</span><span class="code">PT</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="hu"><span class="name">Magyar</span><span class="code">HU</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="th"><span class="name">ไทย</span><span class="code">TH</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="zh"><span class="name">简体中文</span><span class="code">ZH</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="zh-TW"><span class="name">繁體中文</span><span class="code">TW</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="ja"><span class="name">日本語</span><span class="code">JA</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="ko"><span class="name">한국어</span><span class="code">KO</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="ms"><span class="name">Bahasa Melayu</span><span class="code">MS</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="tr"><span class="name">Türkçe</span><span class="code">TR</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="pl"><span class="name">Polski</span><span class="code">PL</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="el"><span class="name">Ελληνικά</span><span class="code">EL</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="nl"><span class="name">Nederlands</span><span class="code">NL</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="ro"><span class="name">Română</span><span class="code">RO</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="ar"><span class="name">العربية</span><span class="code">AR</span></button>
+      <button class="lang-opt" type="button" role="option" data-lang="fil"><span class="name">Filipino</span><span class="code">FIL</span></button>
+      </div>
+    </div>
   </nav>
 
   <h1>Ủng hộ NConnect</h1>
@@ -71,6 +104,13 @@ h2{font-size:19px;font-weight:700;margin-bottom:4px}
 
   <p class="note">Ủng hộ là tự nguyện: mọi tính năng vẫn như nhau, dù bạn có ủng hộ hay không. Cảm ơn bạn đã dùng NConnect, chúc lái xe an toàn!</p>
 </div>
+<script>
+/* M1199: no ?lang= and no saved choice -> follow the browser language (en.js reads NC_INIT_LANG). */
+(function(){try{if(new URLSearchParams(location.search).get("lang")||localStorage.getItem("nc-lang"))return;}catch(e){return;}
+var L=["en","it","fr","de","es","id","pt","hu","th","zh","zh-TW","ja","ko","ms","tr","pl","el","nl","ro","ar","fil"],b=(navigator.languages&&navigator.languages[0]||navigator.language||"").toLowerCase();
+var l=/^zh-(tw|hk|mo|hant)/.test(b)?"zh-TW":b.slice(0,2)==="zh"?"zh":b.slice(0,3)==="fil"?"fil":b.slice(0,2);
+if(L.indexOf(l)>=0)window.NC_INIT_LANG=l;})();
+</script>
 <script src="assets/en.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
-<html lang="vi">
+<html lang="vi" data-guide="cfmoto" data-native="vi en es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,22 +66,20 @@ table.keys td{color:#d8dce8}
 [data-l]{display:none}
 html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="es"] [data-l="es"]{display:block}
 h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.shot{margin:12px auto 14px;max-width:340px;text-align:center}.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shot figcaption{font-size:12.5px;color:var(--mut,#9aa3b5);margin-top:6px;line-height:1.45}.shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.shots .shot{flex:1 1 220px;margin:6px 0}.nw{white-space:nowrap}</style>
-<script>
-(function(){var L=['vi', 'en', 'es'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"vi").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
-</script>
+<script src="assets/guide-lang.js"></script>
 </head>
 <body>
 <div class="wrap">
 <nav>
   <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
-  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="es">ES</button></div>
+  <div class="langs"></div>
 </nav>
 
 <!-- ============================== VI ============================== -->
 <div data-l="vi">
   <div class="eyebrow">Hướng dẫn · CFMOTO MotoPlay</div>
   <h1>Dùng NConnect trên xe CFMOTO</h1>
-  <p class="lead">Từ cài app tới bản đồ trên đồng hồ: ghép Bluetooth, quét mã QR màn chiếu MotoPlay, mỗi lần đi, hai phím trên tay lái và cách gỡ rối. Cho CFMOTO&nbsp;<span class="nw">450SR-S</span>, 450NK, 450CL-C, 675NK, <span class="nw">675SR-R</span>, 450MT, 700MT, 800MT, 1000MT-X, 800NK, 150SC: các xe có màn chiếu điện thoại MotoPlay trên đồng hồ.</p>
+  <p class="lead">Từ cài app tới bản đồ trên đồng hồ: ghép Bluetooth, quét mã QR màn chiếu MotoPlay, mỗi lần đi, hai phím trên tay lái và cách gỡ rối. Cho CFMOTO&nbsp;125NK, <span class="nw">450SR-S</span>, 450NK, 450CL-C, 675NK, <span class="nw">675SR-R</span>, 450MT, 700MT, 800MT, 1000MT-X, 800NK, 150SC: các xe có màn chiếu điện thoại MotoPlay trên đồng hồ.</p>
   <div class="toc"><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Xe cần gì</a><a href="#vi-3">3. Ghép Bluetooth</a><a href="#vi-4">4. Quét QR đồng hồ</a><a href="#vi-5">5. Mỗi lần đi</a><a href="#vi-6">6. Phím trên xe</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-cfmoto-map.webp" alt="CFMOTO 450SR-S / 675NK / 700MT hiển thị bản đồ NConnect, TPMS và nhạc" loading="lazy"><figcaption>CFMOTO 450SR-S / 675NK / 700MT · Bản đồ NConnect, áp suất lốp và nhạc ngay trên màn zin.</figcaption></figure>
@@ -99,7 +97,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="vi-2">
     <h2>2. Xe cần có gì</h2>
     <ul class="dots">
-      <li>Theo CFMOTO, màn chiếu điện thoại <b>MotoPlay</b> chạy qua hộp <b>T-BOX</b> của xe. Xe có MotoPlay trong menu đồng hồ là dùng được; bản không có T-BOX (ví dụ 450SR thường) thì không chiếu được.</li>
+      <li>Đồng hồ xe CFMOTO chia thành <b>3 loại phần cứng</b>: (1) xe có <b>T-BOX</b> (chắc chắn có <span class="nw">Wi-Fi</span> và MotoPlay); (2) xe <b>không có T-BOX</b> nhưng đồng hồ vẫn có <span class="nw">Wi-Fi</span> và mục <b>MotoPlay</b> hiện mã QR — <b>vẫn dùng được NConnect bình thường</b>; (3) xe không có T-BOX và không có mục MotoPlay / mã QR — không chiếu được. Cách kiểm tra nhanh: mở menu đồng hồ xem có mục <b>MotoPlay</b> hiện mã QR hay không.</li>
       <li>Đồng hồ phát <span class="nw">Wi-Fi</span> riêng; điện thoại vào <span class="nw">Wi-Fi</span> đó để chiếu bản đồ, và giữ Bluetooth với xe cho phím và âm thanh.</li>
       <li>Nếu đang dùng app CFMOTO Ride để chiếu, hãy đóng nó khi dùng NConnect: màn chiếu chỉ nhận một điện thoại.</li>
     </ul>
@@ -160,7 +158,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box faq" id="vi-8">
     <h2>8. Gỡ rối</h2>
     <details><summary>Đồng hồ không có mục MotoPlay / không hiện mã QR</summary>
-      <p>Xe cần T-BOX để chiếu điện thoại. Hỏi đại lý CFMOTO xem xe bạn có T-BOX và đã cập nhật phần mềm đồng hồ chưa.</p></details>
+      <p>Xe CFMOTO dùng được khi đồng hồ có <span class="nw">Wi-Fi</span> chiếu màn hình (mục <b>MotoPlay</b> hiện mã QR) — gồm xe có T-BOX và một số bản không có T-BOX nhưng vẫn có <span class="nw">Wi-Fi</span> MotoPlay. Nếu đồng hồ không có mục MotoPlay lẫn mã QR, xe thuộc bản phần cứng không hỗ trợ chiếu; hãy hỏi đại lý CFMOTO xem có thể cập nhật phần mềm đồng hồ hoặc lắp thêm T-BOX hay không.</p></details>
     <details><summary>Bấm Kết nối với xe mà không lên bản đồ</summary>
       <p>Kiểm tra màn chiếu MotoPlay đang mở trên đồng hồ và CFMOTO Ride đã đóng. Nếu đồng hồ đổi mật khẩu <span class="nw">Wi-Fi</span> (sau khi cập nhật hay reset), quét lại mã QR ở mục 4.</p></details>
     <details><summary>Phím trên tay lái không điều khiển NConnect</summary>
@@ -175,7 +173,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 <div data-l="en">
   <div class="eyebrow">Guide · CFMOTO MotoPlay</div>
   <h1>Using NConnect on a CFMOTO</h1>
-  <p class="lead">From installing the app to the map on the dash: Bluetooth pairing, scanning the MotoPlay QR code, every ride, the two handlebar keys and troubleshooting. For CFMOTO&nbsp;<span class="nw">450SR-S</span>, 450NK, 450CL-C, 675NK, <span class="nw">675SR-R</span>, 450MT, 700MT, 800MT, 1000MT-X, 800NK, 150SC: the bikes whose dash has MotoPlay phone projection.</p>
+  <p class="lead">From installing the app to the map on the dash: Bluetooth pairing, scanning the MotoPlay QR code, every ride, the two handlebar keys and troubleshooting. For CFMOTO&nbsp;125NK, <span class="nw">450SR-S</span>, 450NK, 450CL-C, 675NK, <span class="nw">675SR-R</span>, 450MT, 700MT, 800MT, 1000MT-X, 800NK, 150SC: the bikes whose dash has MotoPlay phone projection.</p>
   <div class="toc"><a href="#en-1">1. Install</a><a href="#en-2">2. What the bike needs</a><a href="#en-3">3. Bluetooth pairing</a><a href="#en-4">4. Scan the dash QR</a><a href="#en-5">5. Every ride</a><a href="#en-6">6. Bike keys</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-cfmoto-map.webp" alt="CFMOTO 450SR-S / 675NK / 700MT running NConnect map, TPMS and music" loading="lazy"><figcaption>CFMOTO 450SR-S / 675NK / 700MT · NConnect map, TPMS and music right on the stock TFT.</figcaption></figure>
@@ -193,7 +191,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="en-2">
     <h2>2. What the bike needs</h2>
     <ul class="dots">
-      <li>According to CFMOTO, <b>MotoPlay</b> phone projection runs through the bike's <b>T-BOX</b>. If MotoPlay is in the dash menu, it works; versions without a T-BOX (for example the plain 450SR) cannot project.</li>
+      <li>CFMOTO dashes fall into <b>3 hardware types</b>: (1) bikes with a <b>T-BOX</b> (always have <span class="nw">Wi-Fi</span> and MotoPlay); (2) bikes <b>without a T-BOX</b> whose dash still has <span class="nw">Wi-Fi</span> and a <b>MotoPlay</b> QR code — <b>NConnect still works normally</b>; (3) bikes with neither a T-BOX nor a MotoPlay QR code — cannot project. Quick check: open the dash menu and see if <b>MotoPlay</b> shows a QR code.</li>
       <li>The dash makes its own <span class="nw">Wi-Fi</span>; the phone joins it to show the map, and keeps Bluetooth with the bike for the keys and sound.</li>
       <li>If you project with the CFMOTO Ride app, close it while using NConnect: the dash takes one phone at a time.</li>
     </ul>
@@ -254,7 +252,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box faq" id="en-8">
     <h2>8. Troubleshooting</h2>
     <details><summary>No MotoPlay on the dash / no QR code</summary>
-      <p>Projection needs the T-BOX. Ask your CFMOTO dealer whether your bike has one and whether the dash software is up to date.</p></details>
+      <p>CFMOTO projection works on any dash with MotoPlay <span class="nw">Wi-Fi</span> (showing a QR code) — both bikes with a T-BOX and bikes without a T-BOX that still have MotoPlay <span class="nw">Wi-Fi</span> built in. If your dash has no MotoPlay menu and no QR code, ask your CFMOTO dealer whether a dash software update or a T-BOX retrofit is available for your model.</p></details>
     <details><summary>Connect to bike shows no map</summary>
       <p>Check MotoPlay projection is open on the dash and CFMOTO Ride is closed. If the dash's <span class="nw">Wi-Fi</span> password changed (after an update or reset), scan the QR again (section 4).</p></details>
     <details><summary>The handlebar keys do not drive NConnect</summary>
@@ -269,7 +267,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 <div data-l="es">
   <div class="eyebrow">Guía · CFMOTO MotoPlay</div>
   <h1>Usar NConnect en una CFMOTO</h1>
-  <p class="lead">Desde instalar la app hasta el mapa en el tablero: emparejar Bluetooth, escanear el código QR de MotoPlay, cada salida, las dos teclas del manillar y solución de problemas. Para CFMOTO&nbsp;<span class="nw">450SR-S</span>, 450NK, 450CL-C, 675NK, <span class="nw">675SR-R</span>, 450MT, 700MT, 800MT, 1000MT-X, 800NK, 150SC: las motos cuyo tablero tiene proyección del móvil MotoPlay.</p>
+  <p class="lead">Desde instalar la app hasta el mapa en el tablero: emparejar Bluetooth, escanear el código QR de MotoPlay, cada salida, las dos teclas del manillar y solución de problemas. Para CFMOTO&nbsp;125NK, <span class="nw">450SR-S</span>, 450NK, 450CL-C, 675NK, <span class="nw">675SR-R</span>, 450MT, 700MT, 800MT, 1000MT-X, 800NK, 150SC: las motos cuyo tablero tiene proyección del móvil MotoPlay.</p>
   <div class="toc"><a href="#es-1">1. Instalar</a><a href="#es-2">2. Qué necesita la moto</a><a href="#es-3">3. Emparejar Bluetooth</a><a href="#es-4">4. QR del tablero</a><a href="#es-5">5. Cada salida</a><a href="#es-6">6. Teclas</a><a href="#es-7">7. A tener en cuenta</a><a href="#es-8">8. Problemas</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-cfmoto-map.webp" alt="CFMOTO 450SR-S / 675NK / 700MT con mapa NConnect, TPMS y música" loading="lazy"><figcaption>CFMOTO 450SR-S / 675NK / 700MT · Mapa NConnect, TPMS y música en el tablero TFT.</figcaption></figure>
@@ -287,7 +285,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="es-2">
     <h2>2. Qué necesita la moto</h2>
     <ul class="dots">
-      <li>Según CFMOTO, la proyección del móvil <b>MotoPlay</b> funciona a través de la <b>T-BOX</b> de la moto. Si MotoPlay aparece en el menú del tablero, funciona; las versiones sin T-BOX (por ejemplo la 450SR normal) no pueden proyectar.</li>
+      <li>Los tableros CFMOTO se dividen en <b>3 tipos de hardware</b>: (1) motos con <b>T-BOX</b> (siempre tienen <span class="nw">Wi-Fi</span> y MotoPlay); (2) motos <b>sin T-BOX</b> cuyo tablero igualmente tiene <span class="nw">Wi-Fi</span> y menú <b>MotoPlay</b> con código QR — <b>NConnect funciona con normalidad</b>; (3) motos sin T-BOX ni código QR MotoPlay — no pueden proyectar. Comprobación rápida: abre el menú del tablero y verifica si <b>MotoPlay</b> muestra un código QR.</li>
       <li>El tablero crea su propia red <span class="nw">Wi-Fi</span>; el móvil se une a ella para mostrar el mapa y mantiene el Bluetooth con la moto para las teclas y el sonido.</li>
       <li>Si proyectas con la app CFMOTO Ride, ciérrala mientras usas NConnect: el tablero acepta un solo móvil.</li>
     </ul>
@@ -348,7 +346,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box faq" id="es-8">
     <h2>8. Solución de problemas</h2>
     <details><summary>El tablero no tiene MotoPlay / no muestra el QR</summary>
-      <p>La proyección necesita la T-BOX. Pregunta a tu concesionario CFMOTO si tu moto la tiene y si el software del tablero está al día.</p></details>
+      <p>La proyección funciona en cualquier CFMOTO cuyo tablero tenga <span class="nw">Wi-Fi</span> MotoPlay (muestre código QR), tanto con T-BOX como sin T-BOX si el tablero incluye <span class="nw">Wi-Fi</span> MotoPlay. Si tu tablero no tiene menú MotoPlay ni código QR, consulta a tu concesionario CFMOTO si existe actualización de software o instalación de T-BOX para tu modelo.</p></details>
     <details><summary>Conectar a la moto no muestra el mapa</summary>
       <p>Comprueba que la proyección MotoPlay está abierta en el tablero y que CFMOTO Ride está cerrada. Si cambió la contraseña del <span class="nw">Wi-Fi</span> del tablero (tras una actualización o un reinicio), escanea el QR otra vez (sección 4).</p></details>
     <details><summary>Las teclas del manillar no controlan NConnect</summary>
@@ -377,14 +375,5 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <a href="privacy.html">Privacy</a>
 </div>
 </div>
-<script>
-(function(){
-  var btns=document.querySelectorAll(".langs button");
-  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
-    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
-  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
-  set(document.documentElement.dataset.lang);
-})();
-</script>
 </body>
 </html>

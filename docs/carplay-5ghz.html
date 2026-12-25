@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
-<html lang="en">
+<html lang="en" data-guide="carplay-5ghz" data-native="vi en fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -85,9 +85,7 @@ table.keys td{color:#d8dce8}
 html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="fr"] [data-l="fr"]{display:block}
 h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.nw{white-space:nowrap}
 </style>
-<script>
-(function(){var L=['vi','en','fr'],q=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"en").slice(0,2).toLowerCase(),l=L.indexOf(q)>=0?q:(L.indexOf(n)>=0?n:"en");document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
-</script>
+<script src="assets/guide-lang.js"></script>
 </head>
 <body>
 <!-- Board drawing, used once per language below. Labels are the board's own silk-screen names. -->
@@ -133,7 +131,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 <div class="wrap">
 <nav>
   <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
-  <div class="langs"><button data-set="vi">VI</button><button data-set="en">EN</button><button data-set="fr">FR</button></div>
+  <div class="langs"></div>
 </nav>
 
 <!-- ============================== VI ============================== -->
@@ -599,14 +597,5 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <a href="privacy.html">Privacy</a>
 </div>
 </div>
-<script>
-(function(){
-  var btns=document.querySelectorAll(".langs button");
-  function set(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;btns.forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
-    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}}
-  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
-  set(document.documentElement.dataset.lang);
-})();
-</script>
 </body>
 </html>

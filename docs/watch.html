@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- NConnect · proprietary © 2026 Phạm Nam 22s. All rights reserved. Reverse engineering, copying or redistribution is prohibited. -->
+<html lang="en" data-guide="watch" data-native="en vi fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NConnect · Watch app download (Wear OS, beta)</title>
+<meta name="description" content="Download the NConnect watch app for Wear OS 3+ watches and install it from a computer, step by step.">
+<meta property="og:title" content="NConnect · Watch app download (Wear OS, beta)">
+<meta property="og:description" content="Download the NConnect watch app for Wear OS 3+ watches and install it from a computer, step by step.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--card:#14151c;--card2:#1c1d27;--line:#2a2c3a;--text:#f4f5f8;--sub:#a3a8b8;--red:#ef3340;--blue:#38bdf8;--ok:#22c55e;--amber:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand:hover{text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:600 13px "Inter",sans-serif;color:var(--sub);background:transparent;padding:6px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:34px}
+.langs button.on{color:var(--text);border-color:var(--blue);background:rgba(56,189,248,.12)}
+.eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--sub);font-size:15.5px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:13px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.toc a:hover{border-color:var(--blue);text-decoration:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:12px}
+h2{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:18px 0 8px}
+p{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+p b,li b,td b{color:var(--text)}
+ul.dots{margin:6px 0 10px 18px;color:var(--sub);font-size:14.5px}
+ul.dots li{margin-bottom:4px}
+ol.steps{list-style:none;counter-reset:st;margin:12px 0}
+ol.steps li{counter-increment:st;position:relative;padding:11px 14px 11px 46px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:14.5px;color:#d8dce8}
+ol.steps li::before{content:counter(st);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.path{display:inline;font-weight:600;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+code{font:600 13px ui-monospace,Consolas,monospace;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.t-and{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.t-ios{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+table.keys{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 6px;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.keys th,table.keys td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.keys tr:last-child td{border-bottom:0}
+table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
+table.keys td{color:#d8dce8}
+@media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+.state{display:grid;gap:8px;margin:10px 0}
+.state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
+.state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}.state .b{border-left-color:var(--blue)}.state .p{border-left-color:#a78bfa}
+.state>div>b:first-child{display:block;color:var(--text);margin-bottom:2px}
+.tip{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(20,21,28,1));border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e8dcc4}
+.tip b{color:#fde68a}
+.ok-no{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:600px){.ok-no{grid-template-columns:1fr}}
+.ok-no>div{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--ok);border-radius:12px;padding:12px 14px}
+.ok-no>div.no{border-top-color:var(--red)}
+.ok-no h3{margin:0 0 6px}
+.ok-no ul{margin:0 0 0 18px;color:#d8dce8;font-size:14px}
+.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(20,21,28,.96));border:1px solid rgba(56,189,248,.38);border-radius:16px;padding:16px 18px;margin:0 0 22px}
+.buy .info{flex:1;min-width:220px}
+.buy .info b{display:block;font-size:16px;margin-bottom:2px;color:var(--text)}
+.buy .info span{font-size:13.5px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:0;cursor:pointer;text-decoration:none;min-height:44px}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#d92633;text-decoration:none}
+.board{margin:12px auto 6px;max-width:420px;text-align:center}
+.board svg{width:100%;height:auto;display:block}
+.board figcaption{font-size:12.5px;color:#9aa3b5;margin-top:6px;line-height:1.45}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.faq details p,.faq details ul{margin-top:8px}
+.legal{font-size:12.5px;color:#8b90a3;margin-top:8px}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"],html[data-lang="fr"] [data-l="fr"]{display:block}
+h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wrap:pretty}.nw{white-space:nowrap}
+</style>
+<script src="assets/guide-lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="assets/logo.webp" alt="NConnect">NConnect</a>
+  <div class="langs"></div>
+</nav>
+<main data-l="en">
+<span class="eyebrow">Beta</span>
+<h1>NConnect on your watch</h1>
+<p class="lead">The Wear OS app is experimental. Its Google Play version is waiting for Google to approve it, so for now it is installed from a computer.</p>
+<div class="buy"><div class="info"><b>Wear OS</b><span>Version 1.4.0 · Wear OS 3 or newer</span></div><a class="btn btn-red" href="downloads/NConnect-Wear-1.4.0-community.zip" download>Download for Wear OS (.zip, 0.8 MB)</a></div>
+<section class="box"><h2>Before you start</h2><ul class="dots"><li>An Android phone. The watch app does not work with an iPhone.</li><li>NConnect on the phone must be the <b>APK from this website</b>. The Google Play version of NConnect does not pair with this file.</li><li>A computer on the same Wi-Fi as the watch.</li></ul></section>
+<section class="box"><h2>1. On the watch</h2><ol class="steps"><li>Open <b>Settings › About watch › Software information</b> and tap <b>Software version</b> (or Build number) until developer options turn on.</li><li>Open <b>Settings › Developer options</b>, turn on <b>ADB debugging</b>, then <b>Wireless debugging</b>.</li><li>In Wireless debugging, tap <b>Pair new device</b>. The watch shows a code and an IP:port address.</li></ol><p>Names can differ a little between watches.</p></section>
+<section class="box"><h2>2. On the computer</h2><ol class="steps"><li>Download and unzip <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools</a> (official Android site).</li><li>Unzip the watch file and put <code>NConnect-Wear-1.4.0-community.apk</code> in the platform-tools folder.</li><li>On Windows, open that folder, type <code>cmd</code> in the address bar and press Enter.</li><li>Pair, with the address from the pairing screen, then type the code: <code>adb pair IP:PORT</code></li><li>Connect, with the address from the main Wireless debugging screen (the port is different): <code>adb connect IP:PORT</code></li><li>Install: <code>adb install -r NConnect-Wear-1.4.0-community.apk</code>. <b>Success</b> means it is installed.</li></ol></section>
+<section class="box"><h2>3. Finish</h2><ol class="steps"><li>Open NConnect on the watch.</li><li>On the phone, open <b>NConnect › Settings › Bike and connection › Smartwatch</b>.</li><li>Turn Wireless debugging off on the watch.</li></ol></section>
+<section class="box"><h2>Other watches</h2><p><b>Xiaomi Mi Band 9 / 10:</b> no file needed, install it from the Smartwatch page inside NConnect on Android. Other watches are still being tested.</p></section>
+</main>
+<main data-l="vi">
+<span class="eyebrow">Thử nghiệm</span>
+<h1>NConnect trên đồng hồ đeo tay</h1>
+<p class="lead">App cho đồng hồ Wear OS đang thử nghiệm. Bản trên Google Play đang chờ Google duyệt, nên hiện cần cài từ máy tính.</p>
+<div class="buy"><div class="info"><b>Wear OS</b><span>Bản 1.4.0 · Wear OS 3 trở lên</span></div><a class="btn btn-red" href="downloads/NConnect-Wear-1.4.0-community.zip" download>Tải cho Wear OS (.zip, 0,8 MB)</a></div>
+<section class="box"><h2>Trước khi cài</h2><ul class="dots"><li>Điện thoại Android. App đồng hồ chưa dùng được với iPhone.</li><li>NConnect trên điện thoại phải là <b>bản APK tải từ web này</b>. Bản Google Play không ghép được với file này.</li><li>Máy tính dùng chung Wi-Fi với đồng hồ.</li></ul></section>
+<section class="box"><h2>1. Trên đồng hồ</h2><ol class="steps"><li>Mở <b>Cài đặt › Thông tin đồng hồ › Thông tin phần mềm</b>, chạm nhiều lần vào <b>Phiên bản phần mềm</b> (hoặc Số bản dựng) tới khi bật chế độ nhà phát triển.</li><li>Mở <b>Cài đặt › Tùy chọn nhà phát triển</b>, bật <b>Gỡ lỗi ADB</b> rồi <b>Gỡ lỗi không dây</b>.</li><li>Trong Gỡ lỗi không dây, chạm <b>Ghép nối thiết bị mới</b>. Đồng hồ hiện mã và địa chỉ IP:cổng.</li></ol><p>Tên mục có thể khác chút tùy đồng hồ.</p></section>
+<section class="box"><h2>2. Trên máy tính</h2><ol class="steps"><li>Tải và giải nén <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools</a> (trang chính thức của Android).</li><li>Giải nén file đồng hồ, chép <code>NConnect-Wear-1.4.0-community.apk</code> vào thư mục platform-tools.</li><li>Trên Windows, mở thư mục đó, gõ <code>cmd</code> vào thanh địa chỉ rồi Enter.</li><li>Ghép nối bằng địa chỉ ở màn ghép, rồi nhập mã: <code>adb pair IP:PORT</code></li><li>Kết nối bằng địa chỉ ở màn Gỡ lỗi không dây (cổng khác với lúc ghép): <code>adb connect IP:PORT</code></li><li>Cài: <code>adb install -r NConnect-Wear-1.4.0-community.apk</code>. Hiện <b>Success</b> là xong.</li></ol></section>
+<section class="box"><h2>3. Hoàn tất</h2><ol class="steps"><li>Mở NConnect trên đồng hồ.</li><li>Trên điện thoại, mở <b>NConnect › Cài đặt › Xe và kết nối › Đồng hồ thông minh</b>.</li><li>Tắt Gỡ lỗi không dây trên đồng hồ.</li></ol></section>
+<section class="box"><h2>Đồng hồ khác</h2><p><b>Xiaomi Mi Band 9 / 10:</b> không cần tải file, cài ngay trong trang Đồng hồ thông minh của NConnect trên Android. Các đồng hồ khác còn đang thử nghiệm.</p></section>
+</main>
+<main data-l="fr">
+<span class="eyebrow">Bêta</span>
+<h1>NConnect sur ta montre</h1>
+<p class="lead">L'application Wear OS est expérimentale. La version Google Play attend la validation de Google, il faut donc l'installer depuis un ordinateur pour le moment.</p>
+<div class="buy"><div class="info"><b>Wear OS</b><span>Version 1.4.0 · Wear OS 3 ou plus récent</span></div><a class="btn btn-red" href="downloads/NConnect-Wear-1.4.0-community.zip" download>Télécharger pour Wear OS (.zip, 0,8 Mo)</a></div>
+<section class="box"><h2>Avant de commencer</h2><ul class="dots"><li>Un téléphone Android. L'application montre ne fonctionne pas avec un iPhone.</li><li>NConnect sur le téléphone doit être <b>l'APK de ce site</b>. La version Google Play ne s'associe pas avec ce fichier.</li><li>Un ordinateur sur le même Wi-Fi que la montre.</li></ul></section>
+<section class="box"><h2>1. Sur la montre</h2><ol class="steps"><li>Ouvre <b>Paramètres › À propos de la montre › Informations sur le logiciel</b> et touche plusieurs fois <b>Version du logiciel</b> (ou Numéro de version) pour activer les options de développement.</li><li>Ouvre <b>Paramètres › Options de développement</b>, active <b>Débogage ADB</b>, puis <b>Débogage sans fil</b>.</li><li>Dans Débogage sans fil, touche <b>Associer un nouvel appareil</b>. La montre affiche un code et une adresse IP:port.</li></ol><p>Les noms peuvent varier un peu selon la montre.</p></section>
+<section class="box"><h2>2. Sur l'ordinateur</h2><ol class="steps"><li>Télécharge et décompresse <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools</a> (site officiel Android).</li><li>Décompresse le fichier de la montre et mets <code>NConnect-Wear-1.4.0-community.apk</code> dans le dossier platform-tools.</li><li>Sous Windows, ouvre ce dossier, tape <code>cmd</code> dans la barre d'adresse et valide.</li><li>Associe avec l'adresse de l'écran d'association, puis tape le code : <code>adb pair IP:PORT</code></li><li>Connecte avec l'adresse de l'écran Débogage sans fil (le port est différent) : <code>adb connect IP:PORT</code></li><li>Installe : <code>adb install -r NConnect-Wear-1.4.0-community.apk</code>. <b>Success</b> veut dire que c'est installé.</li></ol></section>
+<section class="box"><h2>3. Pour finir</h2><ol class="steps"><li>Ouvre NConnect sur la montre.</li><li>Sur le téléphone, ouvre <b>NConnect › Réglages › Moto et connexion › Montre connectée</b>.</li><li>Désactive le débogage sans fil sur la montre.</li></ol></section>
+<section class="box"><h2>Autres montres</h2><p><b>Xiaomi Mi Band 9 / 10 :</b> aucun fichier à télécharger, installe-la depuis la page Montre connectée de NConnect sur Android. Les autres montres sont encore en test.</p></section>
+</main>
+<div class="footer">
+  <span>© 2026 NConnect</span>
+  <a href="./">nconnectapp.com</a>
+  <a href="ios-install.html">iPhone</a>
+  <a href="android-auto-carplay.html">Android Auto / CarPlay</a>
+  <a href="yamaha.html">XMAX / NMAX / MT</a>
+  <a href="tmax-tracer.html">TMAX / Tracer</a>
+  <a href="bmw.html">BMW</a>
+  <a href="https://discord.gg/pXWQtGQHtd" target="_blank" rel="noopener">Discord</a>
+  <a href="privacy.html">Privacy</a>
+</div>
+</div>
+</body>
+</html>

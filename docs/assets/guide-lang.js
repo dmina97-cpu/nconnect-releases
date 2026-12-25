@@ -7,11 +7,13 @@
      (built by site-src/build_guide_i18n.py from site-src/guides-i18n/<page>.json). A sentence missing there stays in English.
    - Choice: ?lang= > saved choice (localStorage "nc-lang", shared with the home page) > browser language > English. */
 (function () {
-  var LANGS = ["vi", "en", "th", "it", "es", "el", "fr", "zh", "zh-TW", "id", "de", "pt"];
+  var LANGS = ["vi", "en", "th", "it", "es", "el", "fr", "zh", "zh-TW", "id", "de", "pt", "he"];
   var NAMES = { vi: "Tiếng Việt", en: "English", th: "ไทย", it: "Italiano", es: "Español", el: "Ελληνικά", fr: "Français",
-    zh: "简体中文", "zh-TW": "繁體中文", id: "Bahasa Indonesia", de: "Deutsch", pt: "Português" };
+    zh: "简体中文", "zh-TW": "繁體中文", id: "Bahasa Indonesia", de: "Deutsch", pt: "Português", he: "עברית" };
   // Languages that have dictionary files for every guide page (top 10 of the app's users, 25/12/2026, minus native blocks).
-  var DICT = ["vi", "en", "th", "it", "es", "el", "fr", "zh", "zh-TW", "id"];
+  var DICT = ["vi", "en", "th", "it", "es", "el", "fr", "zh", "zh-TW", "id", "he"];
+  // Right-to-left languages (Hebrew 25/12/2026): <html dir="rtl"> while one is shown.
+  var RTL = ["he", "ar"];
   var KEY = "nc-lang";
   var root = document.documentElement;
   var page = root.getAttribute("data-guide") || (location.pathname.split("/").pop() || "").replace(/\.html?$/, "");
@@ -64,6 +66,7 @@
 
   function setRoot(l) {
     root.lang = l;
+    root.dir = RTL.indexOf(l) >= 0 ? "rtl" : "ltr";
     root.setAttribute("data-lang", needsDict(l) ? src : l);
   }
   setRoot(lang);
@@ -189,9 +192,9 @@
 
   // Small labels outside the language blocks: <a data-ui="home">.
   var UI = { home: { vi: "← Trang chủ", en: "← Home", th: "← หน้าหลัก", it: "← Home", es: "← Inicio", el: "← Αρχική", fr: "← Accueil",
-    zh: "← 首页", "zh-TW": "← 首頁", id: "← Beranda", de: "← Startseite", pt: "← Início" },
+    zh: "← 首页", "zh-TW": "← 首頁", id: "← Beranda", de: "← Startseite", pt: "← Início", he: "→ דף הבית" },
     back: { vi: "← Về trang chủ", en: "← Back to Website", th: "← กลับหน้าหลัก", it: "← Torna al sito", es: "← Volver al sitio", el: "← Επιστροφή στον ιστότοπο",
-      fr: "← Retour au site", zh: "← 返回网站", "zh-TW": "← 返回網站", id: "← Kembali ke situs", de: "← Zurück zur Website", pt: "← Voltar ao site" } };
+      fr: "← Retour au site", zh: "← 返回网站", "zh-TW": "← 返回網站", id: "← Kembali ke situs", de: "← Zurück zur Website", pt: "← Voltar ao site", he: "→ חזרה לאתר" } };
   var title0 = document.title;
   function pageTitle(l) {
     var d = dicts[l];

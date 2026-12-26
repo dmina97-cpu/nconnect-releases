@@ -1658,7 +1658,7 @@ footer .legal{max-width:580px}
         <div class="s"><div class="n">03</div><h3>Cấp quyền &amp; Siri</h3><p>Bluetooth, Vị trí "Luôn luôn", Mạng cục bộ (Local Network). Bật Siri nếu dùng Apple CarPlay và bật "Chia sẻ thông báo hệ thống" cho xe trong Cài đặt Bluetooth.</p></div>
         <div class="s"><div class="n">04</div><h3>Kết nối &amp; Apple CarPlay</h3><p>Bật xe kết nối lần đầu. Muốn dùng Apple CarPlay: bấm ô <b>CarPlay</b> ở Trang chủ → Kích hoạt MFi trực tuyến → nhập Wi-Fi 5 GHz đang nối (lấy 1 chạm từ mã QR với xe Wi-Fi 5 GHz, hoặc nối nguồn phát Wi-Fi 5 GHz mang theo xe với xe Bluetooth / 2.4 GHz) → bấm Kích hoạt CarPlay!</p></div>
       </div>
-      <div class="cta" style="margin-top:26px"><a class="btn btn-red" id="dlIpa" data-dl href="https://github.com/dmina97-cpu/nconnect-releases/releases/download/v1.1.2/NConnect-1.1.2.ipa">Tải IPA cho iPhone</a><a class="btn btn-ghost" href="/ios-install.html" data-th-href="/ios-install.html?lang=th" target="_blank" rel="noopener">Hướng dẫn cài IPA &amp; Video từng bước ›</a></div>
+      <div class="cta" style="margin-top:26px"><a class="btn btn-red" id="dlIpa" data-dl href="https://github.com/dmina97-cpu/nconnect-releases/releases/download/v1.1.3/NConnect-1.1.3.ipa">Tải IPA cho iPhone</a><a class="btn btn-ghost" href="/ios-install.html" data-th-href="/ios-install.html?lang=th" target="_blank" rel="noopener">Hướng dẫn cài IPA &amp; Video từng bước ›</a></div>
       <p class="ipa-note">Cách 1 nên tải IPA trên máy tính. Trên iPhone, file IPA được lưu vào app Tệp (Files). <b>Lưu ý CarPlay trên iOS 27.4:</b> nếu bạn đang ở iOS 27.3 trở xuống và dùng Apple CarPlay qua app, tạm thời khoan nâng lên iOS 27.4 (bản đồ tích hợp NConnect vẫn chạy bình thường trên mọi bản iOS).</p>
     </div>
     <div>
@@ -1865,9 +1865,9 @@ footer .legal{max-width:580px}
   }
 
   /* ---------- two-step download: the first tap shows how to install, the download is in there ---------- */
-  const links = { android: "https://github.com/dmina97-cpu/nconnect-releases/releases/download/v1.1.3/NConnect-1.1.3.apk", ios: "https://github.com/dmina97-cpu/nconnect-releases/releases/download/v1.1.2/NConnect-1.1.2.ipa" };
+  const links = { android: "https://github.com/dmina97-cpu/nconnect-releases/releases/download/v1.1.3/NConnect-1.1.3.apk", ios: "https://github.com/dmina97-cpu/nconnect-releases/releases/download/v1.1.3/NConnect-1.1.3.ipa" };
   let relVersion = "1.1.3", curOs = "android";
-  const relVersions = { android: "1.1.3", ios: "1.1.2" };
+  const relVersions = { android: "1.1.3", ios: "1.1.3" };
   const modal = $("#dlModal");
   function setOs(os) {
     curOs = os;
@@ -1910,7 +1910,7 @@ footer .legal{max-width:580px}
   const fmtDate = d => new Date(d).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
   // All pages of releases, kept in localStorage for 30 min: without a key GitHub allows 60 calls / hour per IP.
   // A failed call falls back to the last copy we had; with no copy at all the catch below keeps the plain text.
-  const REL_KEY = "nc-releases-v5", REL_TTL = 30 * 60 * 1000;
+  const REL_KEY = "nc-releases-v6", REL_TTL = 30 * 60 * 1000;
   const readCache = () => { try { return JSON.parse(localStorage.getItem(REL_KEY)); } catch (e) { return null; } };
   const isAppRelease = r => !r.draft && !r.prerelease && (/^v\d/i.test(r.tag_name || "") || (r.assets || []).some(a => /\.(apk|ipa)$/i.test(a.name || "")));
   const slim = list => list.filter(isAppRelease).map((r, i) => ({ tag_name: r.tag_name, name: r.name, published_at: r.published_at,

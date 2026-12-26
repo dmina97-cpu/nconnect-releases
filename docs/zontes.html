@@ -53,6 +53,7 @@ table.keys th{background:var(--card2);font-size:12px;text-transform:uppercase;le
 table.keys td:first-child{font-weight:700;color:var(--text);width:34%}
 table.keys td{color:#d8dce8}
 @media(max-width:560px){table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}table.keys thead{display:none}table.keys tr{border-bottom:1px solid var(--line)}table.keys td{border:0;padding:8px 12px 0}table.keys td:last-child{padding-bottom:10px}table.keys td:first-child{width:100%}}
+@media(min-width:561px){.kl{display:none}}
 .state{display:grid;gap:8px;margin:10px 0}
 .state div{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:#d8dce8}
 .state .g{border-left-color:var(--ok)}.state .a{border-left-color:var(--amber)}.state .r{border-left-color:var(--red)}
@@ -87,7 +88,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Hướng dẫn · Zontes</div>
   <h1>Dùng NConnect trên xe Zontes</h1>
   <p class="lead">Từ lúc cài app đến khi bản đồ hiện trên đồng hồ, cho cả Android và iPhone, kèm điều khiển xe (mở, khoá xe), áp suất lốp và các điểm cần lưu ý. Áp dụng cho Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#vi-video">Video hướng dẫn</a><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Lần đầu: bản đồ</a><a href="#vi-3">3. Điều khiển xe</a><a href="#vi-4">4. Mỗi lần đi</a><a href="#vi-5">5. Điều khiển & Unlock 368G V1</a><a href="#vi-6">6. Tính năng riêng</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
+  <div class="toc"><a href="#vi-video">Video hướng dẫn</a><a href="#vi-1">1. Cài app</a><a href="#vi-2">2. Lần đầu: bản đồ</a><a href="#vi-3">3. Điều khiển xe</a><a href="#vi-4">4. Mỗi lần đi</a><a href="#vi-5">5. Unlock, giao diện, cam xi nhan</a><a href="#vi-6">6. Tính năng riêng</a><a href="#vi-7">7. Lưu ý</a><a href="#vi-8">8. Gỡ rối</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-zontes-368g-mperf.webp" alt="Zontes 368G V1 giao diện M Performance kết hợp Apple CarPlay" loading="lazy"><figcaption>Zontes 368G V1 · Giao diện M Performance chia đôi Apple CarPlay.</figcaption></figure>
     <figure class="shot"><img src="assets/real-zontes-368g-gtavi.webp" alt="Zontes 368G V1 giao diện GTA VI từ Studio NConnect" loading="lazy"><figcaption>Zontes 368G V1 · Giao diện gốc GTA VI thiết kế bằng Studio NConnect.</figcaption></figure>
@@ -127,6 +128,15 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <li>Mở NConnect, cho các quyền app xin: <b>Camera</b> (quét mã QR), <b>Thiết bị ở gần</b>, <b>Vị trí "Luôn cho phép"</b>, <b>Thông báo</b>. Tắt tối ưu pin cho NConnect.</li>
       <li>Chọn xe: <b>Zontes</b> › đúng dòng xe của bạn.</li>
     </ol>
+    <div class="tip"><b>Google Play hay APK từ web?</b><br><b>Bản Google Play không có Unlock, đổi giao diện gốc của đồng hồ và cam sau khi xi nhan.</b> Muốn dùng các tính năng này, cài APK đầy đủ từ trang chủ. Đây là hai app riêng, APK không cài đè lên bản Google Play.</div>
+    <div class="faq"><details><summary>Đang dùng bản Google Play, chuyển sang APK từ web thế nào?</summary>
+    <ol class="steps">
+      <li>Trong app cũ: <b>Cài đặt › Ứng dụng, trợ giúp › Sao lưu và khôi phục</b>, lưu một bản vào máy.</li>
+      <li>Mở Chrome, vào <a href="./">nconnectapp.com</a>, tải APK và cài.</li>
+      <li>Mở app mới, cấp quyền, vào lại <b>Sao lưu và khôi phục</b> để khôi phục bản vừa lưu.</li>
+      <li><b>Gỡ bản Google Play</b> để hai app không tranh kết nối với xe, rồi chọn xe và nối lại.</li>
+    </ol>
+    </details></div>
     <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
     <p>Cài file IPA theo <a href="ios-install.html">hướng dẫn cài trên iPhone</a> (có video). Cho quyền Camera, Bluetooth, Vị trí "Luôn luôn" và <b>Mạng cục bộ</b>, rồi chọn xe như trên.</p>
     <p>Video thực tế do anh em cộng đồng (<a href="https://www.youtube.com/@NenadPOV" target="_blank" rel="noopener"><b>Nenad POV</b></a>) quay chi tiết từ bước cài NConnect bằng <b>Sideloadly</b> đến quét QR và bật <b>Apple CarPlay không dây</b> trên Zontes 368G không cần thiết bị phụ: <a href="https://www.youtube.com/watch?v=5u5IIgCcfT8" target="_blank" rel="noopener"><b>Xem video trên YouTube ›</b></a></p>
@@ -165,17 +175,43 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   </section>
 
   <section class="box" id="vi-5">
-    <h2>5. Điều khiển NConnect khi đang chạy & Unlock miễn phí Zontes 368G V1</h2>
-    <h3>Zontes 368G V1 (đời 2024–2025, 2 nút SET / MOD) — Unlock xe miễn phí</h3>
-    <p>Riêng <b>Zontes 368G V1</b> có tính năng <b>Unlock xe miễn phí</b> (Android & iOS, không đụng ECU, giữ nguyên 3 giao diện zin Adventure / Sport / Style và có nút Gỡ về Zin 1 chạm). Các dòng Zontes khác (368G V2 có Joystick 5 hướng, 368K/E, 703F/T, 350, GK350, 125…) chưa dùng tính năng này.</p>
+    <h2>5. Unlock đồng hồ, đổi giao diện gốc và cam sau khi xi nhan</h2>
+    <h3>Xe nào dùng được?</h3>
+    <table class="keys"><thead><tr><th>Xe</th><th>Android (APK từ web)</th><th>iPhone</th></tr></thead><tbody><tr><td>368G V1, 368K, 368D</td><td><b class="kl">Android: </b>Có</td><td><b class="kl">iPhone: </b>Có</td></tr><tr><td>368G V2 (joystick 5 hướng)</td><td><b class="kl">Android: </b>Có</td><td><b class="kl">iPhone: </b>Chưa có</td></tr><tr><td>368E, 350, GK350, 703, 125, 150</td><td><b class="kl">Android: </b>Chưa có</td><td><b class="kl">iPhone: </b>Chưa có</td></tr></tbody></table>
+    <p>Unlock miễn phí, không đụng ECU, có nút <b>Gỡ về Zin</b>. Xe chưa có Unlock vẫn dùng bản đồ, dẫn đường và mở / khoá xe bình thường.</p>
+    <div class="tip"><b>Trước khi nạp lên đồng hồ:</b> xe đứng yên, dựng chân chống, ắc quy khoẻ. Đang nạp thì không tắt khoá và không rời app.</div>
+    <h3>Unlock miễn phí</h3>
     <ol class="steps">
-      <li>Kết nối điện thoại vào <span class="nw">Wi-Fi</span> đồng hồ <b>ZT_…</b> qua NConnect.</li>
-      <li>Trên đồng hồ giữ <b>SET</b> › <b>Menu</b> › <b>Interface</b> › chuyển sang <b>trang số 4 (City)</b>.</li>
-      <li>Kiểm tra lại <span class="nw">Wi-Fi</span> xe đang nối ổn định rồi bấm <b>Unlock xe</b> trong NConnect (~15 giây, không tắt khóa xe khi đang nạp).</li>
-      <li>Tắt hẳn khóa xe khoảng 5 giây rồi bật lại. Trang số 4 (City) hiện giao diện NConnect mới là thành công — từ giờ có thể điều khiển trực tiếp bằng 2 phím cùm zin: <b>1× SET</b> Lên / màn trước · <b>2× SET</b> Quay lại · <b>1× MOD</b> Xuống / màn sau · <b>2× MOD</b> Chọn / OK · <b>Giữ SET / MOD</b> giữ nguyên Menu gốc của xe.</li>
+      <li>Nối điện thoại vào <span class="nw">Wi-Fi</span> đồng hồ <b>ZT_…</b> trong NConnect một lần.</li>
+      <li>Trên Trang chủ mở thẻ <b>Đồng hồ Zontes 368G</b>. Nếu app hiện <b>Chia sẻ để mở khóa miễn phí</b>: chia sẻ bài ở chế độ công khai, bấm <b>Gửi link duyệt mở khóa</b> và chờ duyệt.</li>
+      <li>Được duyệt rồi thì nối lại <span class="nw">Wi-Fi</span> xe, bấm Unlock và chờ khoảng 15 giây.</li>
+      <li>Tắt hẳn khoá xe 5 giây rồi bật lại.</li>
     </ol>
     <p><a href="https://youtu.be/Qna6lsgNro4" target="_blank" rel="noopener"><b>Xem video hướng dẫn Unlock & phím SET / MOD trên YouTube ›</b></a></p>
-    <h3>Các dòng Zontes khác (chiếu một chiều)</h3>
+    <h3>Sau khi Unlock: 368G V1, 368K, 368D</h3>
+    <p>Giữ <b>SET</b> › <b>Menu</b> › <b>Interface</b> › <b>trang số 4 (City)</b> là màn NConnect. Điều khiển bằng phím zin: <b>1× SET</b> Lên / màn trước · <b>2× SET</b> Quay lại · <b>1× MOD</b> Xuống / màn sau · <b>2× MOD</b> OK. <b>Giữ SET / MOD</b> vẫn là Menu gốc của xe.</p>
+    <h3>Sau khi Unlock: 368G V2 (joystick) <span class="tag t-and">Android</span></h3>
+    <ul class="dots">
+      <li><b>Menu › Display › Màn 4 (Connection)</b> là NConnect toàn màn. Màn 1 là đồng hồ toàn màn, Màn 2 chia đôi với bản đồ, Màn 3 (Adventure) giữ zin.</li>
+      <li>Ở Màn 2 hoặc Màn 4, <b>giữ joystick sang PHẢI khoảng 1 giây</b> để joystick điều khiển NConnect. <b>Giữ OK</b> để trả về menu zin.</li>
+      <li>Khi joystick đang điều khiển NConnect, chỉnh sưởi tay lái / yên tạm khoá; trả về là dùng lại được.</li>
+    </ul>
+    <h3>Đổi giao diện gốc của đồng hồ</h3>
+    <ol class="steps">
+      <li>Mở thẻ <b>Đồng hồ Zontes 368G</b>, vào <b>Giao diện đồng hồ</b>, chạm một giao diện để xem thử.</li>
+      <li>Khi còn mạng, bấm <b>Tải gói về máy</b>.</li>
+      <li>Nối <span class="nw">Wi-Fi</span> xe, bấm <b>Cài lên đồng hồ</b>. Lần đầu xong thì tắt khoá 5 giây rồi bật lại.</li>
+      <li>Trên đồng hồ chọn trang 1 hoặc trang 2 để xem giao diện mới.</li>
+    </ol>
+    <h3>Cam sau khi xi nhan (mặc định tắt)</h3>
+    <ol class="steps">
+      <li>Trong thẻ <b>Đồng hồ Zontes 368G</b>, kéo tới và bật <b>Cam sau khi xi nhan</b>.</li>
+      <li>Muốn giữ nguyên giao diện zin: chọn <b>Chế độ Full Zin</b> rồi bấm <b>Cài Full Zin + Cam sau xi nhan</b>.</li>
+      <li>Khi xe đứng yên, bấm <b>Thử Cam sau</b> rồi gạt xi nhan để kiểm tra.</li>
+    </ol>
+    <p>Cần xe có camera hành trình đang chạy tốt. Cam chỉ hỗ trợ, bạn vẫn phải nhìn gương.</p>
+    <div class="tip"><b>App báo có bản đồng hồ mới?</b> Nối <span class="nw">Wi-Fi</span> xe, bấm <b>Cập nhật ngay</b>, xong thì tắt khoá 5 giây rồi bật lại. Cập nhật app không tự cập nhật đồng hồ.</div>
+    <h3>Các dòng chưa có Unlock (chiếu một chiều)</h3>
     <p>Trên các dòng Zontes chưa có Unlock, phím cùm xe chưa điều khiển trực tiếp được NConnect. Bạn đổi màn, OK, phóng to / thu nhỏ bằng một trong các cách sau:</p>
     <ul class="dots">
       <li><b>Widget ngoài màn hình chính</b> <span class="tag t-and">Android</span>: thẻ Zontes › <b>Tạo widget ra màn hình chính</b>. Một chạm là điều khiển, không cần mở app. Trên widget, ◀ thu nhỏ, ▶ phóng to bản đồ (ở màn nhạc là bài trước / bài sau).</li>
@@ -188,7 +224,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="vi-6">
     <h2>6. Tính năng riêng cho Zontes</h2>
     <ul class="dots">
-      <li><b>Studio Zontes 368G V1 (riêng đời V1)</b>: tùy biến giao diện gốc của đồng hồ (GTA VI, Giáng sinh, M Performance, ảnh nền cá nhân), nạp tự động 1 chạm và hỗ trợ <b>CarPlay Native</b> trực tiếp trên đồng hồ.</li>
+      <li><b>Giao diện gốc và cam sau khi xi nhan</b> cho 368G V1 / V2, 368K, 368D: xem <a href="#vi-5">mục 5</a>.</li>
       <li><b>Áp suất lốp zin</b> của xe hiện trên đồng hồ và trong app.</li>
       <li><b>Điều khiển xe Zontes</b>: mở / khoá, cốp, nắp xăng, <b>Tìm xe trong bãi</b> (nháy đèn và còi), điện áp ắc quy, đèn viền trang trí.</li>
       <li><b>Camera hành trình (DVR)</b>: xem lại video nếu xe có gắn camera.</li>
@@ -209,6 +245,10 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 
   <section class="box faq" id="vi-8">
     <h2>8. Gỡ rối</h2>
+    <details><summary>Không thấy Unlock, đổi giao diện hoặc cam sau khi xi nhan</summary>
+      <p>Android: nhiều khả năng bạn đang dùng bản Google Play, hãy cài <a href="./">APK từ web</a>. Nếu đã là APK từ web, kiểm tra đã chọn đúng đời xe và tải lại APK mới nhất để cài đè: phần cho 368G V2 được thêm vào 1.1.3 mà số phiên bản không đổi. iPhone: 368G V2 chưa có.</p></details>
+    <details><summary>Đã bật cam sau khi xi nhan mà không lên hình</summary>
+      <p>Xem camera hành trình của xe có chạy không, bật lại công tắc khi đang nối <span class="nw">Wi-Fi</span> xe, rồi tắt khoá 5 giây và bật lại. Nếu app báo có bản đồng hồ mới thì cập nhật trước.</p></details>
     <details><summary>Bấm Kết nối mà bản đồ không lên</summary>
       <p>Chờ khoảng 1&nbsp;phút cho <span class="nw">Wi-Fi</span> đồng hồ khởi động. Vẫn không: tắt xe bật lại, Ngắt rồi Kết nối với xe.</p></details>
     <details><summary>App báo có app khác đang giữ kết nối với đồng hồ</summary>
@@ -228,7 +268,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guide · Zontes</div>
   <h1>Using NConnect on a Zontes</h1>
   <p class="lead">From installing the app to the map on your dash, on Android and iPhone, plus bike control (unlock, lock), tyre pressure and the things to watch out for. For Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#en-video">Video guides</a><a href="#en-1">1. Install</a><a href="#en-2">2. First time: map</a><a href="#en-3">3. Bike control</a><a href="#en-4">4. Every ride</a><a href="#en-5">5. Controls & 368G V1 Unlock</a><a href="#en-6">6. Zontes features</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
+  <div class="toc"><a href="#en-video">Video guides</a><a href="#en-1">1. Install</a><a href="#en-2">2. First time: map</a><a href="#en-3">3. Bike control</a><a href="#en-4">4. Every ride</a><a href="#en-5">5. Unlock, themes, turn-signal cam</a><a href="#en-6">6. Zontes features</a><a href="#en-7">7. Good to know</a><a href="#en-8">8. Troubleshooting</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-zontes-368g-mperf.webp" alt="Zontes 368G V1 M Performance theme with split Apple CarPlay" loading="lazy"><figcaption>Zontes 368G V1 · M Performance theme with split-screen Apple CarPlay.</figcaption></figure>
     <figure class="shot"><img src="assets/real-zontes-368g-gtavi.webp" alt="Zontes 368G V1 GTA VI theme from NConnect Studio" loading="lazy"><figcaption>Zontes 368G V1 · Custom GTA VI OEM theme built in NConnect Studio.</figcaption></figure>
@@ -268,6 +308,15 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <li>Open NConnect and allow what it asks: <b>Camera</b> (QR scan), <b>Nearby devices</b>, <b>Location "Allow all the time"</b>, <b>Notifications</b>. Turn off battery optimisation for NConnect.</li>
       <li>Choose your bike: <b>Zontes</b> › your model.</li>
     </ol>
+    <div class="tip"><b>Google Play or the web APK?</b><br><b>The Google Play version does not have Unlock, stock dash themes or the rear cam on turn signal.</b> For these features, install the full APK from our home page. They are two separate apps, so the APK does not install over the Google Play version.</div>
+    <div class="faq"><details><summary>I have the Google Play version. How do I switch to the web APK?</summary>
+    <ol class="steps">
+      <li>In the old app: <b>Settings › App and help › Backup and restore</b>, save a copy to the phone.</li>
+      <li>Open Chrome, go to <a href="./?lang=en">nconnectapp.com</a>, download the APK and install it.</li>
+      <li>Open the new app, allow what it asks, then use <b>Backup and restore</b> to restore that copy.</li>
+      <li><b>Uninstall the Google Play version</b> so the two apps do not compete for the bike, then choose your bike and connect again.</li>
+    </ol>
+    </details></div>
     <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
     <p>Install the IPA with the <a href="ios-install.html">iPhone install guide</a> (with videos). Allow Camera, Bluetooth, Location "Always" and <b>Local Network</b>, then choose your bike as above.</p>
     <p>Real rider walkthrough by <a href="https://www.youtube.com/@NenadPOV" target="_blank" rel="noopener"><b>Nenad POV</b></a> showing the full setup from installing NConnect with <b>Sideloadly</b> to scanning the Zontes 368G QR and running wireless <b>Apple CarPlay</b> with no extra hardware: <a href="https://www.youtube.com/watch?v=5u5IIgCcfT8" target="_blank" rel="noopener"><b>Watch on YouTube ›</b></a></p>
@@ -306,17 +355,43 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   </section>
 
   <section class="box" id="en-5">
-    <h2>5. Controlling NConnect & Free Bike Unlock (Zontes 368G V1)</h2>
-    <h3>Zontes 368G V1 only (2024–2025, 2-button SET / MOD) — Free Bike Unlock</h3>
-    <p><b>Zontes 368G V1</b> supports <b>Free Bike Unlock</b> (Android & iOS, zero ECU modification, keeps the other 3 stock screens Adventure / Sport / Style untouched with 1-tap factory restore). Not for Zontes 368G V2 (5-way joystick) or other Zontes models.</p>
+    <h2>5. Dash Unlock, stock dash themes and rear cam on turn signal</h2>
+    <h3>Which bikes?</h3>
+    <table class="keys"><thead><tr><th>Bike</th><th>Android (web APK)</th><th>iPhone</th></tr></thead><tbody><tr><td>368G V1, 368K, 368D</td><td><b class="kl">Android: </b>Yes</td><td><b class="kl">iPhone: </b>Yes</td></tr><tr><td>368G V2 (5-way joystick)</td><td><b class="kl">Android: </b>Yes</td><td><b class="kl">iPhone: </b>Not yet</td></tr><tr><td>368E, 350, GK350, 703, 125, 150</td><td><b class="kl">Android: </b>Not yet</td><td><b class="kl">iPhone: </b>Not yet</td></tr></tbody></table>
+    <p>Unlock is free, does not touch the ECU, and <b>Restore Stock</b> puts the dash back. Bikes without Unlock still get the map, navigation and bike lock / unlock as usual.</p>
+    <div class="tip"><b>Before anything is sent to the dash:</b> bike parked on its stand, healthy battery. During the install keep the ignition on and stay in the app.</div>
+    <h3>Free Unlock</h3>
     <ol class="steps">
-      <li>Connect your phone to the bike's <b>ZT_…</b> <span class="nw">Wi-Fi</span> in NConnect.</li>
-      <li>On the dash hold <b>SET</b> › <b>Menu</b> › <b>Interface</b> › switch to <b>page 4 (City)</b>.</li>
-      <li>Verify the bike <span class="nw">Wi-Fi</span> is still stably connected and tap <b>Bike Unlock</b> in NConnect (~15s; keep ignition ON).</li>
-      <li>Turn ignition completely OFF for 5s then back ON. Seeing the new NConnect interface on page 4 (City) confirms success — control NConnect directly with the stock keys: <b>1× SET</b> Up / Prev · <b>2× SET</b> Back · <b>1× MOD</b> Down / Next · <b>2× MOD</b> OK / Select · <b>Hold SET / MOD</b> stays 100% stock bike Menu.</li>
+      <li>Connect the phone to the dash <span class="nw">Wi-Fi</span> <b>ZT_…</b> in NConnect once.</li>
+      <li>On Home open the <b>Zontes 368G dash</b> card. If you see <b>Share to unlock for free</b>: share the post publicly, tap <b>Submit link for unlock review</b> and wait for approval.</li>
+      <li>Once approved, join the bike <span class="nw">Wi-Fi</span> again, tap Unlock and wait about 15 seconds.</li>
+      <li>Turn the ignition completely off for 5 seconds, then on again.</li>
     </ol>
     <p><a href="https://youtu.be/fx_o9TUpY74" target="_blank" rel="noopener"><b>Watch the Unlock & SET / MOD video guide on YouTube (EN / ไทย Sub) ›</b></a></p>
-    <h3>Other Zontes models (one-way projection)</h3>
+    <h3>After Unlock: 368G V1, 368K, 368D</h3>
+    <p>Hold <b>SET</b> › <b>Menu</b> › <b>Interface</b> › <b>page 4 (City)</b> is the NConnect screen. Use the stock keys: <b>1× SET</b> Up / previous · <b>2× SET</b> Back · <b>1× MOD</b> Down / next · <b>2× MOD</b> OK. <b>Holding SET / MOD</b> still opens the bike's own menu.</p>
+    <h3>After Unlock: 368G V2 (joystick) <span class="tag t-and">Android</span></h3>
+    <ul class="dots">
+      <li><b>Menu › Display › Screen 4 (Connection)</b> is NConnect full screen. Screen 1 is the full-screen dash, Screen 2 is split with the map, Screen 3 (Adventure) stays stock.</li>
+      <li>On Screen 2 or Screen 4, <b>hold the joystick RIGHT for about 1 second</b> to control NConnect with it. <b>Hold OK</b> to go back to the stock menu.</li>
+      <li>While the joystick controls NConnect, heated grip and seat settings are locked; they work again once you go back.</li>
+    </ul>
+    <h3>Change the stock dash theme</h3>
+    <ol class="steps">
+      <li>Open the <b>Zontes 368G dash</b> card, go to <b>Dash theme</b> and tap a theme to preview it.</li>
+      <li>While you have Internet, tap <b>Download the pack</b>.</li>
+      <li>Join the bike <span class="nw">Wi-Fi</span> and tap <b>Install on dash</b>. The first time, turn the ignition off for 5 seconds afterwards, then on.</li>
+      <li>On the dash choose page 1 or page 2 to see the new theme.</li>
+    </ol>
+    <h3>Rear cam on turn signal (off by default)</h3>
+    <ol class="steps">
+      <li>In the <b>Zontes 368G dash</b> card, scroll down and turn on <b>Rear cam on turn signal</b>.</li>
+      <li>To keep the stock theme: choose <b>Full Stock Mode</b>, then tap <b>Install Full Stock + Turn-Signal Cam</b>.</li>
+      <li>With the bike parked, tap <b>Test Rear Cam</b>, then switch on a turn signal to check.</li>
+    </ol>
+    <p>The bike needs a working dash camera. The picture is only an aid, so keep checking your mirrors.</p>
+    <div class="tip"><b>The app says there is a new dash version?</b> Join the bike <span class="nw">Wi-Fi</span>, tap <b>Update now</b>, then turn the ignition off for 5 seconds and on again. Updating the app does not update the dash by itself.</div>
+    <h3>Models without Unlock (one-way projection)</h3>
     <p>On other Zontes models without Bike Unlock, projection is one-way so handlebar keys do not control NConnect directly. Change screen, OK, zoom with one of these:</p>
     <ul class="dots">
       <li><b>Home-screen widget</b> <span class="tag t-and">Android</span>: Zontes card › <b>Add widget to home screen</b>. One tap, no need to open the app. ◀ zooms out, ▶ zooms in (on the music screen: previous / next track).</li>
@@ -329,7 +404,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="en-6">
     <h2>6. Zontes features</h2>
     <ul class="dots">
-      <li><b>Zontes 368G V1 Studio (V1 only)</b>: customize stock dash themes (GTA VI, Christmas, M Performance, custom wallpapers) with 1-tap restore, plus <b>Native CarPlay</b> directly on the dash.</li>
+      <li><b>Stock dash themes and rear cam on turn signal</b> for 368G V1 / V2, 368K, 368D: see <a href="#en-5">section 5</a>.</li>
       <li>The bike's <b>own tyre pressure sensors</b> on the dash and in the app.</li>
       <li><b>Zontes bike control</b>: unlock / lock, seat, fuel cap, <b>Find the bike in a car park</b> (lights and horn), battery voltage, ambient lights.</li>
       <li><b>Dash camera (DVR)</b>: play back video if the bike has the camera.</li>
@@ -350,6 +425,10 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 
   <section class="box faq" id="en-8">
     <h2>8. Troubleshooting</h2>
+    <details><summary>I cannot find Unlock, dash themes or the rear cam on turn signal</summary>
+      <p>Android: you probably have the Google Play version, so install the <a href="./?lang=en">web APK</a>. If you already use the web APK, check that the right model is chosen, then download the latest APK again and install it over: 368G V2 support was added to 1.1.3 without changing the version number. iPhone: not available for 368G V2 yet.</p></details>
+    <details><summary>The rear cam on turn signal is on but shows no picture</summary>
+      <p>Check that the bike's own dash camera works, switch the option on again while on the bike <span class="nw">Wi-Fi</span>, then turn the ignition off for 5 seconds and on. If the app says there is a new dash version, update that first.</p></details>
     <details><summary>I tapped Connect but no map</summary>
       <p>Wait about a minute for the dash <span class="nw">Wi-Fi</span>. Still nothing: switch the bike off and on, Disconnect, then Connect to bike.</p></details>
     <details><summary>The app says another app holds the link to the dash</summary>
@@ -369,7 +448,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guía · Zontes</div>
   <h1>Usar NConnect en una Zontes</h1>
   <p class="lead">Desde instalar la app hasta el mapa en el tablero, en Android y iPhone, más el control de la moto (desbloquear, bloquear), la presión de neumáticos y lo que hay que tener en cuenta. Para Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#es-video">Videos guía</a><a href="#es-1">1. Instalar</a><a href="#es-2">2. Primera vez: mapa</a><a href="#es-3">3. Control de la moto</a><a href="#es-4">4. Cada salida</a><a href="#es-5">5. Controlar NConnect</a><a href="#es-6">6. Funciones Zontes</a><a href="#es-7">7. A tener en cuenta</a><a href="#es-8">8. Problemas</a></div>
+  <div class="toc"><a href="#es-video">Videos guía</a><a href="#es-1">1. Instalar</a><a href="#es-2">2. Primera vez: mapa</a><a href="#es-3">3. Control de la moto</a><a href="#es-4">4. Cada salida</a><a href="#es-5">5. Unlock, temas, cámara</a><a href="#es-6">6. Funciones Zontes</a><a href="#es-7">7. A tener en cuenta</a><a href="#es-8">8. Problemas</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-zontes-368g-mperf.webp" alt="Zontes 368G V1 tema M Performance con Apple CarPlay" loading="lazy"><figcaption>Zontes 368G V1 · Tema M Performance con Apple CarPlay.</figcaption></figure>
     <figure class="shot"><img src="assets/real-zontes-368g-gtavi.webp" alt="Zontes 368G V1 tema GTA VI desde NConnect Studio" loading="lazy"><figcaption>Zontes 368G V1 · Tema personalizado GTA VI de NConnect Studio.</figcaption></figure>
@@ -401,6 +480,15 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <li>Abre NConnect y permite lo que pide: <b>Cámara</b> (escanear el QR), <b>Dispositivos cercanos</b>, <b>Ubicación "Permitir todo el tiempo"</b>, <b>Notificaciones</b>. Desactiva la optimización de batería para NConnect.</li>
       <li>Elige tu moto: <b>Zontes</b> › tu modelo.</li>
     </ol>
+    <div class="tip"><b>¿Google Play o el APK de la web?</b><br><b>La versión de Google Play no incluye Unlock, temas del tablero original ni cámara trasera al intermitente.</b> Para usarlos, instala el APK completo desde nuestra página de inicio. Son dos apps distintas: el APK no se instala encima de la versión de Google Play.</div>
+    <div class="faq"><details><summary>Tengo la versión de Google Play. ¿Cómo paso al APK de la web?</summary>
+    <ol class="steps">
+      <li>En la app antigua: <b>Ajustes › App y ayuda › Copia y restauración</b>, guarda una copia en el móvil.</li>
+      <li>Abre Chrome, entra en <a href="./?lang=es">nconnectapp.com</a>, descarga el APK e instálalo.</li>
+      <li>Abre la app nueva, concede los permisos y restaura esa copia en <b>Copia y restauración</b>.</li>
+      <li><b>Desinstala la versión de Google Play</b> para que las dos apps no compitan por la moto; luego elige tu moto y conecta de nuevo.</li>
+    </ol>
+    </details></div>
     <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
     <p>Instala el IPA con la <a href="ios-install.html">guía de instalación en iPhone</a> (con videos). Permite Cámara, Bluetooth, Ubicación "Siempre" y <b>Red local</b>, y elige tu moto como arriba.</p>
     <p>Video práctico de la comunidad (<a href="https://www.youtube.com/@NenadPOV" target="_blank" rel="noopener"><b>Nenad POV</b></a>) paso a paso: instalación con <b>Sideloadly</b>, escaneo del QR en Zontes 368G y <b>Apple CarPlay inalámbrico</b> sin aparatos extra: <a href="https://www.youtube.com/watch?v=5u5IIgCcfT8" target="_blank" rel="noopener"><b>Ver en YouTube ›</b></a></p>
@@ -439,7 +527,42 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   </section>
 
   <section class="box" id="es-5">
-    <h2>5. Controlar NConnect en ruta</h2>
+    <h2>5. Unlock del tablero, temas y cámara trasera al intermitente</h2>
+    <h3>¿En qué motos?</h3>
+    <table class="keys"><thead><tr><th>Moto</th><th>Android (APK de la web)</th><th>iPhone</th></tr></thead><tbody><tr><td>368G V1, 368K, 368D</td><td><b class="kl">Android: </b>Sí</td><td><b class="kl">iPhone: </b>Sí</td></tr><tr><td>368G V2 (joystick de 5 direcciones)</td><td><b class="kl">Android: </b>Sí</td><td><b class="kl">iPhone: </b>Todavía no</td></tr><tr><td>368E, 350, GK350, 703, 125, 150</td><td><b class="kl">Android: </b>Todavía no</td><td><b class="kl">iPhone: </b>Todavía no</td></tr></tbody></table>
+    <p>Unlock es gratis, no toca la ECU y <b>Restaurar original</b> devuelve el tablero a su estado. Las motos sin Unlock siguen teniendo mapa, navegación y bloqueo / desbloqueo de la moto.</p>
+    <div class="tip"><b>Antes de enviar algo al tablero:</b> moto parada sobre la pata de cabra y batería en buen estado. Durante la instalación no quites el contacto ni salgas de la app.</div>
+    <h3>Unlock gratis</h3>
+    <ol class="steps">
+      <li>Conecta el móvil una vez al <span class="nw">Wi-Fi</span> del tablero <b>ZT_…</b> en NConnect.</li>
+      <li>En Inicio abre la tarjeta <b>Tablero Zontes 368G</b>. Si aparece <b>Comparte para desbloquear gratis</b>: comparte la publicación en modo público, toca <b>Enviar enlace para aprobar desbloqueo</b> y espera la aprobación.</li>
+      <li>Una vez aprobado, vuelve al <span class="nw">Wi-Fi</span> de la moto, toca Unlock y espera unos 15 segundos.</li>
+      <li>Quita el contacto por completo 5 segundos y vuelve a ponerlo.</li>
+    </ol>
+    <h3>Después del Unlock: 368G V1, 368K, 368D</h3>
+    <p>Mantén <b>SET</b> › <b>Menu</b> › <b>Interface</b> › <b>página 4 (City)</b>: es la pantalla de NConnect. Teclas originales: <b>1× SET</b> Arriba / anterior · <b>2× SET</b> Atrás · <b>1× MOD</b> Abajo / siguiente · <b>2× MOD</b> OK. <b>Mantener SET / MOD</b> sigue abriendo el menú de la moto.</p>
+    <h3>Después del Unlock: 368G V2 (joystick) <span class="tag t-and">Android</span></h3>
+    <ul class="dots">
+      <li><b>Menu › Display › Pantalla 4 (Connection)</b> es NConnect a pantalla completa. La 1 es el tablero completo, la 2 está dividida con el mapa y la 3 (Adventure) queda original.</li>
+      <li>En la pantalla 2 o 4, <b>mantén el joystick a la DERECHA 1 segundo</b> para controlar NConnect. <b>Mantén OK</b> para volver al menú original.</li>
+      <li>Mientras el joystick controla NConnect, los ajustes de puños y asiento calefactables quedan bloqueados; vuelven al salir.</li>
+    </ul>
+    <h3>Cambiar el tema del tablero original</h3>
+    <ol class="steps">
+      <li>Abre la tarjeta <b>Tablero Zontes 368G</b>, entra en <b>Tema del tablero</b> y toca un tema para verlo.</li>
+      <li>Con Internet, toca <b>Descargar el paquete</b>.</li>
+      <li>Conéctate al <span class="nw">Wi-Fi</span> de la moto y toca <b>Instalar en el tablero</b>. La primera vez, quita el contacto 5 segundos al terminar y vuelve a ponerlo.</li>
+      <li>En el tablero elige la página 1 o 2 para ver el tema nuevo.</li>
+    </ol>
+    <h3>Cámara trasera al intermitente (desactivada de fábrica)</h3>
+    <ol class="steps">
+      <li>En la tarjeta <b>Tablero Zontes 368G</b>, baja y activa <b>Cámara trasera al intermitente</b>.</li>
+      <li>Para conservar el tema original: elige <b>Modo Original</b> y toca <b>Instalar Original + Cámara direccional</b>.</li>
+      <li>Con la moto parada, toca <b>Probar cámara</b> y pon un intermitente para comprobarlo.</li>
+    </ol>
+    <p>La moto necesita una cámara de tablero que funcione. La imagen es solo una ayuda: sigue mirando los espejos.</p>
+    <div class="tip"><b>¿La app avisa de una versión nueva del tablero?</b> Conéctate al <span class="nw">Wi-Fi</span> de la moto, toca <b>Actualizar ahora</b> y luego quita el contacto 5 segundos. Actualizar la app no actualiza el tablero.</div>
+    <h3>Modelos sin Unlock (proyección en un solo sentido)</h3>
     <p>La proyección del tablero Zontes es <b>en un solo sentido</b>: las teclas de la piña no pueden controlar NConnect. Cambia de pantalla, OK y zoom con una de estas opciones:</p>
     <ul class="dots">
       <li><b>Widget en la pantalla de inicio</b> <span class="tag t-and">Android</span>: tarjeta Zontes › <b>Añadir widget a la pantalla de inicio</b>. Un toque, sin abrir la app. ◀ aleja, ▶ acerca (en la pantalla de música: pista anterior / siguiente).</li>
@@ -452,6 +575,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="es-6">
     <h2>6. Funciones Zontes</h2>
     <ul class="dots">
+      <li><b>Temas del tablero original y cámara trasera al intermitente</b> para 368G V1 / V2, 368K y 368D: ver <a href="#es-5">sección 5</a>.</li>
       <li>Los <b>sensores de presión de neumáticos de la propia moto</b> en el tablero y en la app.</li>
       <li><b>Control de la moto Zontes</b>: desbloquear / bloquear, asiento, tapón de gasolina, <b>encontrar la moto en un aparcamiento</b> (luces y claxon), voltaje de la batería, luces ambiente.</li>
       <li><b>Cámara del tablero (DVR)</b>: reproducir videos si la moto tiene la cámara.</li>
@@ -472,6 +596,10 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 
   <section class="box faq" id="es-8">
     <h2>8. Solución de problemas</h2>
+    <details><summary>No encuentro Unlock, los temas o la cámara al intermitente</summary>
+      <p>Android: seguramente tienes la versión de Google Play; instala el <a href="./?lang=es">APK de la web</a>. Si ya usas el APK de la web, comprueba que elegiste el modelo correcto y descarga otra vez el último APK para instalarlo encima: la 368G V2 se añadió a la 1.1.3 sin cambiar el número de versión. iPhone: todavía no disponible para la 368G V2.</p></details>
+    <details><summary>La cámara al intermitente está activada pero no hay imagen</summary>
+      <p>Comprueba que la cámara de la moto funciona, vuelve a activar la opción conectado al <span class="nw">Wi-Fi</span> de la moto y quita el contacto 5 segundos. Si la app avisa de una versión nueva del tablero, actualízala antes.</p></details>
     <details><summary>Toqué Conectar pero no hay mapa</summary>
       <p>Espera un minuto al <span class="nw">Wi-Fi</span> del tablero. Si sigue sin nada: apaga y enciende la moto, Desconectar y luego Conectar a la moto.</p></details>
     <details><summary>La app dice que otra app tiene el enlace con el tablero</summary>
@@ -491,7 +619,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guida · Zontes</div>
   <h1>Usare NConnect su una Zontes</h1>
   <p class="lead">Dall'installazione dell'app alla mappa sul cruscotto, su Android e iPhone, più il controllo della moto (sblocco, blocco), la pressione gomme e i punti a cui fare attenzione. Per Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#it-video">Video guida</a><a href="#it-1">1. Installazione</a><a href="#it-2">2. Prima volta: mappa</a><a href="#it-3">3. Controllo moto</a><a href="#it-4">4. A ogni uscita</a><a href="#it-5">5. Comandare NConnect</a><a href="#it-6">6. Funzioni Zontes</a><a href="#it-7">7. Da sapere</a><a href="#it-8">8. Problemi</a></div>
+  <div class="toc"><a href="#it-video">Video guida</a><a href="#it-1">1. Installazione</a><a href="#it-2">2. Prima volta: mappa</a><a href="#it-3">3. Controllo moto</a><a href="#it-4">4. A ogni uscita</a><a href="#it-5">5. Unlock, temi, retrocamera</a><a href="#it-6">6. Funzioni Zontes</a><a href="#it-7">7. Da sapere</a><a href="#it-8">8. Problemi</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-zontes-368g-mperf.webp" alt="Zontes 368G V1 tema M Performance con Apple CarPlay" loading="lazy"><figcaption>Zontes 368G V1 · Tema M Performance con Apple CarPlay.</figcaption></figure>
     <figure class="shot"><img src="assets/real-zontes-368g-gtavi.webp" alt="Zontes 368G V1 tema GTA VI di NConnect Studio" loading="lazy"><figcaption>Zontes 368G V1 · Tema personalizzato GTA VI con NConnect Studio.</figcaption></figure>
@@ -523,6 +651,15 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <li>Apri NConnect e concedi ciò che chiede: <b>Fotocamera</b> (scansione QR), <b>Dispositivi nelle vicinanze</b>, <b>Posizione "Consenti sempre"</b>, <b>Notifiche</b>. Disattiva l'ottimizzazione batteria per NConnect.</li>
       <li>Scegli la moto: <b>Zontes</b> › il tuo modello.</li>
     </ol>
+    <div class="tip"><b>Google Play o APK dal sito?</b><br><b>La versione Google Play non include Unlock, temi del cruscotto originale e retrocamera con la freccia.</b> Per usarli, installa l'APK completo dalla nostra pagina iniziale. Sono due app separate: l'APK non si installa sopra la versione Google Play.</div>
+    <div class="faq"><details><summary>Ho la versione Google Play. Come passo all'APK dal sito?</summary>
+    <ol class="steps">
+      <li>Nella vecchia app: <b>Impostazioni › App e assistenza › Backup e ripristino</b>, salva una copia sul telefono.</li>
+      <li>Apri Chrome, vai su <a href="./?lang=it">nconnectapp.com</a>, scarica l'APK e installalo.</li>
+      <li>Apri la nuova app, concedi i permessi e ripristina quella copia da <b>Backup e ripristino</b>.</li>
+      <li><b>Disinstalla la versione Google Play</b> così le due app non si contendono la moto, poi scegli la moto e ricollegati.</li>
+    </ol>
+    </details></div>
     <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
     <p>Installa l'IPA con la <a href="ios-install.html">guida di installazione per iPhone</a> (con video). Consenti Fotocamera, Bluetooth, Posizione "Sempre" e <b>Rete locale</b>, poi scegli la moto come sopra.</p>
     <p>Video guida reale della community (<a href="https://www.youtube.com/@NenadPOV" target="_blank" rel="noopener"><b>Nenad POV</b></a>): installazione su iPhone con <b>Sideloadly</b>, scansione QR su Zontes 368G e <b>Apple CarPlay wireless</b> senza box esterni: <a href="https://www.youtube.com/watch?v=5u5IIgCcfT8" target="_blank" rel="noopener"><b>Guarda su YouTube ›</b></a></p>
@@ -561,7 +698,42 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   </section>
 
   <section class="box" id="it-5">
-    <h2>5. Comandare NConnect in marcia</h2>
+    <h2>5. Unlock del cruscotto, temi e retrocamera con la freccia</h2>
+    <h3>Su quali moto?</h3>
+    <table class="keys"><thead><tr><th>Moto</th><th>Android (APK dal sito)</th><th>iPhone</th></tr></thead><tbody><tr><td>368G V1, 368K, 368D</td><td><b class="kl">Android: </b>Sì</td><td><b class="kl">iPhone: </b>Sì</td></tr><tr><td>368G V2 (joystick a 5 direzioni)</td><td><b class="kl">Android: </b>Sì</td><td><b class="kl">iPhone: </b>Non ancora</td></tr><tr><td>368E, 350, GK350, 703, 125, 150</td><td><b class="kl">Android: </b>Non ancora</td><td><b class="kl">iPhone: </b>Non ancora</td></tr></tbody></table>
+    <p>Unlock è gratuito, non tocca la centralina e <b>Ripristina originale</b> riporta il cruscotto com'era. Le moto senza Unlock hanno comunque mappa, navigazione e sblocco / blocco della moto.</p>
+    <div class="tip"><b>Prima di inviare qualcosa al cruscotto:</b> moto ferma sul cavalletto e batteria in buono stato. Durante l'installazione non spegnere il quadro e non uscire dall'app.</div>
+    <h3>Unlock gratuito</h3>
+    <ol class="steps">
+      <li>Collega una volta il telefono al <span class="nw">Wi-Fi</span> del cruscotto <b>ZT_…</b> in NConnect.</li>
+      <li>Nella Home apri la scheda <b>Cruscotto Zontes 368G</b>. Se vedi <b>Condividi per sbloccare gratis</b>: condividi il post in modalità pubblica, tocca <b>Invia link per approvazione</b> e attendi.</li>
+      <li>Dopo l'approvazione, torna sul <span class="nw">Wi-Fi</span> della moto, tocca Unlock e attendi circa 15 secondi.</li>
+      <li>Spegni del tutto il quadro per 5 secondi, poi riaccendilo.</li>
+    </ol>
+    <h3>Dopo l'Unlock: 368G V1, 368K, 368D</h3>
+    <p>Tieni premuto <b>SET</b> › <b>Menu</b> › <b>Interface</b> › <b>pagina 4 (City)</b>: è la schermata di NConnect. Tasti originali: <b>1× SET</b> Su / precedente · <b>2× SET</b> Indietro · <b>1× MOD</b> Giù / successiva · <b>2× MOD</b> OK. <b>Tenendo premuto SET / MOD</b> si apre sempre il menu della moto.</p>
+    <h3>Dopo l'Unlock: 368G V2 (joystick) <span class="tag t-and">Android</span></h3>
+    <ul class="dots">
+      <li><b>Menu › Display › Schermata 4 (Connection)</b> è NConnect a schermo intero. La 1 è il cruscotto intero, la 2 è divisa con la mappa, la 3 (Adventure) resta originale.</li>
+      <li>Nella schermata 2 o 4, <b>tieni il joystick a DESTRA per circa 1 secondo</b> per comandare NConnect. <b>Tieni premuto OK</b> per tornare al menu originale.</li>
+      <li>Mentre il joystick comanda NConnect, le regolazioni di manopole e sella riscaldate sono bloccate; tornano attive quando esci.</li>
+    </ul>
+    <h3>Cambiare il tema del cruscotto originale</h3>
+    <ol class="steps">
+      <li>Apri la scheda <b>Cruscotto Zontes 368G</b>, vai su <b>Tema del cruscotto</b> e tocca un tema per l'anteprima.</li>
+      <li>Quando hai Internet, tocca <b>Scarica il pacchetto</b>.</li>
+      <li>Collegati al <span class="nw">Wi-Fi</span> della moto e tocca <b>Installa sul cruscotto</b>. La prima volta, alla fine spegni il quadro per 5 secondi e riaccendilo.</li>
+      <li>Sul cruscotto scegli la pagina 1 o 2 per vedere il nuovo tema.</li>
+    </ol>
+    <h3>Retrocamera con la freccia (disattivata di serie)</h3>
+    <ol class="steps">
+      <li>Nella scheda <b>Cruscotto Zontes 368G</b>, scorri e attiva <b>Retrocamera con la freccia</b>.</li>
+      <li>Per tenere il tema originale: scegli <b>Modalità Originale</b> e tocca <b>Installa Originale + Retrocamera freccia</b>.</li>
+      <li>A moto ferma, tocca <b>Prova camera</b>, poi metti una freccia per controllare.</li>
+    </ol>
+    <p>La moto deve avere una dashcam funzionante. L'immagine è solo un aiuto: continua a guardare gli specchietti.</p>
+    <div class="tip"><b>L'app segnala una nuova versione del cruscotto?</b> Collegati al <span class="nw">Wi-Fi</span> della moto, tocca <b>Aggiorna ora</b>, poi spegni il quadro per 5 secondi. Aggiornare l'app non aggiorna il cruscotto.</div>
+    <h3>Modelli senza Unlock (proiezione a senso unico)</h3>
     <p>La proiezione sul cruscotto Zontes è <b>a senso unico</b>: i tasti del blocchetto non comandano NConnect. Cambia schermata, OK e zoom con uno di questi:</p>
     <ul class="dots">
       <li><b>Widget nella Home</b> <span class="tag t-and">Android</span>: scheda Zontes › <b>Aggiungi widget alla Home</b>. Un tocco, senza aprire l'app. ◀ riduce, ▶ ingrandisce la mappa (nella musica: brano precedente / successivo).</li>
@@ -574,6 +746,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="it-6">
     <h2>6. Funzioni per Zontes</h2>
     <ul class="dots">
+      <li><b>Temi del cruscotto originale e retrocamera con la freccia</b> per 368G V1 / V2, 368K e 368D: vedi la <a href="#it-5">sezione 5</a>.</li>
       <li>I <b>sensori pressione gomme originali</b> della moto sul cruscotto e nell'app.</li>
       <li><b>Comandi moto Zontes</b>: sblocco / blocco, sella, tappo serbatoio, <b>Trova la moto nel parcheggio</b> (luci e clacson), tensione batteria, luci decorative.</li>
       <li><b>Dashcam (DVR)</b>: rivedi i video se la moto ha la telecamera.</li>
@@ -594,6 +767,10 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 
   <section class="box faq" id="it-8">
     <h2>8. Problemi</h2>
+    <details><summary>Non trovo Unlock, i temi o la retrocamera con la freccia</summary>
+      <p>Android: probabilmente hai la versione Google Play; installa l'<a href="./?lang=it">APK dal sito</a>. Se usi già l'APK dal sito, controlla di aver scelto il modello giusto e riscarica l'ultimo APK per installarlo sopra: la 368G V2 è stata aggiunta alla 1.1.3 senza cambiare il numero di versione. iPhone: non ancora disponibile per la 368G V2.</p></details>
+    <details><summary>La retrocamera con la freccia è attiva ma non si vede nulla</summary>
+      <p>Controlla che la dashcam della moto funzioni, riattiva l'opzione mentre sei sul <span class="nw">Wi-Fi</span> della moto, poi spegni il quadro per 5 secondi. Se l'app segnala una nuova versione del cruscotto, aggiornala prima.</p></details>
     <details><summary>Ho toccato Connetti ma la mappa non compare</summary>
       <p>Attendi circa un minuto per il <span class="nw">Wi-Fi</span> del cruscotto. Ancora niente: spegni e riaccendi la moto, Disconnetti, poi Connetti alla moto.</p></details>
     <details><summary>L'app dice che un'altra app tiene il collegamento</summary>
@@ -613,7 +790,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <div class="eyebrow">Guide · Zontes</div>
   <h1>Utiliser NConnect sur une Zontes</h1>
   <p class="lead">De l'installation de l'application à la carte sur le tableau de bord, sur Android et iPhone, avec le contrôle de la moto (déverrouillage, verrouillage), la pression des pneus et les points à surveiller. Pour Zontes 368G / K / E, 350M / D / E, 703F / 703T, 125X / V.</p>
-  <div class="toc"><a href="#fr-video">Vidéos guide</a><a href="#fr-1">1. Installation</a><a href="#fr-2">2. Première fois : carte</a><a href="#fr-3">3. Contrôle de la moto</a><a href="#fr-4">4. À chaque trajet</a><a href="#fr-5">5. Piloter NConnect</a><a href="#fr-6">6. Fonctions Zontes</a><a href="#fr-7">7. À savoir</a><a href="#fr-8">8. Dépannage</a></div>
+  <div class="toc"><a href="#fr-video">Vidéos guide</a><a href="#fr-1">1. Installation</a><a href="#fr-2">2. Première fois : carte</a><a href="#fr-3">3. Contrôle de la moto</a><a href="#fr-4">4. À chaque trajet</a><a href="#fr-5">5. Unlock, thèmes, caméra</a><a href="#fr-6">6. Fonctions Zontes</a><a href="#fr-7">7. À savoir</a><a href="#fr-8">8. Dépannage</a></div>
   <div class="shots" data-real-gallery="1">
     <figure class="shot"><img src="assets/real-zontes-368g-mperf.webp" alt="Zontes 368G V1 thème M Performance avec Apple CarPlay" loading="lazy"><figcaption>Zontes 368G V1 · Thème M Performance avec Apple CarPlay.</figcaption></figure>
     <figure class="shot"><img src="assets/real-zontes-368g-gtavi.webp" alt="Zontes 368G V1 thème GTA VI NConnect Studio" loading="lazy"><figcaption>Zontes 368G V1 · Thème personnalisé GTA VI via NConnect Studio.</figcaption></figure>
@@ -645,6 +822,15 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
       <li>Ouvrez NConnect et accordez ce qu'il demande : <b>Appareil photo</b> (scan QR), <b>Appareils à proximité</b>, <b>Localisation « Toujours autoriser »</b>, <b>Notifications</b>. Désactivez l'optimisation de batterie pour NConnect.</li>
       <li>Choisissez la moto : <b>Zontes</b> › votre modèle.</li>
     </ol>
+    <div class="tip"><b>Google Play ou l'APK du site ?</b><br><b>La version Google Play ne contient ni Unlock, ni les thèmes du compteur d'origine, ni la caméra arrière au clignotant.</b> Pour ces fonctions, installez l'APK complet depuis notre page d'accueil. Ce sont deux applications distinctes : l'APK ne s'installe pas par-dessus la version Google Play.</div>
+    <div class="faq"><details><summary>J'ai la version Google Play. Comment passer à l'APK du site ?</summary>
+    <ol class="steps">
+      <li>Dans l'ancienne application : <b>Réglages › Application et aide › Sauvegarde et restauration</b>, enregistrez une copie sur le téléphone.</li>
+      <li>Ouvrez Chrome, allez sur <a href="./?lang=fr">nconnectapp.com</a>, téléchargez l'APK et installez-le.</li>
+      <li>Ouvrez la nouvelle application, accordez les autorisations, puis restaurez cette copie dans <b>Sauvegarde et restauration</b>.</li>
+      <li><b>Désinstallez la version Google Play</b> pour que les deux applications ne se disputent pas la moto, puis choisissez la moto et reconnectez-vous.</li>
+    </ol>
+    </details></div>
     <h3>iPhone <span class="tag t-ios">iPhone</span></h3>
     <p>Installez l'IPA avec le <a href="ios-install.html">guide d'installation iPhone</a> (avec vidéos). Autorisez Appareil photo, Bluetooth, Localisation « Toujours » et <b>Réseau local</b>, puis choisissez la moto comme ci-dessus.</p>
     <p>Vidéo pas à pas de la communauté (<a href="https://www.youtube.com/@NenadPOV" target="_blank" rel="noopener"><b>Nenad POV</b></a>) : installation sur iPhone via <b>Sideloadly</b>, scan du QR sur Zontes 368G et <b>Apple CarPlay sans fil</b> sans boîtier externe : <a href="https://www.youtube.com/watch?v=5u5IIgCcfT8" target="_blank" rel="noopener"><b>Voir sur YouTube ›</b></a></p>
@@ -683,7 +869,42 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   </section>
 
   <section class="box" id="fr-5">
-    <h2>5. Piloter NConnect en roulant</h2>
+    <h2>5. Unlock du compteur, thèmes et caméra arrière au clignotant</h2>
+    <h3>Sur quelles motos ?</h3>
+    <table class="keys"><thead><tr><th>Moto</th><th>Android (APK du site)</th><th>iPhone</th></tr></thead><tbody><tr><td>368G V1, 368K, 368D</td><td><b class="kl">Android: </b>Oui</td><td><b class="kl">iPhone: </b>Oui</td></tr><tr><td>368G V2 (joystick 5 directions)</td><td><b class="kl">Android: </b>Oui</td><td><b class="kl">iPhone: </b>Pas encore</td></tr><tr><td>368E, 350, GK350, 703, 125, 150</td><td><b class="kl">Android: </b>Pas encore</td><td><b class="kl">iPhone: </b>Pas encore</td></tr></tbody></table>
+    <p>Unlock est gratuit, ne touche pas au calculateur et <b>Restaurer d'origine</b> remet le compteur comme avant. Les motos sans Unlock gardent la carte, la navigation et le verrouillage / déverrouillage.</p>
+    <div class="tip"><b>Avant tout envoi vers le compteur :</b> moto à l'arrêt sur la béquille, batterie en bon état. Pendant l'installation, ne coupez pas le contact et ne quittez pas l'application.</div>
+    <h3>Unlock gratuit</h3>
+    <ol class="steps">
+      <li>Connectez une fois le téléphone au <span class="nw">Wi-Fi</span> du compteur <b>ZT_…</b> dans NConnect.</li>
+      <li>Sur l'accueil, ouvrez la carte <b>Compteur Zontes 368G</b>. Si vous voyez <b>Partager pour débloquer gratuitement</b> : partagez la publication en mode public, touchez <b>Envoyer le lien pour validation</b> et attendez.</li>
+      <li>Une fois validé, revenez sur le <span class="nw">Wi-Fi</span> de la moto, touchez Unlock et attendez environ 15 secondes.</li>
+      <li>Coupez complètement le contact 5 secondes, puis remettez-le.</li>
+    </ol>
+    <h3>Après l'Unlock : 368G V1, 368K, 368D</h3>
+    <p>Maintenez <b>SET</b> › <b>Menu</b> › <b>Interface</b> › <b>page 4 (City)</b> : c'est l'écran NConnect. Touches d'origine : <b>1× SET</b> Haut / précédent · <b>2× SET</b> Retour · <b>1× MOD</b> Bas / suivant · <b>2× MOD</b> OK. <b>Maintenir SET / MOD</b> ouvre toujours le menu de la moto.</p>
+    <h3>Après l'Unlock : 368G V2 (joystick) <span class="tag t-and">Android</span></h3>
+    <ul class="dots">
+      <li><b>Menu › Display › Écran 4 (Connection)</b> : NConnect en plein écran. L'écran 1 est le compteur complet, le 2 est partagé avec la carte, le 3 (Adventure) reste d'origine.</li>
+      <li>Sur l'écran 2 ou 4, <b>maintenez le joystick à DROITE environ 1 seconde</b> pour piloter NConnect. <b>Maintenez OK</b> pour revenir au menu d'origine.</li>
+      <li>Pendant que le joystick pilote NConnect, les réglages des poignées et de la selle chauffantes sont bloqués ; ils reviennent ensuite.</li>
+    </ul>
+    <h3>Changer le thème du compteur d'origine</h3>
+    <ol class="steps">
+      <li>Ouvrez la carte <b>Compteur Zontes 368G</b>, allez dans <b>Thème du compteur</b> et touchez un thème pour l'aperçu.</li>
+      <li>Avec Internet, touchez <b>Télécharger le pack</b>.</li>
+      <li>Rejoignez le <span class="nw">Wi-Fi</span> de la moto et touchez <b>Installer sur le compteur</b>. La première fois, coupez ensuite le contact 5 secondes puis remettez-le.</li>
+      <li>Sur le compteur, choisissez la page 1 ou 2 pour voir le nouveau thème.</li>
+    </ol>
+    <h3>Caméra arrière au clignotant (désactivée par défaut)</h3>
+    <ol class="steps">
+      <li>Dans la carte <b>Compteur Zontes 368G</b>, descendez et activez <b>Caméra arrière au clignotant</b>.</li>
+      <li>Pour garder le thème d'origine : choisissez <b>Mode 100 % Origine</b>, puis touchez <b>Installer Origine + Caméra clignotant</b>.</li>
+      <li>Moto à l'arrêt, touchez <b>Tester caméra</b>, puis mettez un clignotant pour vérifier.</li>
+    </ol>
+    <p>La moto doit avoir une caméra embarquée qui fonctionne. L'image n'est qu'une aide : continuez à regarder vos rétroviseurs.</p>
+    <div class="tip"><b>L'application signale une nouvelle version du compteur ?</b> Rejoignez le <span class="nw">Wi-Fi</span> de la moto, touchez <b>Mettre à jour</b>, puis coupez le contact 5 secondes. Mettre à jour l'application ne met pas à jour le compteur.</div>
+    <h3>Modèles sans Unlock (projection à sens unique)</h3>
     <p>La projection sur le tableau de bord Zontes est <b>à sens unique</b> : les touches des commodos ne pilotent pas NConnect. Changez d'écran, validez et zoomez avec l'un de ces moyens :</p>
     <ul class="dots">
       <li><b>Widget d'écran d'accueil</b> <span class="tag t-and">Android</span> : carte Zontes › <b>Ajouter le widget à l'accueil</b>. Une touche, sans ouvrir l'application. ◀ zoom arrière, ▶ zoom avant (sur l'écran musique : piste précédente / suivante).</li>
@@ -696,6 +917,7 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
   <section class="box" id="fr-6">
     <h2>6. Fonctions pour Zontes</h2>
     <ul class="dots">
+      <li><b>Thèmes du compteur d'origine et caméra arrière au clignotant</b> pour 368G V1 / V2, 368K et 368D : voir la <a href="#fr-5">section 5</a>.</li>
       <li>Les <b>capteurs de pression d'origine</b> de la moto au tableau de bord et dans l'application.</li>
       <li><b>Commandes de la Zontes</b> : déverrouillage / verrouillage, selle, trappe à carburant, <b>Retrouver la moto au parking</b> (feux et klaxon), tension de batterie, éclairage d'ambiance.</li>
       <li><b>Caméra embarquée (DVR)</b> : revoir les vidéos si la moto a la caméra.</li>
@@ -716,6 +938,10 @@ h1,h2,h3,summary,.toc a,figcaption{text-wrap:balance}p,li,td,.tip,.lead{text-wra
 
   <section class="box faq" id="fr-8">
     <h2>8. Dépannage</h2>
+    <details><summary>Je ne trouve pas Unlock, les thèmes ou la caméra au clignotant</summary>
+      <p>Android : vous avez sans doute la version Google Play ; installez l'<a href="./?lang=fr">APK du site</a>. Si vous utilisez déjà l'APK du site, vérifiez le modèle choisi et téléchargez à nouveau le dernier APK pour l'installer par-dessus : la 368G V2 a été ajoutée à la 1.1.3 sans changer le numéro de version. iPhone : pas encore disponible pour la 368G V2.</p></details>
+    <details><summary>La caméra au clignotant est activée mais aucune image</summary>
+      <p>Vérifiez que la caméra de la moto fonctionne, réactivez l'option en étant sur le <span class="nw">Wi-Fi</span> de la moto, puis coupez le contact 5 secondes. Si l'application signale une nouvelle version du compteur, installez-la d'abord.</p></details>
     <details><summary>J'ai touché Connecter mais pas de carte</summary>
       <p>Attendez environ une minute pour le <span class="nw">Wi-Fi</span> du tableau de bord. Toujours rien : coupez et remettez le contact, Déconnecter, puis Connecter à la moto.</p></details>
     <details><summary>L'application indique qu'une autre application tient la liaison</summary>

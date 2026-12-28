@@ -19,7 +19,9 @@
   var page = root.getAttribute("data-guide") || (location.pathname.split("/").pop() || "").replace(/\.html?$/, "");
   var native = (root.getAttribute("data-native") || "vi en").split(/\s+/);
   var src = native.indexOf("en") >= 0 ? "en" : native[0];
-  var avail = LANGS.filter(function (l) { return native.indexOf(l) >= 0 || DICT.indexOf(l) >= 0; });
+  // Languages only this page has a dictionary for: <html data-dict="pt"> (28/12/2026).
+  var extra = (root.getAttribute("data-dict") || "").split(/\s+/);
+  var avail = LANGS.filter(function (l) { return native.indexOf(l) >= 0 || DICT.indexOf(l) >= 0 || extra.indexOf(l) >= 0; });
 
   function fromBrowser() {
     var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);

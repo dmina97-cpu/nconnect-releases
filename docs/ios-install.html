@@ -131,6 +131,22 @@ ol.steps li b{color:var(--text)}
     </div>
   </section>
 
+  <!-- PORTUGUESE COMMUNITY VIDEO (SHOWN PROMINENTLY FOR ?lang=pt) -->
+  <section class="reel-card" id="ptVideoBox" hidden>
+    <span class="tag tag-free" style="display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px">Vídeo em Português · Comunidade NConnect</span>
+    <h2>Como instalar o NConnect no iPhone (Sideloadly) + Apple CarPlay na Zontes</h2>
+    <p>Passo a passo completo em português gravado por <b>Pedro Xavier</b> (5 min 49 s): download do Sideloadly no Mac, instalação do <code>NConnect .ipa</code>, permissões do iPhone e Apple CarPlay sem fio funcionando no painel original da Zontes 350E.</p>
+    <div class="video-wrap" style="aspect-ratio:16/10">
+      <video id="ptVideoEl" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/ios-install/iphone-sideloadly-poster.jpg">
+        <source src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/ios-install/iphone-sideloadly-pt.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="links-row">
+      <a class="btn btn-red" href="https://youtu.be/DBCSpTQnf4w" target="_blank" rel="noopener">Assistir no YouTube (Pedro Xavier) ›</a>
+      <a class="btn btn-ghost" href="https://nconnect-social.nconnect.workers.dev/media/r2/guides/ios-install/iphone-sideloadly-en.mp4" target="_blank" rel="noopener">English Dubbed Version (MP4) ›</a>
+    </div>
+  </section>
+
   <!-- ENGLISH CONTENT -->
   <div data-l="en">
     <div class="tabs" role="tablist">
@@ -182,6 +198,22 @@ ol.steps li b{color:var(--text)}
         </div>
         <div class="links-row">
           <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=5u5IIgCcfT8" target="_blank" rel="noopener">Watch on YouTube (by Nenad POV) ›</a>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+        <span class="tag tag-free" style="display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-bottom:6px">Community Video · MacBook + iOS Permissions + CarPlay</span>
+        <h3 style="margin-top:2px">Full Walkthrough: Installing NConnect on iPhone (Sideloadly on Mac), App Tour &amp; Wireless CarPlay</h3>
+        <p>Original Portuguese video created by community rider <b>Pedro Xavier</b> (<a href="https://youtu.be/DBCSpTQnf4w" target="_blank" rel="noopener">YouTube</a>, 5 min 49 sec) — dubbed into English with subtitles below. Covers downloading Sideloadly &amp; NConnect <code>.ipa</code>, signing on Mac, every required iPhone permission (Location Always, Local Network, Bluetooth, Live Activities), and live wireless Apple CarPlay on a stock Zontes 350E dash.</p>
+        <div class="video-wrap" style="aspect-ratio:16/10">
+          <video id="pedroVid" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/ios-install/iphone-sideloadly-poster.jpg">
+            <source src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/ios-install/iphone-sideloadly-en.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="links-row">
+          <button class="btn btn-ghost" type="button" onclick="var v=document.getElementById('pedroVid');v.src='https://nconnect-social.nconnect.workers.dev/media/r2/guides/ios-install/iphone-sideloadly-en.mp4';v.load();v.play();">English Dub + Subtitles</button>
+          <button class="btn btn-ghost" type="button" onclick="var v=document.getElementById('pedroVid');v.src='https://nconnect-social.nconnect.workers.dev/media/r2/guides/ios-install/iphone-sideloadly-pt.mp4';v.load();v.play();">Original Portuguese (PT-BR)</button>
+          <a class="btn btn-ghost" href="https://youtu.be/DBCSpTQnf4w" target="_blank" rel="noopener">Original on YouTube (Pedro Xavier) ›</a>
         </div>
       </div>
     </section>
@@ -371,6 +403,8 @@ ol.steps li b{color:var(--text)}
         reelIframe.setAttribute("src", reelIframe.dataset.src);
       }
     }
+    const ptBox = document.getElementById("ptVideoBox");
+    if (ptBox) ptBox.hidden = curLang !== "pt";
     updateIpaTexts();
   }
   document.addEventListener("nc-lang", e => applyLang(e.detail));

@@ -9,7 +9,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chính sách quyền riêng tư · NConnect</title>
 <meta name="description" content="NConnect thu thập dữ liệu gì, dùng để làm gì, giữ bao lâu và cách yêu cầu xoá.">
-<link rel="icon" href="assets/logo.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/app-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,9 +22,12 @@
 body{background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--red)}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
-nav{display:flex;align-items:center;gap:10px;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:auto;color:var(--text);text-decoration:none}
-.brand img{width:30px;height:30px;border-radius:8px}
+nav{display:flex;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;margin-right:auto;color:var(--text);text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.14);flex-shrink:0}
+.brand-sub{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.brand-sub img{width:44px;height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.14)}
+.brand-sub span{font-weight:800;font-size:18px;color:var(--text)}
 .lang{font-size:13px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-decoration:none}
 h1{font-size:clamp(28px,6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:18px 0 8px}
 .date{color:var(--sub);font-size:14px;margin-bottom:22px}
@@ -36,7 +42,7 @@ hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="./"><img src="assets/logo.webp" alt="">NConnect</a><a class="lang" href="#en">EN</a></nav>
+<nav><a class="brand" href="./"><img src="/assets/app-icon.png" alt="NConnect App Icon">NConnect</a><a class="lang" href="#en">EN</a></nav>
 
 <h1>Chính sách quyền riêng tư</h1>
 <p class="date">Cập nhật 27/11/2026</p>
@@ -86,6 +92,7 @@ hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 
 <hr id="en">
 
+<div class="brand-sub"><img src="/assets/app-icon.png" alt="NConnect App Icon"><span>NConnect</span></div>
 <h1>Privacy policy</h1>
 <p class="date">Updated 27 November 2026</p>
 

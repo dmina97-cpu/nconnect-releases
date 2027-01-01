@@ -42,6 +42,14 @@ b{color:var(--text);font-weight:600}
 .tile b{display:block;font-size:14.5px;margin-bottom:3px}
 .tile span b{display:inline;font-size:inherit;margin:0}
 .tile span{font-size:13px;color:var(--sub);display:block;line-height:1.45}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:12px 0 8px}
+.vid-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vid-card h3{margin:0;font-size:15px;line-height:1.35}
+.vid-card p{margin:0;font-size:13.5px;line-height:1.45}
+.vid-frame{position:relative;width:100%;max-width:260px;aspect-ratio:9/16;margin:4px auto;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid-links{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;font-weight:600;margin-top:auto}
 .glink{display:block;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);text-decoration:none;transition:.15s}
 .glink:hover{border-color:var(--blue);text-decoration:none;transform:translateY(-1px)}
 .glink b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
@@ -95,6 +103,30 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}
   <figure class="shot"><img src="assets/app-v1-home.webp" alt="Giao diện Trang chủ NConnect 1.0" loading="lazy"><figcaption>Trang chủ NConnect 1.0 · chọn xe, kết nối và bật nhanh Android Auto / CarPlay.</figcaption></figure>
   <figure class="shot"><img src="assets/app-v1-settings.webp" alt="8 mục Cài đặt NConnect 1.0" loading="lazy"><figcaption>8 mục Cài đặt trực quan kèm thanh tìm kiếm cài đặt ở trên cùng.</figcaption></figure>
 </div>
+</section>
+
+<section id="vi-video">
+<h2>Video ngắn: 3 câu hay hỏi nhất</h2>
+    <div class="vids">
+      <div class="vid-card">
+        <h3>Xe của mình có dùng được không?</h3>
+        <p>3 bước tự kiểm tra xe trước khi cài. Tiếng Anh, có phụ đề.</p>
+        <div class="vid-frame"><video controls playsinline preload="none" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/will-it-work-en.jpg" src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/will-it-work-en.mp4"></video></div>
+        <div class="vid-links"><a href="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/will-it-work-en.mp4" target="_blank" rel="noopener">Mở video (EN) ›</a></div>
+      </div>
+      <div class="vid-card">
+        <h3>Nên mua gói nào?</h3>
+        <p>Khi nào không cần mua, khi nào chọn gói qua app, khi nào chọn Native. Tiếng Anh, có phụ đề.</p>
+        <div class="vid-frame"><video controls playsinline preload="none" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/which-plan-en.jpg" src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/which-plan-en.mp4"></video></div>
+        <div class="vid-links"><a href="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/which-plan-en.mp4" target="_blank" rel="noopener">Mở video (EN) ›</a></div>
+      </div>
+      <div class="vid-card">
+        <h3>Không kết nối được thì làm gì?</h3>
+        <p>5 việc nên thử trước khi gửi báo cáo lỗi. Tiếng Anh, có phụ đề.</p>
+        <div class="vid-frame"><video controls playsinline preload="none" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/stuck-connecting-en.jpg" src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/stuck-connecting-en.mp4"></video></div>
+        <div class="vid-links"><a href="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/stuck-connecting-en.mp4" target="_blank" rel="noopener">Mở video (EN) ›</a></div>
+      </div>
+    </div>
 </section>
 
 <section>
@@ -181,6 +213,30 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}
   <figure class="shot"><img src="assets/app-v1-home.webp" alt="NConnect 1.0 Home screen" loading="lazy"><figcaption>NConnect 1.0 Home · connect, switch bikes and launch Android Auto / CarPlay.</figcaption></figure>
   <figure class="shot"><img src="assets/app-v1-settings.webp" alt="NConnect 1.0 8-tile Settings" loading="lazy"><figcaption>8-tile Settings with instant search across all preferences.</figcaption></figure>
 </div>
+</section>
+
+<section id="en-video">
+<h2>Quick videos: the 3 most asked questions</h2>
+    <div class="vids">
+      <div class="vid-card">
+        <h3>Will it work on my bike?</h3>
+        <p>Three quick checks before you install.</p>
+        <div class="vid-frame"><video controls playsinline preload="none" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/will-it-work-en.jpg" src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/will-it-work-en.mp4"></video></div>
+        <div class="vid-links"><a href="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/will-it-work-en.mp4" target="_blank" rel="noopener">Open video (EN) ›</a></div>
+      </div>
+      <div class="vid-card">
+        <h3>Which plan do I need?</h3>
+        <p>When you need no plan, when the app plan fits, and who Native is for.</p>
+        <div class="vid-frame"><video controls playsinline preload="none" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/which-plan-en.jpg" src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/which-plan-en.mp4"></video></div>
+        <div class="vid-links"><a href="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/which-plan-en.mp4" target="_blank" rel="noopener">Open video (EN) ›</a></div>
+      </div>
+      <div class="vid-card">
+        <h3>Stuck on connecting?</h3>
+        <p>Five things to try before you send a bug report.</p>
+        <div class="vid-frame"><video controls playsinline preload="none" poster="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/stuck-connecting-en.jpg" src="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/stuck-connecting-en.mp4"></video></div>
+        <div class="vid-links"><a href="https://nconnect-social.nconnect.workers.dev/media/r2/guides/explainers/stuck-connecting-en.mp4" target="_blank" rel="noopener">Open video (EN) ›</a></div>
+      </div>
+    </div>
 </section>
 
 <section>
